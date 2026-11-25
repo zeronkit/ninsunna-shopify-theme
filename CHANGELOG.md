@@ -37,6 +37,10 @@ Four store reviews of sister themes found the same weak spots again and again, b
 
 - Images meant to be decorative received the photo's alt text, because an empty alt fell back to the image's own alt. Decorative frames now get `alt=""`, and real photos keep a descriptive alt with the product, collection or article title as fallback.
 - Gift card products show no Buy it now button and no delivery fold or delivery line.
+- The contact form showed "Translation missing: en.nn.contact_form.name_placeholder" (and the same for email and message) inside the fields, in English and Arabic. The theme's check for absent texts looked for a lower case "translation missing" while Shopify writes it with a capital T. All 64 checks now match both, so an absent text is simply left out.
+- Arabic product descriptions repeated "How to use" and "Key ingredients" in the product label although the formula band below already shows them. Arabic headings are now recognised too, so the label stays as short as in English.
+- Arabic shade names (for example "فانيليا" or "لوزي") showed a letter instead of their colour swatch. Arabic colour and shade words are now known to the swatch list.
+- On tablets the four "Complete your routine" products sit on one row instead of three and one.
 
 ### How to update
 
@@ -79,6 +83,10 @@ Four store reviews of sister themes found the same weak spots again and again, b
 
 - الصور الزخرفية كانت تأخذ النص البديل للصورة. صارت تأخذ `alt=""`، وتحتفظ الصور الحقيقية بنص بديل وصفي مع اسم المنتج أو المجموعة أو المقالة احتياطيًا.
 - لا يظهر زر "اشترِ الآن" ولا سطر التوصيل في صفحات بطاقات الهدايا.
+- كانت حقول نموذج التواصل تعرض عبارة "Translation missing" بدل النص التوضيحي، وصار النص الغائب يُترك فارغًا.
+- كانت أوصاف المنتجات بالعربية تكرر "طريقة الاستخدام" و"المكونات الرئيسية" رغم ظهورهما في شريط التركيبة، وصارت العناوين العربية معروفة أيضًا.
+- أسماء الدرجات بالعربية (مثل "فانيليا" و"لوزي") صارت تظهر بلونها بدل حرف واحد.
+- منتجات "أكمل روتينك" الأربعة في صف واحد على الجهاز اللوحي.
 
 ### طريقة التحديث
 
