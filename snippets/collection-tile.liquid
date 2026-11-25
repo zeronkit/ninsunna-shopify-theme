@@ -1,0 +1,51 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign nn_bk = 'nn.main_collection.' | append: block.id | replace: '-', '_'
+  assign b_eyebrow = nn_bk | append: '_eyebrow' | t
+  if b_eyebrow contains 'translation missing'
+    assign b_eyebrow = ''
+  endif
+  if block.settings.eyebrow != blank
+    assign b_eyebrow = block.settings.eyebrow
+  endif
+  assign b_heading = nn_bk | append: '_heading' | t
+  if b_heading contains 'translation missing'
+    assign b_heading = ''
+  endif
+  if block.settings.heading != blank
+    assign b_heading = block.settings.heading
+  endif
+  assign b_text = nn_bk | append: '_text_html' | t
+  if b_text contains 'translation missing'
+    assign b_text = ''
+  endif
+  if block.settings.text != blank
+    assign b_text = block.settings.text
+  endif
+  assign b_link_label = nn_bk | append: '_link_label' | t
+  if b_link_label contains 'translation missing'
+    assign b_link_label = ''
+  endif
+  if block.settings.link_label != blank
+    assign b_link_label = block.settings.link_label
+  endif
+-%}
+{%- comment -%}
+  A routine tip tile that sits between product cards on page one of a collection.
+  Params: block
+{%- endcomment -%}
+<aside class="cm-tile color-{{ block.settings.color_scheme }}" {{ block.shopify_attributes }}>
+  {%- if block.settings.image -%}
+    <div class="cm-tile__media">
+      {% render 'image', image: block.settings.image, sizes: '(min-width: 990px) 25vw, 50vw', max: 900 %}
+    </div>
+  {%- endif -%}
+  <div class="cm-tile__body">
+    {%- if b_eyebrow != blank -%}<p class="cm-eyebrow">{{ b_eyebrow | escape }}</p>{%- endif -%}
+    {%- if b_heading != blank -%}<h2 class="cm-h4">{{ b_heading | escape }}</h2>{%- endif -%}
+    {%- if b_text != blank -%}<div class="cm-rte cm-small">{{ b_text }}</div>{%- endif -%}
+    {%- if block.settings.link != blank and b_link_label != blank -%}
+      <a class="cm-button cm-button--ghost cm-tile__link" href="{{ block.settings.link }}">{{ b_link_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</aside>

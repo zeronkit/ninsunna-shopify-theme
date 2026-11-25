@@ -1,0 +1,27 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+<div class="cm-block cm-rte cm-text--{{ block.settings.style }} cm-align-{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+  {{ block.settings.text }}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.text",
+  "settings": [
+    { "type": "richtext", "id": "text", "label": "t:labels.text", "default": "<p>Start with one step, then build a routine around it.</p>" },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:labels.style",
+      "options": [
+        { "value": "body", "label": "t:options.body" },
+        { "value": "large", "label": "t:options.large" },
+        { "value": "small", "label": "t:options.small" },
+        { "value": "eyebrow", "label": "t:options.eyebrow" }
+      ],
+      "default": "body"
+    },
+    { "type": "text_alignment", "id": "alignment", "label": "t:labels.alignment", "default": "left" }
+  ],
+  "presets": [{ "name": "t:names.text" }]
+}
+{% endschema %}

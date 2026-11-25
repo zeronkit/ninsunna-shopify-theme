@@ -1,0 +1,549 @@
+{
+  "accessibility": {
+    "skip_to_content": "انتقل إلى المحتوى"
+  },
+  "general": {
+    "announcements": "الإعلانات",
+    "back": "رجوع",
+    "close": "إغلاق",
+    "error": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+    "new_window": "يفتح في نافذة جديدة",
+    "pause_video": "إيقاف فيديو الخلفية مؤقتًا",
+    "per": "لكل",
+    "meta": {
+      "tags": "الوسم \"{{ tags }}\"",
+      "page": "الصفحة {{ page }}"
+    },
+    "pagination": {
+      "label": "التنقل بين الصفحات",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية",
+      "page": "الصفحة {{ number }}"
+    },
+    "pause_announcements": "إيقاف الإعلانات مؤقتًا",
+    "close_announcements": "إغلاق الإعلانات",
+    "slider": {
+      "previous": "التمرير للخلف: {{ label }}",
+      "next": "التمرير للأمام: {{ label }}"
+    }
+  },
+  "header": {
+    "shop": "تسوّق",
+    "primary_nav": "القائمة الرئيسية",
+    "quick_nav": "روابط سريعة",
+    "search": "بحث",
+    "collections": "المجموعات",
+    "view_all_plain": "عرض الكل",
+    "secondary_nav": "روابط إضافية"
+  },
+  "localization": {
+    "country_label": "الدولة/المنطقة",
+    "language_label": "اللغة"
+  },
+  "search": {
+    "title": "بحث",
+    "label": "ابحث في المتجر",
+    "placeholder": "ابحث عن سيروم أو درجة لون أو مشكلة",
+    "submit": "بحث",
+    "suggestions": "اقتراحات البحث",
+    "results_for": "نتائج البحث عن \"{{ terms }}\"",
+    "view_all": "عرض كل النتائج لـ \"{{ terms }}\"",
+    "page": "صفحة",
+    "results_count": {
+      "zero": "لا توجد اقتراحات",
+      "one": "اقتراح واحد",
+      "two": "اقتراحان",
+      "few": "{{ count }} اقتراحات",
+      "many": "{{ count }} اقتراحًا",
+      "other": "{{ count }} اقتراح"
+    },
+    "page_heading": "عمّ تبحث؟",
+    "tabs_label": "أنواع النتائج",
+    "tab_all": "الكل",
+    "tab_products": "المنتجات",
+    "tab_articles": "المقالات",
+    "tab_pages": "الصفحات",
+    "matching_collections": "مجموعات مطابقة",
+    "no_results_title": "لا توجد نتائج لـ \"{{ terms }}\"",
+    "no_results_hint": "تحقّق من الإملاء، أو جرّب كلمة أقصر أو أعم، أو اختر أحد عمليات البحث أدناه.",
+    "you_may_like": "قد يعجبك أيضًا",
+    "popular": "عمليات بحث شائعة",
+    "recent": "عمليات البحث الأخيرة",
+    "recent_clear": "مسح",
+    "new_in": "وصل حديثًا",
+    "by_concern": "ابحث حسب الاحتياج"
+  },
+  "products": {
+    "add_to_cart": "أضف إلى السلة",
+    "sold_out": "نفدت الكمية",
+    "unavailable": "غير متوفر",
+    "unavailable_short": "غير متوفر",
+    "new": "جديد",
+    "view_details": "عرض التفاصيل كاملة",
+    "placeholder_title": "منتجك",
+    "placeholder_help": "اختر منتجًا في محرر القالب لعرضه هنا.",
+    "sizes_label": "الأحجام المتوفرة:",
+    "colours_count": {
+      "zero": "لا توجد ألوان",
+      "one": "لون واحد",
+      "two": "لونان",
+      "few": "{{ count }} ألوان",
+      "many": "{{ count }} لونًا",
+      "other": "{{ count }} لون"
+    },
+    "tax_included": "شامل الضريبة.",
+    "shipping_policy_html": "تُحسب تكلفة <a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+    "purchase_options": "خيارات الشراء",
+    "one_time": "شراء لمرة واحدة",
+    "quantity": "الكمية",
+    "quantity_down": "إنقاص الكمية",
+    "quantity_up": "زيادة الكمية",
+    "price": {
+      "regular": "السعر العادي",
+      "sale": "سعر التخفيض",
+      "unit": "سعر الوحدة",
+      "from": "ابتداءً من {{ price }}"
+    },
+    "media": {
+      "gallery": "صور المنتج",
+      "play_video": "تشغيل الفيديو",
+      "load_model": "تحميل النموذج ثلاثي الأبعاد",
+      "view_in_space": "اعرضه في مساحتك",
+      "zoom": "فتح الصورة بحجم أكبر",
+      "previous": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "thumbnails": "صور المنتج المصغرة",
+      "show": "عرض الصورة {{ number }}"
+    },
+    "pickup": {
+      "available_at_html": "الاستلام متاح في <strong>{{ location }}</strong>",
+      "unavailable_at_html": "الاستلام غير متاح حاليًا في <strong>{{ location }}</strong>",
+      "view_stores": "تحقّق من المتاجر الأخرى",
+      "ready": "جاهز للاستلام:",
+      "not_ready": "غير متاح للاستلام حاليًا"
+    },
+    "tabs": {
+      "shipping_policy": "سياسة الشحن",
+      "refund_policy": "سياسة الإرجاع والاسترداد",
+      "shipping_default_html": "<p>تُشحن الطلبات عادة خلال يوم إلى ثلاثة أيام عمل. تظهر مدة التوصيل وتكلفته لعنوانك عند الدفع.</p><p>لأسباب صحية، يُقبل الإرجاع خلال 30 يوما من الاستلام للمنتجات غير المفتوحة في عبوتها الأصلية.</p>"
+    },
+    "show_colour": "عرض اللون {{ colour }}",
+    "colour_map": "أسود:black,أبيض:white,رمادي:grey,أخضر:green,أرجواني:purple,بنفسجي:purple,أحمر:red,أزرق:blue,كحلي:navy,بيج:beige,بني:brown,وردي:pink,ذهبي:gold,فضي:silver,كريمي:cream,زيتوني:olive,خاكي:khaki,أصفر:yellow,برتقالي:orange,سماوي:sky blue,عاجي:ivory,جملي:camel,رملي:sand,noir:black,blanc:white,gris:grey,vert:green,rouge:red,bleu:blue,marine:navy,rose:pink,jaune:yellow,beige:beige,marron:brown,violet:purple,doré:gold,argenté:silver,crème:cream,negro:black,blanco:white,gris:grey,verde:green,rojo:red,azul:blue,marino:navy,rosa:pink,amarillo:yellow,marrón:brown,morado:purple,dorado:gold,plateado:silver,crema:cream,schwarz:black,weiß:white,weiss:white,grau:grey,grün:green,rot:red,blau:blue,marineblau:navy,gelb:yellow,braun:brown,lila:purple,golden:gold,silbern:silver",
+    "option_names": {
+      "colour": "اللون,لون,الألوان,Color,Colour",
+      "size": "المقاس,مقاس,الحجم,Size"
+    },
+    "shade_finder": {
+      "depth": "درجة البشرة",
+      "undertone": "الدرجة التحتية للبشرة",
+      "fair": "فاتحة جدا",
+      "light": "فاتحة",
+      "medium": "متوسطة",
+      "tan": "حنطية",
+      "deep": "داكنة",
+      "not_sure": "لا أعرف",
+      "cool": "باردة",
+      "neutral": "محايدة",
+      "warm": "دافئة",
+      "olive": "زيتونية",
+      "matches": "أقرب الدرجات إليك",
+      "hint": "اختر درجة لتحديدها. محتار بين درجتين؟ جرّب الدرجة المجاورة، أو اختر \"لا أعرف\" للدرجة التحتية.",
+      "editor_hint": "تظهر أداة اختيار الدرجة في المنتجات التي لها خيار الدرجة أو اللون بقيمتين أو أكثر."
+    },
+    "ingredients": {
+      "free_from": "خالٍ من",
+      "full_list": "قائمة المكونات الكاملة",
+      "highlighted": "المكونات الأساسية مميزة.",
+      "editor_hint": "تظهر المكونات عندما يحتوي المنتج على الحقل الوصفي ninsunna.ingredients أو ninsunna.key_ingredients، أو عنوان المكونات في الوصف، أو مكونات أساسية محددة في هذه الكتلة."
+    },
+    "how_to": {
+      "amount": "الكمية:",
+      "frequency": "الوقت:",
+      "step": "الخطوة {{ number }}"
+    },
+    "routine": {
+      "am": "الصباح",
+      "pm": "المساء",
+      "this_product": "هذا المنتج",
+      "not_used": "ليس ضمن هذا الروتين."
+    }
+  },
+  "collections": {
+    "all_title": "المجموعات",
+    "filter": "تصفية",
+    "sort_by": "ترتيب حسب",
+    "from": "من",
+    "to": "إلى",
+    "clear_all": "مسح الكل",
+    "remove_filter": "إزالة عامل التصفية",
+    "show_results": "عرض النتائج",
+    "shop_by_colour": "تسوّق حسب الدرجة",
+    "empty": "لا توجد منتجات تطابق عوامل التصفية هذه.",
+    "view_all": "عرض الكل",
+    "placeholder_title": "مجموعتك",
+    "product_count": {
+      "zero": "لا توجد منتجات",
+      "one": "منتج واحد",
+      "two": "منتجان",
+      "few": "{{ count }} منتجات",
+      "many": "{{ count }} منتجًا",
+      "other": "{{ count }} منتج"
+    },
+    "showing": "عرض {{ shown }} من {{ total }}",
+    "load_more": "تحميل المزيد",
+    "show": "العرض",
+    "per_page": "{{ number }} في الصفحة",
+    "empty_hint": "جرّب إزالة فلتر أو اثنين، أو تصفّح كل المنتجات.",
+    "quick_links": "تسوّق حسب الاحتياج",
+    "count": {
+      "zero": "{{ count }} مجموعة",
+      "one": "مجموعة واحدة",
+      "two": "مجموعتان",
+      "few": "{{ count }} مجموعات",
+      "many": "{{ count }} مجموعة",
+      "other": "{{ count }} مجموعة"
+    }
+  },
+  "cart": {
+    "title": "السلة",
+    "title_with_count": {
+      "zero": "السلة، فارغة",
+      "one": "السلة، منتج واحد",
+      "two": "السلة، منتجان",
+      "few": "السلة، {{ count }} منتجات",
+      "many": "السلة، {{ count }} منتجًا",
+      "other": "السلة، {{ count }} منتج"
+    },
+    "added": "تمت الإضافة إلى سلتك",
+    "empty": "سلتك فارغة",
+    "continue": "متابعة التسوق",
+    "remove": "إزالة",
+    "quantity_for": "كمية {{ title }}",
+    "note": "ملاحظة الطلب",
+    "subtotal": "المجموع الفرعي",
+    "duties_taxes_included": "شامل الرسوم الجمركية والضرائب. تُحسب تكلفة الشحن عند الدفع.",
+    "taxes_included": "شامل الضرائب. تُحسب تكلفة الشحن عند الدفع.",
+    "taxes_at_checkout": "تُحسب الضرائب وتكلفة الشحن عند الدفع.",
+    "checkout": "الدفع",
+    "update": "تحديث السلة",
+    "view": "عرض السلة",
+    "shipping_done": "طلبك يُشحن مجانًا.",
+    "shipping_label": "التقدّم نحو الشحن المجاني",
+    "shipping_left_html": "أضف {{ amount }} للحصول على شحن مجاني.",
+    "suggest_heading": "أكمل روتينك",
+    "empty_hint": "السيروم أو البلسم أو الدرجة المفضّلة القادمة على بُعد نقرات.",
+    "item_count": {
+      "zero": "{{ count }} منتج",
+      "one": "منتج واحد",
+      "two": "منتجان",
+      "few": "{{ count }} منتجات",
+      "many": "{{ count }} منتجًا",
+      "other": "{{ count }} منتج"
+    }
+  },
+  "sections": {
+    "home": {
+      "shade_legend": "اختر اللون الأقرب إلى بشرتك",
+      "undertone_warm": "درجة تحتية دافئة",
+      "undertone_neutral": "درجة تحتية محايدة",
+      "undertone_cool": "درجة تحتية باردة",
+      "undertone_olive": "درجة تحتية زيتونية",
+      "shop_shade": "تسوّق درجة {{ shade }}",
+      "routine_filter": "اعرض خطوات",
+      "routine_all": "كل الخطوات",
+      "routine_am": "الصباح",
+      "routine_pm": "المساء",
+      "routine_both": "الصباح والمساء",
+      "step": "الخطوة {{ number }}",
+      "good_for": "مناسب لـ"
+    }
+  },
+  "newsletter": {
+    "label": "البريد الإلكتروني",
+    "button": "اشترك",
+    "success": "شكرًا لاشتراكك."
+  },
+  "contact": {
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "message": "الرسالة",
+    "send": "إرسال",
+    "success": "شكرًا لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.",
+    "title": "نموذج التواصل",
+    "order": "رقم الطلب",
+    "topic": "الموضوع",
+    "consent": "الموافقة",
+    "consent_yes": "نعم",
+    "consent_default": "أوافق على استخدام بياناتي للرد على هذه الرسالة.",
+    "error_heading": "يرجى مراجعة النموذج:",
+    "required_note": "الحقول المميزة بعلامة * مطلوبة.",
+    "info_label": "طرق أخرى للتواصل معنا",
+    "hours": "ساعات العمل",
+    "address": "العنوان"
+  },
+  "blogs": {
+    "all": "الكل",
+    "tags": "المواضيع",
+    "empty": "لا توجد مقالات بعد.",
+    "comments": {
+      "title": {
+        "zero": "لا توجد تعليقات",
+        "one": "تعليق واحد",
+        "two": "تعليقان",
+        "few": "{{ count }} تعليقات",
+        "many": "{{ count }} تعليقًا",
+        "other": "{{ count }} تعليق"
+      },
+      "leave": "اترك تعليقًا",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "message": "التعليق",
+      "post": "نشر التعليق",
+      "posted": "تم نشر تعليقك.",
+      "moderated": "شكرًا. سيظهر تعليقك بعد الموافقة عليه.",
+      "moderation_note": "تتم مراجعة التعليقات قبل نشرها."
+    },
+    "read_more": "اقرأ المقال",
+    "read_time": "مدة القراءة: {{ minutes }} د",
+    "more_posts": "مقالات أخرى",
+    "newer": "الأحدث",
+    "older": "الأقدم",
+    "tag_names": {
+      "routines": "الروتين",
+      "beginners": "للمبتدئين",
+      "sun_care": "الحماية من الشمس",
+      "ingredients": "المكونات",
+      "serums": "السيرومات",
+      "exfoliation": "التقشير",
+      "moisturisers": "المرطبات",
+      "moisturizers": "المرطبات",
+      "skin_types": "أنواع البشرة",
+      "guides": "أدلة",
+      "make_up": "المكياج",
+      "body_care": "العناية بالجسم",
+      "hair_care": "العناية بالشعر",
+      "sensitive_skin": "البشرة الحساسة"
+    }
+  },
+  "footer": {
+    "credit": "قالب من ZeronKit",
+    "payment_methods": "طرق الدفع",
+    "policies": "السياسات"
+  },
+  "social": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "facebook": "Facebook",
+    "pinterest": "Pinterest",
+    "youtube": "YouTube",
+    "snapchat": "Snapchat",
+    "twitter": "X"
+  },
+  "not_found": {
+    "title": "هذه الصفحة غير موجودة",
+    "text": "ربما نُقلت هذه الصفحة أو نفد المنتج. جرّب البحث، أو ابدأ من إحدى مجموعاتنا.",
+    "collections": "مجموعات شائعة",
+    "picks": "جديد على الرف"
+  },
+  "password": {
+    "opening_soon": "نفتح قريبًا",
+    "newsletter": "اترك بريدك الإلكتروني لنخبرك عند الافتتاح.",
+    "enter": "الدخول بكلمة المرور",
+    "label": "كلمة المرور",
+    "submit": "دخول",
+    "owner_html": "هل أنت صاحب المتجر؟ <a href=\"{{ link }}\">سجّل الدخول هنا</a>",
+    "powered_by_html": "سيعمل هذا المتجر بواسطة {{ shopify }}"
+  },
+  "gift_card": {
+    "title": "بطاقة هدايا بقيمة {{ value }} من {{ shop }}",
+    "heading": "بطاقة الهدايا الخاصة بك",
+    "initial_value": "القيمة الأصلية {{ value }}",
+    "expired": "منتهية الصلاحية أو معطّلة",
+    "expires_on": "تنتهي في {{ date }}",
+    "code_label": "رمز بطاقة الهدايا",
+    "copy": "نسخ الرمز",
+    "copied": "تم نسخ الرمز",
+    "qr_label": "رمز QR لبطاقة الهدايا هذه",
+    "apple_wallet": "أضف إلى Apple Wallet",
+    "shop": "ابدأ التسوق",
+    "print": "طباعة"
+  },
+  "nn": {
+    "footer": {
+      "brand_text_html": "<p>عناية بالبشرة ومكياج وعناية بالشعر، نختارها لما تمنحه من إحساس، لا لصخب أسمائها.</p>",
+      "menu_1_heading": "تسوّق",
+      "menu_2_heading": "العناية",
+      "newsletter_1_heading": "انضمّ إلى قائمتنا",
+      "newsletter_1_text_html": "<p>إصدارات جديدة وعودة المنتجات إلى المخزون وملاحظات عن الروتين، بضع مرات في الشهر.</p>",
+      "roll_text": "البشرة واللون والشعر"
+    },
+    "announcement": {
+      "message_1_text_html": "توصيل عادي مجاني للطلبات فوق 100",
+      "message_2_text_html": "عيّنات مجانية مع كل طلب",
+      "message_3_text_html": "وصل حديثًا: اكتشف أحدث الإصدارات"
+    },
+    "header": {
+      "navigator_label": "تسوّق",
+      "search_prompt": "ابحث في الرف",
+      "bag": "الحقيبة"
+    },
+    "main_article": {
+      "products_heading": "منتجات هذا الروتين"
+    },
+    "main_blog": {
+      "eyebrow": "المجلة"
+    },
+    "main_cart": {
+      "heading": "حقيبتك",
+      "suggestions_heading": "أكمل روتينك",
+      "empty_heading": "ابدأ ببعض المفضّلات"
+    },
+    "main_collection": {
+      "quick_links_heading": "تسوّق حسب حاجة بشرتك",
+      "tip_eyebrow": "نصيحة للروتين",
+      "tip_heading": "ضع السيروم على بشرة رطبة",
+      "tip_text_html": "<p>اضغط قطرتين على بشرة لا تزال رطبة قليلًا بعد التنظيف، ثم احبسهما بالمرطّب.</p>",
+      "tip_link_label": "اقرأ الروتين"
+    },
+    "home_hero": {
+      "eyebrow": "البشرة أولًا",
+      "heading": "بشرة هادئة وتركيبات لطيفة",
+      "text_html": "<p>عناية لطيفة بالبشرة ومكياج وعناية بالشعر، صُنعت لطقوسك اليومية.</p>",
+      "button_label": "تسوّق العناية بالبشرة",
+      "button_label_2": "اعثر على درجتك",
+      "chip_1_text": "خالٍ من العطور",
+      "chip_2_text": "متوازن الحموضة",
+      "chip_3_text": "تركيبة نباتية"
+    },
+    "home_promise": {
+      "p_1_title": "تركيبات نقية",
+      "p_1_text": "بلا بارابين ولا كبريتات",
+      "p_2_title": "رفق بالحيوان",
+      "p_2_text": "لا يُختبر على الحيوانات أبدًا",
+      "p_3_title": "مُختبر على البشرة",
+      "p_3_text": "جُرّب على البشرة الحساسة",
+      "p_4_title": "قابل لإعادة التعبئة",
+      "p_4_text": "احتفظ بالعلبة وبدّل العبوة الداخلية"
+    },
+    "home_shelf": {
+      "eyebrow": "الأكثر حبًّا",
+      "heading": "على طاولة الزينة",
+      "tab_1_label": "العناية بالبشرة",
+      "tab_2_label": "المكياج",
+      "tab_3_label": "العناية بالشعر"
+    },
+    "home_shade_finder": {
+      "eyebrow": "مكتشف الدرجات",
+      "heading": "اعثر على الدرجة التي تناسبك",
+      "text_html": "<p>اختر الدرجة الأقرب إلى لون بشرتك، وسنعرض لك لونها الخفي ومنتجات الأساس المصنوعة لها.</p>",
+      "shade_1_name": "فاتحة جدًا",
+      "shade_1_text": "بشرة فاتحة جدًا بلمسات وردية.",
+      "shade_2_name": "فاتحة",
+      "shade_2_text": "بشرة فاتحة بإشراقة خوخية ناعمة.",
+      "shade_3_name": "متوسطة",
+      "shade_3_text": "درجات ذهبية وعسلية.",
+      "shade_4_name": "سمراء",
+      "shade_4_text": "بشرة سمراء دافئة بلمسات خضراء أو زيتونية.",
+      "shade_5_name": "داكنة",
+      "shade_5_text": "بشرة بنية غنية بلمسات حمراء وذهبية."
+    },
+    "home_categories": {
+      "eyebrow": "تسوّق حسب روتينك",
+      "heading": "البشرة والألوان والشعر"
+    },
+    "home_routine": {
+      "eyebrow": "روتين يومي",
+      "heading": "أربع خطوات لبشرة هادئة",
+      "text_html": "<p>ترتيب بسيط يتيح لكل تركيبة أن تؤدي عملها.</p>",
+      "s_1_title": "التنظيف",
+      "s_1_text": "أزل آثار اليوم دون أن تجرّد البشرة من زيوتها.",
+      "s_2_title": "العلاج",
+      "s_2_text": "سيروم للأمر الذي تريد تغييره.",
+      "s_3_title": "الترطيب",
+      "s_3_text": "احبس الماء في البشرة بكريم خفيف.",
+      "s_4_title": "الحماية",
+      "s_4_text": "حماية يومية من الشمس، حتى في الأيام الغائمة."
+    },
+    "home_spotlight": {
+      "eyebrow": "منتج مميز",
+      "f_1_label": "نوع البشرة",
+      "f_1_value": "جميع الأنواع، حتى الحساسة",
+      "f_2_label": "اللمسة النهائية",
+      "f_2_value": "ندية",
+      "f_3_label": "الحجم",
+      "f_3_value": "50 مل"
+    },
+    "home_ingredients": {
+      "eyebrow": "داخل العبوة",
+      "heading": "مكوّنات نثق بها",
+      "text_html": "<p>قوائم قصيرة ومكوّنات فعّالة معروفة، وملاحظة واضحة عن البشرة التي يناسبها كل مكوّن.</p>",
+      "i_1_name": "نياسيناميد",
+      "i_1_benefit": "يوحّد لون البشرة ويهدّئ الاحمرار.",
+      "i_1_skin_types": "دهنية, مختلطة",
+      "i_2_name": "حمض الهيالورونيك",
+      "i_2_benefit": "يحبس الماء في البشرة فتبدو ممتلئة.",
+      "i_2_skin_types": "جافة, جميع الأنواع",
+      "i_3_name": "فيتامين سي",
+      "i_3_benefit": "يُشرق البشرة الباهتة ويخفّف البقع.",
+      "i_3_skin_types": "عادية, باهتة",
+      "i_4_name": "السيراميد",
+      "i_4_benefit": "يرمّم حاجز البشرة.",
+      "i_4_skin_types": "حساسة, جافة",
+      "i_5_name": "السكوالان",
+      "i_5_benefit": "زيت خفيف يليّن البشرة دون لمعان.",
+      "i_5_skin_types": "جميع الأنواع"
+    },
+    "home_newsletter": {
+      "eyebrow": "قائمة نينسونا",
+      "heading": "ملاحظات للبشرة، مرة في الشهر",
+      "text_html": "<p>روتينات وإصدارات جديدة ووصول مبكر إلى المنتجات العائدة. يمكنك إلغاء الاشتراك في أي وقت.</p>",
+      "k_1_text": "عيّنات مع طلبك الأول",
+      "k_2_text": "وصول مبكر إلى الدرجات الجديدة",
+      "k_3_text": "بلا رسائل مزعجة أبدًا"
+    },
+    "main_list_collections": {
+      "heading": "تسوّق حسب روتينك"
+    },
+    "contact_form": {
+      "heading": "راسلنا",
+      "intro_html": "<p>لديك سؤال عن طلب أو مطابقة درجة أو روتينك؟ أرسل إلينا رسالة وسنرد عليك عبر البريد الإلكتروني.</p>",
+      "button_label": "إرسال الرسالة",
+      "success_message": "شكرًا لرسالتك. سنعود إليك في أقرب وقت ممكن.",
+      "info_hours_html": "<p>من الاثنين إلى الجمعة، من 9:00 إلى 17:00</p>",
+      "advice_heading": "لست متأكدًا مما يناسب بشرتك؟",
+      "advice_text_html": "<p>أخبرنا بنوع بشرتك أو شعرك، وما يشغلك أكثر، وما تستخدمه الآن، وسنقترح عليك روتينًا بسيطًا.</p>",
+      "name_label": "الاسم",
+      "email_label": "البريد الإلكتروني",
+      "topic_label": "الموضوع",
+      "topic_options": "طلب, نصيحة عن منتج, مطابقة الدرجة, الإرجاع, أخرى",
+      "topic_placeholder": "اختر موضوعًا",
+      "order_label": "رقم الطلب",
+      "order_placeholder": "#1001",
+      "message_label": "الرسالة"
+    },
+    "main_product": {
+      "band_heading": "تعرّف على تركيبتك",
+      "skin_heading": "يناسب",
+      "skin_fallback": "جميع أنواع البشرة",
+      "shade_heading": "اعثر على درجتك",
+      "shade_intro": "اختر عمق لون بشرتك ولونها الخفي لترى أقرب الدرجات.",
+      "complementary_heading": "نسّقه مع",
+      "shipping_heading": "الشحن والإرجاع",
+      "ingredients_heading": "المكوّنات",
+      "how_to_heading": "طريقة الاستخدام",
+      "how_to_steps": "ابدأ ببشرة نظيفة وجافة.\nدفّئ كمية صغيرة بين أطراف أصابعك.\nاضغطها برفق حتى تمتصها البشرة.\nتابع بالخطوة التالية من روتينك.",
+      "routine_heading": "مكانه في روتينك",
+      "routine_am_steps": "التنظيف, التونر, السيروم, الترطيب, الحماية",
+      "routine_pm_steps": "التنظيف, العلاج, السيروم, الترطيب"
+    },
+    "product_recommendations": {
+      "eyebrow": "أكمل روتينك",
+      "heading": "قد يعجبك أيضًا"
+    },
+    "main_search": {
+      "concerns": "الجفاف, البهتان, الحبوب, البشرة الحساسة, تجعّد الشعر, الخطوط الدقيقة",
+      "concern_queries": "Dryness, Dullness, Blemishes, Sensitive skin, Frizz, Fine lines"
+    }
+  }
+}

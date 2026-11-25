@@ -1,0 +1,163 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'nn.home_spotlight.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+-%}
+{%- comment -%}
+  Specimen spotlight: one hero product in a square cut frame, with a row of facts (skin type,
+  size, finish) and the full buy form. Uses the same cm-product logic as the product page.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign product = section.settings.product
+  if product == blank
+    for candidate in collections.all.products limit: 20
+      if candidate.available
+        assign product = candidate
+        break
+      endif
+    endfor
+  endif
+  assign variant = product.selected_or_first_available_variant
+  assign models = product.media | where: 'media_type', 'model'
+-%}
+<section class="cm-section cm-featured-product cm-spot cm-spot--image-{{ section.settings.image_side }} cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}">
+  {%- if product != blank -%}
+    <cm-product class="cm-wrap cm-spot__grid" data-section-id="{{ section.id }}" data-url="{{ product.url }}">
+      <div class="cm-spot__stage">
+        <span class="cm-spot__plinth" aria-hidden="true"></span>
+        <div class="cm-gallery" data-cm-gallery>
+          <ol class="cm-gallery__sheet cm-gallery__sheet--rail" role="list" aria-label="{{ 'products.media.gallery' | t }}">
+            {%- for media in product.media limit: section.settings.media_limit -%}
+              <li class="cm-gallery__frame" data-media-id="{{ media.id }}">
+                <div class="cm-gallery__media cm-gallery__media--{{ media.media_type }}">
+                  {% render 'media', media: media, title: product.title, sizes: '(min-width: 990px) 40vw, 86vw' %}
+                </div>
+              </li>
+            {%- else -%}
+              <li class="cm-gallery__frame"><div class="cm-gallery__media">{{ 'product-3' | placeholder_svg_tag: 'cm-placeholder' }}</div></li>
+            {%- endfor -%}
+          </ol>
+          {%- if models.size > 0 -%}
+            <script type="application/json" data-cm-models>{{ models | json }}</script>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="cm-spot__info">
+        {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="cm-h1">{{ product.title | escape }}</h2>
+        {%- if section.settings.show_vendor and product.vendor != blank -%}<p class="cm-small cm-muted">{{ product.vendor | escape }}</p>{%- endif -%}
+        <div data-cm-swap="price-featured">{% render 'price', product: product, variant: variant, class: 'cm-price--large' %}</div>
+        {%- if section.settings.show_description and product.description != blank -%}
+          <p class="cm-spot__excerpt cm-muted">{{ product.description | strip_html | truncatewords: 32 }}</p>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <dl class="cm-spot__facts">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign nn_bk = 'nn.home_spotlight.' | append: block.id | replace: '-', '_'
+                assign b_label = nn_bk | append: '_label' | t
+                if b_label contains 'translation missing'
+                  assign b_label = ''
+                endif
+                if block.settings.label != blank
+                  assign b_label = block.settings.label
+                endif
+                assign b_value = nn_bk | append: '_value' | t
+                if b_value contains 'translation missing'
+                  assign b_value = ''
+                endif
+                if block.settings.value != blank
+                  assign b_value = block.settings.value
+                endif
+              -%}
+              <div class="cm-spot__fact" {{ block.shopify_attributes }}>
+                <dt class="cm-small cm-muted">{{ b_label | escape }}</dt>
+                <dd>{{ b_value | escape }}</dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+        <div data-cm-swap="picker-featured" data-variant-id="{{ variant.id }}" data-variant-media="{{ variant.featured_media.id }}">
+          {% render 'variant-picker', product: product, section_id: section.id, style: 'chips' %}
+        </div>
+        <div data-cm-swap="buy-featured">
+          {% render 'buy-form', product: product, variant: variant, section_id: section.id, show_checkout: section.settings.show_dynamic_checkout, show_pickup: false, show_quantity: section.settings.show_quantity %}
+        </div>
+        <a class="cm-button cm-button--text" href="{{ product.url }}">{{ 'products.view_details' | t }} {% render 'icon', name: 'arrow' %}</a>
+      </div>
+    </cm-product>
+  {%- else -%}
+    <div class="cm-wrap cm-spot__grid">
+      <div class="cm-spot__stage">
+        <span class="cm-spot__plinth" aria-hidden="true"></span>
+        <div class="cm-gallery"><div class="cm-gallery__media">{{ 'product-3' | placeholder_svg_tag: 'cm-placeholder' }}</div></div>
+      </div>
+      <div class="cm-spot__info">
+        <h2 class="cm-h1">{{ 'products.placeholder_title' | t }}</h2>
+        <p class="cm-muted">{{ 'products.placeholder_help' | t }}</p>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_spotlight",
+  "class": "cm-shopify-section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "product", "id": "product", "label": "t:labels.product", "info": "t:info.home_fallback_product" },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "range", "id": "media_limit", "label": "t:labels.media_to_show", "min": 1, "max": 10, "step": 1, "default": 4, "info": "t:info.featured_media" },
+    { "type": "checkbox", "id": "show_vendor", "label": "t:labels.show_vendor", "default": false },
+    { "type": "checkbox", "id": "show_description", "label": "t:labels.show_description", "default": true },
+    { "type": "checkbox", "id": "show_quantity", "label": "t:labels.show_quantity", "default": true },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "t:labels.show_dynamic_checkout", "default": true },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "t:labels.image_side",
+      "options": [
+        { "value": "start", "label": "t:options.position_start" },
+        { "value": "end", "label": "t:options.position_end" }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "t:labels.spacing",
+      "options": [
+        { "value": "tight", "label": "t:options.space_tight" },
+        { "value": "regular", "label": "t:options.space_regular" },
+        { "value": "airy", "label": "t:options.space_airy" }
+      ],
+      "default": "regular"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-5" }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "t:names.fact",
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.fact_label" },
+        { "type": "text", "id": "value", "label": "t:labels.fact_value" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_spotlight",
+      "blocks": [
+        { "type": "fact", "settings": { "label": "Skin type", "value": "All, even sensitive" } },
+        { "type": "fact", "settings": { "label": "Finish", "value": "Dewy" } },
+        { "type": "fact", "settings": { "label": "Size", "value": "50 ml" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,194 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'nn.home_hero.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'nn.home_hero.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_text = 'nn.home_hero.text_html' | t
+  if section.settings.text != blank
+    assign t_text = section.settings.text
+  endif
+  assign t_button_label = 'nn.home_hero.button_label' | t
+  if section.settings.button_label != blank
+    assign t_button_label = section.settings.button_label
+  endif
+  assign t_button_label_2 = 'nn.home_hero.button_label_2' | t
+  if section.settings.button_label_2 != blank
+    assign t_button_label_2 = section.settings.button_label_2
+  endif
+-%}
+{%- comment -%}
+  Impression hero: copy on a ruled claim register beside a square cut image frame, with
+  ingredient chips set around the frame and a small product card resting at its base.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign product = section.settings.product
+  if product == blank
+    for candidate in collections.all.products limit: 20
+      if candidate.featured_media
+        assign product = candidate
+        break
+      endif
+    endfor
+  endif
+  assign image = section.settings.image
+  if image == blank and section.settings.image_collection != blank
+    assign image = section.settings.image_collection.featured_image
+  endif
+  if image == blank and product != blank
+    assign image = product.featured_media.preview_image
+  endif
+  assign heading_id = 'HomeHero-' | append: section.id
+-%}
+<section class="cm-vh cm-vh--{{ section.settings.height }} cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}" aria-labelledby="{{ heading_id }}">
+  <div class="cm-wrap cm-vh__grid cm-vh__grid--image-{{ section.settings.image_side }}">
+    <div class="cm-vh__copy">
+      {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <{{ section.settings.heading_tag }} class="cm-display cm-vh__title" id="{{ heading_id }}">{{ t_heading | escape }}</{{ section.settings.heading_tag }}>
+      {%- if t_text != blank -%}<div class="cm-rte cm-text--large cm-vh__text">{{ t_text }}</div>{%- endif -%}
+      {%- if t_button_label != blank or t_button_label_2 != blank -%}
+        <div class="cm-vh__actions">
+          {%- if t_button_label != blank -%}
+            <a class="cm-button cm-button--primary" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ t_button_label | escape }} {% render 'icon', name: 'arrow' %}</a>
+          {%- endif -%}
+          {%- if t_button_label_2 != blank -%}
+            <a class="cm-button cm-button--ghost" href="{{ section.settings.link_2 | default: routes.collections_url }}">{{ t_button_label_2 | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="cm-vh__stage">
+      <span class="cm-vh__halo" aria-hidden="true"></span>
+      <div class="cm-vh__arch">
+        {%- if image != blank -%}
+          {% render 'image', image: image, sizes: '(min-width: 990px) 45vw, 90vw', eager: section.settings.eager, class: 'cm-vh__img' %}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'cm-placeholder cm-vh__img' }}
+        {%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="cm-vh__chips" role="list">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign nn_bk = 'nn.home_hero.' | append: block.id | replace: '-', '_'
+              assign b_text = nn_bk | append: '_text' | t
+              if b_text contains 'translation missing'
+                assign b_text = ''
+              endif
+              if block.settings.text != blank
+                assign b_text = block.settings.text
+              endif
+            -%}
+            <li class="cm-vh__chip" style="--cm-i: {{ forloop.index }}; --chip-dot: {{ block.settings.dot }};" {{ block.shopify_attributes }}>{{ b_text | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.show_product and product != blank -%}
+        <article class="cm-vh__product">
+          <div class="cm-vh__thumb">
+            {%- if product.featured_media -%}
+              {% render 'image', image: product.featured_media.preview_image, sizes: '72px', max: 240, alt: '' %}
+            {%- endif -%}
+          </div>
+          <div class="cm-vh__product-info">
+            <h3 class="cm-vh__product-title"><a class="cm-card__link" href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+            {% render 'price', product: product %}
+          </div>
+          {% render 'icon', name: 'arrow' %}
+        </article>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_hero",
+  "class": "cm-shopify-section",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.html_tag",
+      "options": [
+        { "value": "h1", "label": "t:options.heading_h1" },
+        { "value": "h2", "label": "t:options.heading_h2" }
+      ],
+      "default": "h2"
+    },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label" },
+    { "type": "url", "id": "link", "label": "t:labels.link" },
+    { "type": "text", "id": "button_label_2", "label": "t:labels.button_label_2" },
+    { "type": "url", "id": "link_2", "label": "t:labels.link_2" },
+    { "type": "header", "content": "t:labels.image" },
+    { "type": "image_picker", "id": "image", "label": "t:labels.image" },
+    { "type": "collection", "id": "image_collection", "label": "t:labels.image_collection", "info": "t:info.image_collection" },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "t:labels.image_side",
+      "options": [
+        { "value": "start", "label": "t:options.position_start" },
+        { "value": "end", "label": "t:options.position_end" }
+      ],
+      "default": "end"
+    },
+    { "type": "checkbox", "id": "eager", "label": "t:labels.load_first", "default": true, "info": "t:info.load_first" },
+    { "type": "product", "id": "product", "label": "t:labels.product", "info": "t:info.home_fallback_product" },
+    { "type": "checkbox", "id": "show_product", "label": "t:labels.show_product_card", "default": true },
+    { "type": "header", "content": "t:labels.layout" },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:labels.height",
+      "options": [
+        { "value": "short", "label": "t:options.short" },
+        { "value": "tall", "label": "t:options.tall" }
+      ],
+      "default": "tall"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "t:labels.spacing",
+      "options": [
+        { "value": "tight", "label": "t:options.space_tight" },
+        { "value": "regular", "label": "t:options.space_regular" },
+        { "value": "airy", "label": "t:options.space_airy" }
+      ],
+      "default": "regular"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-3" }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "t:names.chip",
+      "settings": [
+        { "type": "text", "id": "text", "label": "t:labels.text" },
+        { "type": "color", "id": "dot", "label": "t:labels.accent", "default": "#A8475A" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_hero",
+      "blocks": [
+        { "type": "chip", "settings": { "text": "Fragrance free", "dot": "#A8475A" } },
+        { "type": "chip", "settings": { "text": "pH balanced", "dot": "#7E9070" } },
+        { "type": "chip", "settings": { "text": "Vegan formula", "dot": "#C89B6D" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

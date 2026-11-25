@@ -1,0 +1,115 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_vendor": true,
+            "show_subtitle": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "skin": {
+          "type": "skin_types",
+          "settings": {
+            "tag_prefix": "skin:"
+          }
+        },
+        "picker": {
+          "type": "variant_picker",
+          "settings": {
+            "style": "chips"
+          }
+        },
+        "shade": {
+          "type": "shade_finder",
+          "settings": {
+            "open": false
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true,
+            "show_pickup": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "limit": 3
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "source": "shipping"
+          }
+        },
+        "ingredients": {
+          "type": "ingredients",
+          "settings": {
+            "list_open": false
+          }
+        },
+        "how_to": {
+          "type": "how_to_use",
+          "settings": {}
+        },
+        "routine": {
+          "type": "routine",
+          "settings": {
+            "time": "both"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "skin",
+        "picker",
+        "shade",
+        "buy",
+        "description",
+        "complementary",
+        "shipping",
+        "ingredients",
+        "how_to",
+        "routine"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "gallery_layout": "arch",
+        "media_position": "start",
+        "info_style": "tray",
+        "sticky_info": true,
+        "colour_gallery": true,
+        "details_position": "band",
+        "band_scheme": "scheme-4"
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "layout": "rail",
+        "limit": 6,
+        "columns": 4,
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

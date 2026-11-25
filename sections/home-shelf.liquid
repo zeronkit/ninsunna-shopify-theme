@@ -1,0 +1,152 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'nn.home_shelf.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'nn.home_shelf.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+-%}
+{%- comment -%}
+  Product shelf: a pill switch between collections, each shown as an arrow carousel.
+  The switch is plain radio inputs, so it works without JavaScript. Tabs without a collection
+  show the newest store products, offset per tab so every tab differs.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign limit = section.settings.limit
+  assign newest = collections.all.products | sort: 'published_at' | reverse
+  assign tab_count = section.blocks.size
+  if tab_count == 0
+    assign tab_count = 1
+  endif
+  assign group = 'Shelf-' | append: section.id
+-%}
+<section class="cm-section cm-shelf cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}">
+  <div class="cm-wrap">
+    <div class="cm-shelf__head cm-center">
+      {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="cm-h2" id="{{ group }}-title">{{ t_heading | escape }}</h2>
+      {%- if section.blocks.size > 1 -%}
+        <fieldset class="cm-shelf__tabs">
+          <legend class="cm-visually-hidden">{{ t_heading | escape }}</legend>
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign nn_bk = 'nn.home_shelf.' | append: block.id | replace: '-', '_'
+              assign b_label = nn_bk | append: '_label' | t
+              if b_label contains 'translation missing'
+                assign b_label = ''
+              endif
+              if block.settings.label != blank
+                assign b_label = block.settings.label
+              endif
+            -%}
+            <label class="cm-shelf__tab" {{ block.shopify_attributes }}>
+              <input class="cm-visually-hidden" type="radio" name="{{ group }}" value="{{ forloop.index }}"{% if forloop.first %} checked{% endif %}>
+              <span>{{ b_label | default: block.settings.collection.title | default: t_heading | escape }}</span>
+            </label>
+          {%- endfor -%}
+        </fieldset>
+      {%- endif -%}
+    </div>
+
+    {%- for i in (1..tab_count) -%}
+      {%- liquid
+        assign block = section.blocks[forloop.index0]
+        assign nn_bk = 'nn.home_shelf.' | append: block.id | replace: '-', '_'
+        assign b_label = nn_bk | append: '_label' | t
+        if b_label contains 'translation missing'
+          assign b_label = ''
+        endif
+        if block.settings.label != blank
+          assign b_label = block.settings.label
+        endif
+        assign collection = block.settings.collection
+        if collection != blank and collection.products_count > 0
+          assign products = collection.products
+          assign offset = 0
+        else
+          assign collection = blank
+          assign products = newest
+          assign offset = forloop.index0 | times: limit
+          if offset >= newest.size
+            assign offset = 0
+          endif
+        endif
+        assign label = b_label | default: collection.title | default: t_heading
+      -%}
+      <cm-slider class="cm-shelf__panel cm-slider" data-shelf="{{ i }}"{% if section.blocks.size > 1 %} role="group" aria-label="{{ label | escape }}"{% endif %}>
+        <div class="cm-shelf__bar">
+          {%- if section.settings.show_arrows -%}{% render 'slider-controls', label: label %}{%- endif -%}
+          {%- if section.settings.show_view_all -%}
+            <a class="cm-button cm-button--text" href="{{ collection.url | default: routes.all_products_collection_url }}">
+              {{ 'collections.view_all' | t }}<span class="cm-visually-hidden">: {{ label | escape }}</span> {% render 'icon', name: 'arrow' %}
+            </a>
+          {%- endif -%}
+        </div>
+        <ul class="cm-grid cm-grid--{{ section.settings.columns }} cm-grid--m2 cm-grid--rail" role="list" data-cm-slider-track>
+          {%- if products.size > 0 -%}
+            {%- for product in products limit: limit offset: offset -%}
+              <li>{% render 'product-card', product: product %}</li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for p in (1..4) -%}
+              <li>{% render 'product-card', product: blank, placeholder_index: p %}</li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+        <span class="cm-slider__progress" data-cm-slider-progress hidden aria-hidden="true"><span></span></span>
+      </cm-slider>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_shelf",
+  "class": "cm-shopify-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "range", "id": "limit", "label": "t:labels.products_to_show", "min": 2, "max": 16, "step": 1, "default": 8 },
+    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_arrows", "label": "t:labels.show_arrows_rail", "default": true },
+    { "type": "checkbox", "id": "show_view_all", "label": "t:labels.show_view_all", "default": true },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "t:labels.spacing",
+      "options": [
+        { "value": "tight", "label": "t:options.space_tight" },
+        { "value": "regular", "label": "t:options.space_regular" },
+        { "value": "airy", "label": "t:options.space_airy" }
+      ],
+      "default": "regular"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "t:names.tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.tab_label", "info": "t:info.tab_label" },
+        { "type": "collection", "id": "collection", "label": "t:labels.collection", "info": "t:info.home_fallback_products" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_shelf",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "Skincare" } },
+        { "type": "tab", "settings": { "label": "Make-up" } },
+        { "type": "tab", "settings": { "label": "Haircare" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Params: article, sizes
+{%- endcomment -%}
+{%- assign sizes = sizes | default: '(min-width: 990px) 33vw, 100vw' -%}
+<article class="cm-text-card cm-article-card">
+  {%- if article.image -%}
+    <div class="cm-article-card__media">
+      {% render 'image', image: article.image, sizes: sizes, max: 1200, alt: '' %}
+    </div>
+  {%- endif -%}
+  <p class="cm-eyebrow">{{ article.published_at | time_tag: format: 'date' }}</p>
+  <h3 class="cm-h4"><a class="cm-card__link" href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+  {%- if article.excerpt != blank -%}
+    <div class="cm-small cm-muted">{{ article.excerpt | strip_html | truncatewords: 24 }}</div>
+  {%- else -%}
+    <p class="cm-small cm-muted">{{ article.content | strip_html | truncatewords: 24 }}</p>
+  {%- endif -%}
+</article>

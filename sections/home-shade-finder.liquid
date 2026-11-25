@@ -1,0 +1,188 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'nn.home_shade_finder.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'nn.home_shade_finder.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_text = 'nn.home_shade_finder.text_html' | t
+  if section.settings.text != blank
+    assign t_text = section.settings.text
+  endif
+-%}
+{%- comment -%}
+  Shade finder: skin-tone swatches as a radio group. The chosen shade shows its undertone,
+  a short note and matching products. Works without JavaScript. Shades without a collection
+  show store products, offset per shade so every shade differs.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign limit = section.settings.limit
+  assign group = 'Shade-' | append: section.id
+  assign store_products = collections.all.products
+-%}
+<section class="cm-section cm-shades cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}">
+  <div class="cm-wrap cm-shades__grid">
+    <div class="cm-shades__intro">
+      {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="cm-h2">{{ t_heading | escape }}</h2>
+      {%- if t_text != blank -%}<div class="cm-rte cm-muted">{{ t_text }}</div>{%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <fieldset class="cm-shades__picker">
+          <legend class="cm-shades__legend cm-small">{{ 'sections.home.shade_legend' | t }}</legend>
+          <div class="cm-shades__options">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign nn_bk = 'nn.home_shade_finder.' | append: block.id | replace: '-', '_'
+                assign b_name = nn_bk | append: '_name' | t
+                if b_name contains 'translation missing'
+                  assign b_name = ''
+                endif
+                if block.settings.name != blank
+                  assign b_name = block.settings.name
+                endif
+                assign b_text = nn_bk | append: '_text' | t
+                if b_text contains 'translation missing'
+                  assign b_text = ''
+                endif
+                if block.settings.text != blank
+                  assign b_text = block.settings.text
+                endif
+              -%}
+              <label class="cm-shades__option" {{ block.shopify_attributes }}>
+                <input class="cm-visually-hidden" type="radio" name="{{ group }}" value="{{ forloop.index }}"{% if forloop.first %} checked{% endif %}>
+                <span class="cm-shades__dot" style="--shade: {{ block.settings.colour }};" aria-hidden="true"></span>
+                <span class="cm-shades__name">{{ b_name | escape }}</span>
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endif -%}
+    </div>
+
+    <div class="cm-shades__panels">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign nn_bk = 'nn.home_shade_finder.' | append: block.id | replace: '-', '_'
+          assign b_name = nn_bk | append: '_name' | t
+          if b_name contains 'translation missing'
+            assign b_name = ''
+          endif
+          if block.settings.name != blank
+            assign b_name = block.settings.name
+          endif
+          assign b_text = nn_bk | append: '_text' | t
+          if b_text contains 'translation missing'
+            assign b_text = ''
+          endif
+          if block.settings.text != blank
+            assign b_text = block.settings.text
+          endif
+        -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign offset = 0
+          if collection != blank and collection.products_count > 0
+            assign products = collection.products
+          else
+            assign collection = blank
+            assign products = store_products
+            assign offset = forloop.index0 | times: limit
+            if offset >= store_products.size
+              assign offset = 0
+            endif
+          endif
+          assign undertone_key = 'sections.home.undertone_' | append: block.settings.undertone
+        -%}
+        <div class="cm-shades__panel" data-shade="{{ forloop.index }}">
+          <div class="cm-shades__detail">
+            <span class="cm-shades__swatch" style="--shade: {{ block.settings.colour }};" aria-hidden="true"></span>
+            <div>
+              <h3 class="cm-h3">{{ b_name | escape }}</h3>
+              <p class="cm-shades__tone cm-small">{{ undertone_key | t }}</p>
+            </div>
+            {%- if b_text != blank -%}<p class="cm-shades__note cm-muted">{{ b_text | escape }}</p>{%- endif -%}
+            <a class="cm-button cm-button--ghost cm-shades__link" href="{{ collection.url | default: routes.all_products_collection_url }}">{{ 'sections.home.shop_shade' | t: shade: b_name }} {% render 'icon', name: 'arrow' %}</a>
+          </div>
+          <ul class="cm-grid cm-grid--2 cm-grid--m2 cm-shades__products" role="list">
+            {%- if products.size > 0 -%}
+              {%- for product in products limit: limit offset: offset -%}
+                <li>{% render 'product-card', product: product, sizes: '(min-width: 990px) 22vw, 50vw' %}</li>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for p in (1..2) -%}
+                <li>{% render 'product-card', product: blank, placeholder_index: p %}</li>
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_shades",
+  "class": "cm-shopify-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" },
+    { "type": "range", "id": "limit", "label": "t:labels.products_to_show", "min": 2, "max": 6, "step": 2, "default": 2 },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "t:labels.spacing",
+      "options": [
+        { "value": "tight", "label": "t:options.space_tight" },
+        { "value": "regular", "label": "t:options.space_regular" },
+        { "value": "airy", "label": "t:options.space_airy" }
+      ],
+      "default": "regular"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-3" }
+  ],
+  "blocks": [
+    {
+      "type": "shade",
+      "name": "t:names.shade",
+      "settings": [
+        { "type": "text", "id": "name", "label": "t:labels.shade_name" },
+        { "type": "color", "id": "colour", "label": "t:labels.shade_colour", "default": "#E8C4A6" },
+        {
+          "type": "select",
+          "id": "undertone",
+          "label": "t:labels.undertone",
+          "options": [
+            { "value": "warm", "label": "t:options.undertone_warm" },
+            { "value": "neutral", "label": "t:options.undertone_neutral" },
+            { "value": "cool", "label": "t:options.undertone_cool" },
+            { "value": "olive", "label": "t:options.undertone_olive" }
+          ],
+          "default": "neutral"
+        },
+        { "type": "text", "id": "text", "label": "t:labels.text" },
+        { "type": "collection", "id": "collection", "label": "t:labels.collection", "info": "t:info.home_fallback_products" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_shades",
+      "blocks": [
+        { "type": "shade", "settings": { "name": "Fair", "colour": "#F3D9C6", "undertone": "cool", "text": "Very light skin with pink tones." } },
+        { "type": "shade", "settings": { "name": "Light", "colour": "#E8C4A6", "undertone": "neutral", "text": "Light skin with a soft peach glow." } },
+        { "type": "shade", "settings": { "name": "Medium", "colour": "#CF9F7A", "undertone": "warm", "text": "Golden and honey tones." } },
+        { "type": "shade", "settings": { "name": "Tan", "colour": "#A97552", "undertone": "olive", "text": "Warm tan skin with green or olive notes." } },
+        { "type": "shade", "settings": { "name": "Deep", "colour": "#6E4430", "undertone": "warm", "text": "Rich brown skin with red and gold notes." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

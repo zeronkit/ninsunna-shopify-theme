@@ -1,0 +1,212 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_quick_links_heading = 'nn.main_collection.quick_links_heading' | t
+  if section.settings.quick_links_heading != blank
+    assign t_quick_links_heading = section.settings.quick_links_heading
+  endif
+-%}
+{%- comment -%}
+  Collection: a ledger head (image beside the text, centred panel or minimal), a row of concern chips,
+  the toolbar and filter drawer, and a product grid that can hold routine tip tiles on page one.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  # A shopper's "Show" choice is kept in a hidden cart attribute, because Liquid cannot read URL parameters.
+  assign per_page = section.settings.per_page
+  assign chosen = cart.attributes['_cm_per_page'] | plus: 0
+  if section.settings.show_per_page and chosen >= 8 and chosen <= 48
+    assign per_page = chosen
+  endif
+
+  assign banner = section.settings.banner_style
+  assign banner_image = nil
+  if section.settings.show_image and banner != 'minimal'
+    assign banner_image = collection.image
+    if banner_image == blank
+      assign banner_image = collection.products.first.featured_media.preview_image
+    endif
+  endif
+-%}
+<section class="cm-section cm-collection color-{{ section.settings.color_scheme }}">
+  <div class="cm-wrap">
+    <header class="cm-cbanner cm-cbanner--{{ banner }}{% if banner_image %} cm-cbanner--has-image{% endif %} color-{{ section.settings.banner_scheme }}">
+      <div class="cm-cbanner__text">
+        <p class="cm-eyebrow">
+          {%- if section.settings.eyebrow != blank -%}
+            {{ section.settings.eyebrow | escape }}
+          {%- else -%}
+            {{ 'collections.product_count' | t: count: collection.products_count }}
+          {%- endif -%}
+        </p>
+        <h1 class="cm-h1">{{ collection.title | escape }}</h1>
+        {%- if section.settings.show_description and collection.description != blank -%}
+          <div class="cm-rte cm-cbanner__desc">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+      {%- if banner_image -%}
+        <div class="cm-cbanner__media">
+          {% render 'image', image: banner_image, sizes: '(min-width: 750px) 36vw, 80vw', max: 1400, eager: true, alt: '' %}
+        </div>
+      {%- endif -%}
+    </header>
+
+    {%- if section.settings.show_quick_links -%}
+      {%- liquid
+        assign quick_menu = section.settings.quick_links
+        assign quick_heading = t_quick_links_heading
+        if quick_heading == blank
+          assign quick_heading = 'collections.quick_links' | t
+        endif
+      -%}
+      {%- capture quick_items -%}
+        {%- if quick_menu.links.size > 0 -%}
+          {%- for link in quick_menu.links -%}
+            <li><a class="cm-concern{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign quick_count = 0 -%}
+          {%- for c in collections limit: 30 -%}
+            {%- if quick_count < 8 and c.handle != collection.handle and c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0 -%}
+              {%- assign quick_count = quick_count | plus: 1 -%}
+              <li><a class="cm-concern" href="{{ c.url }}">{{ c.title | escape }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- if quick_items != blank -%}
+        <nav class="cm-concerns" aria-labelledby="Concerns-{{ section.id }}">
+          <h2 class="cm-concerns__label" id="Concerns-{{ section.id }}">{{ quick_heading | escape }}</h2>
+          <ul class="cm-concerns__list" role="list">{{ quick_items }}</ul>
+        </nav>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- paginate collection.products by per_page -%}
+      <cm-facets class="cm-facets" data-section-id="{{ section.id }}">
+        {%- assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by -%}
+        {% render 'facets',
+          filters: collection.filters,
+          sort_options: collection.sort_options,
+          sort_by: collection.sort_by,
+          default_sort: collection.default_sort_by,
+          count: collection.products_count,
+          section_id: section.id,
+          clear_url: clear_url,
+          enable_filtering: section.settings.enable_filtering,
+          enable_sorting: section.settings.enable_sorting,
+          show_colour_bar: section.settings.show_colour_bar,
+          scheme: section.settings.color_scheme,
+          show_per_page: section.settings.show_per_page,
+          per_page: per_page
+        %}
+
+        <div class="cm-facets__results" data-cm-results>
+          {%- if collection.products.size > 0 -%}
+            <ul class="cm-grid cm-grid--{{ section.settings.columns }} cm-grid--m{{ section.settings.columns_mobile }}" role="list">
+              {%- for product in collection.products -%}
+                {%- liquid
+                  assign eager = false
+                  if forloop.index <= 2
+                    assign eager = true
+                  endif
+                -%}
+                {%- if paginate.current_page == 1 -%}
+                  {%- for block in section.blocks -%}
+                    {%- if block.settings.position == forloop.parentloop.index -%}
+                      <li class="cm-tile-cell">{% render 'collection-tile', block: block %}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+                <li>{% render 'product-card', product: product, eager: eager %}</li>
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            <div class="cm-empty cm-empty--soft">
+              <p class="cm-h4">{{ 'collections.empty' | t }}</p>
+              <p class="cm-muted">{{ 'collections.empty_hint' | t }}</p>
+              <a class="cm-button cm-button--ghost" href="{{ clear_url }}" data-cm-facet-link>{{ 'collections.clear_all' | t }}</a>
+            </div>
+          {%- endif -%}
+          {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
+          {% render 'pagination', paginate: paginate, style: section.settings.pagination_style, shown: shown %}
+        </div>
+      </cm-facets>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.collection_grid",
+  "class": "cm-shopify-section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "header", "content": "t:labels.collection_banner" },
+    {
+      "type": "select",
+      "id": "banner_style",
+      "label": "t:labels.banner_style",
+      "options": [
+        { "value": "arch", "label": "t:options.banner_window" },
+        { "value": "panel", "label": "t:options.banner_panel" },
+        { "value": "minimal", "label": "t:options.banner_minimal" }
+      ],
+      "default": "arch"
+    },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "info": "t:info.collection_eyebrow" },
+    { "type": "checkbox", "id": "show_description", "label": "t:labels.show_description", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "t:labels.show_collection_image", "default": true, "info": "t:info.collection_banner_image" },
+    { "type": "color_scheme", "id": "banner_scheme", "label": "t:labels.banner_scheme", "default": "scheme-3" },
+    { "type": "header", "content": "t:labels.concern_links" },
+    { "type": "checkbox", "id": "show_quick_links", "label": "t:labels.show_concern_links", "default": true },
+    { "type": "text", "id": "quick_links_heading", "label": "t:labels.heading" },
+    { "type": "link_list", "id": "quick_links", "label": "t:labels.menu", "info": "t:info.concern_links" },
+    { "type": "header", "content": "t:labels.product_grid" },
+    { "type": "range", "id": "per_page", "label": "t:labels.products_per_page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:labels.pagination_style",
+      "options": [
+        { "value": "numbered", "label": "t:options.pagination_numbered" },
+        { "value": "load_more", "label": "t:options.pagination_load_more" },
+        { "value": "infinite", "label": "t:options.pagination_infinite" }
+      ],
+      "default": "load_more"
+    },
+    { "type": "checkbox", "id": "show_per_page", "label": "t:labels.show_per_page", "default": true, "info": "t:info.show_per_page" },
+    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:labels.columns_mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    { "type": "checkbox", "id": "enable_filtering", "label": "t:labels.enable_filtering", "default": true, "info": "t:info.filters" },
+    { "type": "checkbox", "id": "show_colour_bar", "label": "t:labels.show_shade_bar", "default": true, "info": "t:info.colour_bar" },
+    { "type": "checkbox", "id": "enable_sorting", "label": "t:labels.enable_sorting", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "t:names.routine_tile",
+      "limit": 4,
+      "settings": [
+        { "type": "range", "id": "position", "label": "t:labels.tile_position", "min": 1, "max": 24, "step": 1, "default": 5, "info": "t:info.tile_position" },
+        { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+        { "type": "text", "id": "heading", "label": "t:labels.heading" },
+        { "type": "richtext", "id": "text", "label": "t:labels.text" },
+        { "type": "image_picker", "id": "image", "label": "t:labels.image" },
+        { "type": "url", "id": "link", "label": "t:labels.link" },
+        { "type": "text", "id": "link_label", "label": "t:labels.button_label" },
+        { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-4" }
+      ]
+    }
+  ]
+}
+{% endschema %}

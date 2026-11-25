@@ -1,0 +1,115 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'nn.home_newsletter.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'nn.home_newsletter.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_text = 'nn.home_newsletter.text_html' | t
+  if section.settings.text != blank
+    assign t_text = section.settings.text
+  endif
+-%}
+{%- comment -%}
+  Join the list: a frieze bound panel with a square cut image, a short list of perks and the
+  shared newsletter form. Without an image it uses the first store product image.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign image = section.settings.image
+  if image == blank and section.settings.show_image
+    for candidate in collections.all.products limit: 10
+      if candidate.featured_media
+        assign image = candidate.featured_media.preview_image
+        break
+      endif
+    endfor
+  endif
+  assign form_id = 'Newsletter-' | append: section.id
+-%}
+<section class="cm-section cm-join cm-home--{{ section.settings.spacing }}">
+  <div class="cm-wrap">
+    <div class="cm-join__panel color-{{ section.settings.color_scheme }}{% if section.settings.show_image %} cm-join__panel--image{% endif %}">
+      {%- if section.settings.show_image -%}
+        <div class="cm-join__arch">
+          {%- if image != blank -%}
+            {% render 'image', image: image, sizes: '(min-width: 990px) 30vw, 60vw', max: 1200, alt: '' %}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'cm-placeholder' }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="cm-join__copy">
+        {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="cm-h2">{{ t_heading | escape }}</h2>
+        {%- if t_text != blank -%}<div class="cm-rte cm-muted">{{ t_text }}</div>{%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <ul class="cm-join__perks" role="list">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign nn_bk = 'nn.home_newsletter.' | append: block.id | replace: '-', '_'
+                assign b_text = nn_bk | append: '_text' | t
+                if b_text contains 'translation missing'
+                  assign b_text = ''
+                endif
+                if block.settings.text != blank
+                  assign b_text = block.settings.text
+                endif
+              -%}
+              <li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}<span>{{ b_text | escape }}</span></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {% render 'newsletter-form', id: form_id %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_newsletter",
+  "class": "cm-shopify-section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" },
+    { "type": "paragraph", "content": "t:info.newsletter" },
+    { "type": "checkbox", "id": "show_image", "label": "t:labels.show_image", "default": true },
+    { "type": "image_picker", "id": "image", "label": "t:labels.image" },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "t:labels.spacing",
+      "options": [
+        { "value": "tight", "label": "t:options.space_tight" },
+        { "value": "regular", "label": "t:options.space_regular" },
+        { "value": "airy", "label": "t:options.space_airy" }
+      ],
+      "default": "regular"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-3" }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "t:names.perk",
+      "settings": [{ "type": "text", "id": "text", "label": "t:labels.text" }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_newsletter",
+      "blocks": [
+        { "type": "perk", "settings": { "text": "Samples with your first order" } },
+        { "type": "perk", "settings": { "text": "Early access to new shades" } },
+        { "type": "perk", "settings": { "text": "No spam, ever" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

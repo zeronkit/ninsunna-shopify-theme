@@ -1,0 +1,32 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Turns a metafield value, a setting or a piece of HTML into a "|" separated list.
+  Works with single line text, multi-line text and list metafields.
+  Params:
+    value: the text or list
+    by: 'lines' (one item per line or paragraph) or 'commas' (also splits at ", " and ";")
+  Usage: capture items; render 'meta-list', value: x, by: 'lines'; endcapture; assign items = items | split: '|'
+{%- endcomment -%}
+{%- liquid
+  assign out = ''
+  for entry in value
+    assign text = entry | append: '' | replace: '|', '/' | replace: '</p>', '|' | replace: '</li>', '|' | replace: '<br>', '|' | replace: '<br/>', '|' | newline_to_br | replace: '<br />', '|' | strip_html
+    if by == 'commas'
+      assign text = text | replace: ', ', '|' | replace: ';', '|'
+    endif
+    assign parts = text | split: '|'
+    for part in parts
+      assign clean = part | strip
+      # Ingredient lists usually end with a full stop that is not part of the last name.
+      assign last_char = clean | slice: -1
+      if by == 'commas' and last_char == '.'
+        assign keep = clean.size | minus: 1
+        assign clean = clean | slice: 0, keep | strip
+      endif
+      if clean != blank
+        assign out = out | append: clean | append: '|'
+      endif
+    endfor
+  endfor
+  echo out
+-%}

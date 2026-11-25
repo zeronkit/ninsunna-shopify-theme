@@ -1,0 +1,359 @@
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero",
+      "blocks": {
+        "chip-1": {
+          "type": "chip",
+          "settings": {
+            "dot": "#A8475A"
+          }
+        },
+        "chip-2": {
+          "type": "chip",
+          "settings": {
+            "dot": "#7E9070"
+          }
+        },
+        "chip-3": {
+          "type": "chip",
+          "settings": {
+            "dot": "#C89B6D"
+          }
+        }
+      },
+      "block_order": [
+        "chip-1",
+        "chip-2",
+        "chip-3"
+      ],
+      "settings": {
+        "heading_tag": "h1",
+        "image_side": "end",
+        "eager": true,
+        "show_product": true,
+        "height": "tall",
+        "spacing": "regular",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "promise": {
+      "type": "home-promise",
+      "blocks": {
+        "p-1": {
+          "type": "promise",
+          "settings": {
+            "icon": "leaf"
+          }
+        },
+        "p-2": {
+          "type": "promise",
+          "settings": {
+            "icon": "heart"
+          }
+        },
+        "p-3": {
+          "type": "promise",
+          "settings": {
+            "icon": "flask"
+          }
+        },
+        "p-4": {
+          "type": "promise",
+          "settings": {
+            "icon": "refill"
+          }
+        }
+      },
+      "block_order": [
+        "p-1",
+        "p-2",
+        "p-3",
+        "p-4"
+      ],
+      "settings": {
+        "heading": "",
+        "spacing": "tight",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "shelf": {
+      "type": "home-shelf",
+      "blocks": {
+        "tab-1": {
+          "type": "tab",
+          "settings": {}
+        },
+        "tab-2": {
+          "type": "tab",
+          "settings": {}
+        },
+        "tab-3": {
+          "type": "tab",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "tab-1",
+        "tab-2",
+        "tab-3"
+      ],
+      "settings": {
+        "limit": 8,
+        "columns": 4,
+        "show_arrows": true,
+        "show_view_all": true,
+        "spacing": "regular",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "shades": {
+      "type": "home-shade-finder",
+      "blocks": {
+        "shade-1": {
+          "type": "shade",
+          "settings": {
+            "colour": "#F3D9C6",
+            "undertone": "cool"
+          }
+        },
+        "shade-2": {
+          "type": "shade",
+          "settings": {
+            "colour": "#E8C4A6",
+            "undertone": "neutral"
+          }
+        },
+        "shade-3": {
+          "type": "shade",
+          "settings": {
+            "colour": "#CF9F7A",
+            "undertone": "warm"
+          }
+        },
+        "shade-4": {
+          "type": "shade",
+          "settings": {
+            "colour": "#A97552",
+            "undertone": "olive"
+          }
+        },
+        "shade-5": {
+          "type": "shade",
+          "settings": {
+            "colour": "#6E4430",
+            "undertone": "warm"
+          }
+        }
+      },
+      "block_order": [
+        "shade-1",
+        "shade-2",
+        "shade-3",
+        "shade-4",
+        "shade-5"
+      ],
+      "settings": {
+        "limit": 2,
+        "spacing": "regular",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "categories": {
+      "type": "home-categories",
+      "blocks": {
+        "c-1": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c-2": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c-3": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c-4": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c-5": {
+          "type": "collection",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "c-1",
+        "c-2",
+        "c-3",
+        "c-4",
+        "c-5"
+      ],
+      "settings": {
+        "shape": "arch",
+        "show_count": true,
+        "show_arrows": true,
+        "spacing": "regular",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "routine": {
+      "type": "home-routine",
+      "blocks": {
+        "s-1": {
+          "type": "step",
+          "settings": {
+            "time": "both"
+          }
+        },
+        "s-2": {
+          "type": "step",
+          "settings": {
+            "time": "pm"
+          }
+        },
+        "s-3": {
+          "type": "step",
+          "settings": {
+            "time": "both"
+          }
+        },
+        "s-4": {
+          "type": "step",
+          "settings": {
+            "time": "am"
+          }
+        }
+      },
+      "block_order": [
+        "s-1",
+        "s-2",
+        "s-3",
+        "s-4"
+      ],
+      "settings": {
+        "show_toggle": true,
+        "spacing": "regular",
+        "color_scheme": "scheme-4"
+      }
+    },
+    "spotlight": {
+      "type": "home-spotlight",
+      "blocks": {
+        "f-1": {
+          "type": "fact",
+          "settings": {}
+        },
+        "f-2": {
+          "type": "fact",
+          "settings": {}
+        },
+        "f-3": {
+          "type": "fact",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "f-1",
+        "f-2",
+        "f-3"
+      ],
+      "settings": {
+        "media_limit": 4,
+        "show_vendor": false,
+        "show_description": true,
+        "show_quantity": true,
+        "show_dynamic_checkout": true,
+        "image_side": "start",
+        "spacing": "regular",
+        "color_scheme": "scheme-5"
+      }
+    },
+    "ingredients": {
+      "type": "home-ingredients",
+      "blocks": {
+        "i-1": {
+          "type": "ingredient",
+          "settings": {
+            "colour": "#F1D6CF"
+          }
+        },
+        "i-2": {
+          "type": "ingredient",
+          "settings": {
+            "colour": "#DCE6EE"
+          }
+        },
+        "i-3": {
+          "type": "ingredient",
+          "settings": {
+            "colour": "#F6DFB8"
+          }
+        },
+        "i-4": {
+          "type": "ingredient",
+          "settings": {
+            "colour": "#E6E9DC"
+          }
+        },
+        "i-5": {
+          "type": "ingredient",
+          "settings": {
+            "colour": "#EADFEF"
+          }
+        }
+      },
+      "block_order": [
+        "i-1",
+        "i-2",
+        "i-3",
+        "i-4",
+        "i-5"
+      ],
+      "settings": {
+        "show_arrows": true,
+        "spacing": "regular",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "newsletter": {
+      "type": "home-newsletter",
+      "blocks": {
+        "k-1": {
+          "type": "perk",
+          "settings": {}
+        },
+        "k-2": {
+          "type": "perk",
+          "settings": {}
+        },
+        "k-3": {
+          "type": "perk",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "k-1",
+        "k-2",
+        "k-3"
+      ],
+      "settings": {
+        "show_image": true,
+        "spacing": "regular",
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "promise",
+    "shelf",
+    "shades",
+    "categories",
+    "routine",
+    "spotlight",
+    "ingredients",
+    "newsletter"
+  ]
+}

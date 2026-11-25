@@ -1,0 +1,19 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  CSS variables for one colour scheme. Derived tones use color-mix, so any colour works.
+  Params: id, bg, gradient (optional), text, accent, button, label
+{%- endcomment -%}
+.color-{{ id }} {
+  --cm-bg: {{ bg }};
+  --cm-bg-gradient: {% if gradient != blank %}{{ gradient }}{% else %}{{ bg }}{% endif %};
+  --cm-text: {{ text }};
+  --cm-accent: {{ accent }};
+  --cm-button: {{ button }};
+  --cm-button-label: {{ label }};
+  --cm-line: color-mix(in srgb, {{ text }} 22%, transparent);
+  --cm-muted: color-mix(in srgb, {{ text }} 82%, {{ bg }});
+  --cm-tint: color-mix(in srgb, {{ text }} 6%, transparent);
+  --cm-soft: color-mix(in srgb, {{ text }} 5%, {{ bg }});
+  background: var(--cm-bg-gradient);
+  color: var(--cm-text);
+}

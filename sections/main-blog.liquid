@@ -1,0 +1,98 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'nn.main_blog.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+-%}
+{%- comment -%}
+  Journal: an index head with topic pills, the newest post as a feature with a square cut
+  image on page one, then the rest in a grid.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="cm-section cm-journal color-{{ section.settings.color_scheme }}">
+  <div class="cm-wrap">
+    <header class="cm-journal__head">
+      {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="cm-h1">{{ blog.title | escape }}</h1>
+      {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
+        <nav aria-label="{{ 'blogs.tags' | t }}">
+          <ul class="cm-journal__tags" role="list">
+            <li><a class="cm-concern{% unless current_tags %} is-active{% endunless %}" href="{{ blog.url }}"{% unless current_tags %} aria-current="page"{% endunless %}>{{ 'blogs.all' | t }}</a></li>
+            {%- for tag in blog.all_tags -%}
+              <li>
+                <a class="cm-concern{% if current_tags contains tag %} is-active{% endif %}" href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{% render 'tag-label', tag: tag %}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </header>
+
+    {%- paginate blog.articles by section.settings.per_page -%}
+      {%- liquid
+        assign feature = false
+        assign grid_count = blog.articles.size
+        if section.settings.feature_first and paginate.current_page == 1 and blog.articles.size > 0
+          assign feature = true
+          assign grid_count = grid_count | minus: 1
+        endif
+      -%}
+      {%- if blog.articles.size == 0 -%}
+        <div class="cm-empty cm-empty--soft"><p class="cm-h4">{{ 'blogs.empty' | t }}</p></div>
+      {%- endif -%}
+      {%- for article in blog.articles -%}
+        {%- if forloop.first and feature -%}
+          {%- liquid
+            assign words = article.content | strip_html | split: ' ' | size
+            assign minutes = words | divided_by: 200 | plus: 1
+          -%}
+          <article class="cm-journal__feature color-{{ section.settings.feature_scheme }}">
+            <div class="cm-journal__feature-media">
+              {%- if article.image -%}
+                {% render 'image', image: article.image, sizes: '(min-width: 750px) 45vw, 100vw', max: 1600, eager: true, alt: '' %}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'cm-placeholder' }}
+              {%- endif -%}
+            </div>
+            <div class="cm-journal__feature-text">
+              <p class="cm-eyebrow">{{ article.published_at | time_tag: format: 'date' }} &middot; {{ 'blogs.read_time' | t: minutes: minutes }}</p>
+              <h2 class="cm-h2"><a class="cm-card__link" href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+              <p class="cm-muted">
+                {%- if article.excerpt != blank -%}{{ article.excerpt | strip_html | truncatewords: 34 }}{%- else -%}{{ article.content | strip_html | truncatewords: 34 }}{%- endif -%}
+              </p>
+              <span class="cm-button cm-button--ghost" aria-hidden="true">{{ 'blogs.read_more' | t }}</span>
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if grid_count > 0 -%}
+        <ul class="cm-grid cm-grid--{{ section.settings.columns }} cm-grid--m1 cm-journal__grid" role="list">
+          {%- for article in blog.articles -%}
+            {%- if forloop.first and feature -%}{%- continue -%}{%- endif -%}
+            <li>{% render 'article-card', article: article %}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.blog_posts",
+  "class": "cm-shopify-section",
+  "enabled_on": { "templates": ["blog"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "checkbox", "id": "show_tags", "label": "t:labels.show_tags", "default": true },
+    { "type": "checkbox", "id": "feature_first", "label": "t:labels.feature_first", "default": true },
+    { "type": "range", "id": "per_page", "label": "t:labels.posts_per_page", "min": 3, "max": 24, "step": 1, "default": 10 },
+    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "color_scheme", "id": "feature_scheme", "label": "t:labels.feature_scheme", "default": "scheme-3" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

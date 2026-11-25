@@ -1,0 +1,93 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign nn_bk = 'nn.main_product.' | append: block.id | replace: '-', '_'
+  assign b_heading = nn_bk | append: '_heading' | t
+  if b_heading contains 'translation missing'
+    assign b_heading = ''
+  endif
+  if block.settings.heading != blank
+    assign b_heading = block.settings.heading
+  endif
+  assign b_fallback = nn_bk | append: '_fallback' | t
+  if b_fallback contains 'translation missing'
+    assign b_fallback = ''
+  endif
+  if block.settings.fallback != blank
+    assign b_fallback = block.settings.fallback
+  endif
+  assign b_intro = nn_bk | append: '_intro' | t
+  if b_intro contains 'translation missing'
+    assign b_intro = ''
+  endif
+  if block.settings.intro != blank
+    assign b_intro = block.settings.intro
+  endif
+  assign b_steps = nn_bk | append: '_steps' | t
+  if b_steps contains 'translation missing'
+    assign b_steps = ''
+  endif
+  if block.settings.steps != blank
+    assign b_steps = block.settings.steps
+  endif
+  assign b_am_steps = nn_bk | append: '_am_steps' | t
+  if b_am_steps contains 'translation missing'
+    assign b_am_steps = ''
+  endif
+  if block.settings.am_steps != blank
+    assign b_am_steps = block.settings.am_steps
+  endif
+  assign b_pm_steps = nn_bk | append: '_pm_steps' | t
+  if b_pm_steps contains 'translation missing'
+    assign b_pm_steps = ''
+  endif
+  if block.settings.pm_steps != blank
+    assign b_pm_steps = block.settings.pm_steps
+  endif
+-%}
+{%- comment -%}
+  How to use: numbered steps plus amount and frequency chips.
+  Steps: metafield ninsunna.how_to_use (one step per line), then the "How to use" part of the
+  description, then the block's own steps.
+  Amount and frequency: metafields ninsunna.amount and ninsunna.frequency, then the block settings.
+  Params: product, block
+{%- endcomment -%}
+{%- liquid
+  capture steps_raw
+    render 'meta-list', value: product.metafields.ninsunna.how_to_use.value, by: 'lines'
+  endcapture
+  if steps_raw == blank
+    capture from_description
+      render 'description-part', description: product.description, want: 'how_to_use'
+    endcapture
+    capture steps_raw
+      render 'meta-list', value: from_description, by: 'lines'
+    endcapture
+  endif
+  if steps_raw == blank
+    capture steps_raw
+      render 'meta-list', value: b_steps, by: 'lines'
+    endcapture
+  endif
+  assign steps = steps_raw | split: '|'
+  assign amount = product.metafields.ninsunna.amount.value | default: block.settings.amount
+  assign frequency = product.metafields.ninsunna.frequency.value | default: block.settings.frequency
+-%}
+{%- if steps.size > 0 -%}
+  <div class="cm-how cm-ritual__card" {{ block.shopify_attributes }}>
+    <h2 class="cm-ritual__heading cm-h4">{{ b_heading | escape }}</h2>
+    {%- if amount != blank or frequency != blank -%}
+      <ul class="cm-tags" role="list">
+        {%- if amount != blank -%}<li class="cm-tag"><span class="cm-muted">{{ 'products.how_to.amount' | t }}</span> {{ amount | escape }}</li>{%- endif -%}
+        {%- if frequency != blank -%}<li class="cm-tag"><span class="cm-muted">{{ 'products.how_to.frequency' | t }}</span> {{ frequency | escape }}</li>{%- endif -%}
+      </ul>
+    {%- endif -%}
+    <ol class="cm-how__steps" role="list">
+      {%- for step in steps -%}
+        <li class="cm-how__step">
+          <span class="cm-how__number" aria-hidden="true">{{ forloop.index }}</span>
+          <span><span class="cm-visually-hidden">{{ 'products.how_to.step' | t: number: forloop.index }}: </span>{{ step | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+{%- endif -%}

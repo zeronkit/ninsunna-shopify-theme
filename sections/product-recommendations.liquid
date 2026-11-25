@@ -1,0 +1,95 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'nn.product_recommendations.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'nn.product_recommendations.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+-%}
+{%- comment -%}
+  Related products. Shopify's recommendations load after the page; until then (and when Shopify has none)
+  the section shows other products from this product's first collection, or the newest products in the store.
+{%- endcomment -%}
+{{ 'product.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign is_rail = false
+  if section.settings.layout == 'rail'
+    assign is_rail = true
+  endif
+  assign fallback = blank
+  unless recommendations.performed
+    assign source = product.collections.first.products
+    if source == blank or source.size < 2
+      assign source = collections.all.products
+    endif
+    assign fallback = source
+  endunless
+-%}
+<section class="cm-section cm-related color-{{ section.settings.color_scheme }}">
+  <cm-recommendations
+    class="cm-wrap"
+    data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related"
+  >
+    {%- capture items -%}
+      {%- if recommendations.performed -%}
+        {%- for rec in recommendations.products -%}
+          <li>{% render 'product-card', product: rec %}</li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign count = 0 -%}
+        {%- for rec in fallback -%}
+          {%- if rec.id == product.id -%}{%- continue -%}{%- endif -%}
+          {%- if count >= section.settings.limit -%}{%- break -%}{%- endif -%}
+          {%- assign count = count | plus: 1 -%}
+          <li>{% render 'product-card', product: rec %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- if items != blank -%}
+      <cm-slider class="cm-slider cm-related__panel">
+        <div class="cm-section__head cm-related__head">
+          <div>
+            {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+            <h2 class="cm-h3">{{ t_heading | escape }}</h2>
+          </div>
+          {%- if is_rail -%}
+            <div class="cm-section__actions">{% render 'slider-controls', label: t_heading %}</div>
+          {%- endif -%}
+        </div>
+        <ul class="cm-grid cm-grid--{{ section.settings.columns }} cm-grid--m2{% if is_rail %} cm-grid--rail{% endif %}" role="list"{% if is_rail %} data-cm-slider-track{% endif %}>
+          {{ items }}
+        </ul>
+      </cm-slider>
+    {%- endif -%}
+  </cm-recommendations>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.related_products",
+  "class": "cm-shopify-section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "paragraph", "content": "t:info.related" },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [
+        { "value": "rail", "label": "t:options.scroll_rail" },
+        { "value": "grid", "label": "t:options.grid" }
+      ],
+      "default": "rail"
+    },
+    { "type": "range", "id": "limit", "label": "t:labels.products_to_show", "min": 2, "max": 10, "step": 1, "default": 6 },
+    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-3" }
+  ],
+  "presets": [{ "name": "t:names.related_products" }]
+}
+{% endschema %}

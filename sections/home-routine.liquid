@@ -1,0 +1,153 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'nn.home_routine.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'nn.home_routine.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_text = 'nn.home_routine.text_html' | t
+  if section.settings.text != blank
+    assign t_text = section.settings.text
+  endif
+-%}
+{%- comment -%}
+  Routine steps: a skincare ritual as a connected path of steps, each with one product.
+  An optional morning and evening switch (radio inputs, no JavaScript) hides the steps
+  that do not belong to the chosen time. Steps without a product use store products.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign group = 'Routine-' | append: section.id
+  assign store_products = collections.all.products
+-%}
+<section class="cm-section cm-routine cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}">
+  <div class="cm-wrap">
+    <div class="cm-routine__head">
+      <div>
+        {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="cm-h2">{{ t_heading | escape }}</h2>
+        {%- if t_text != blank -%}<div class="cm-rte cm-muted">{{ t_text }}</div>{%- endif -%}
+      </div>
+      {%- if section.settings.show_toggle -%}
+        <fieldset class="cm-routine__switch">
+          <legend class="cm-visually-hidden">{{ 'sections.home.routine_filter' | t }}</legend>
+          <label><input class="cm-visually-hidden" type="radio" name="{{ group }}" value="all" checked><span>{{ 'sections.home.routine_all' | t }}</span></label>
+          <label><input class="cm-visually-hidden" type="radio" name="{{ group }}" value="am"><span>{% render 'home-icon', name: 'sun' %}{{ 'sections.home.routine_am' | t }}</span></label>
+          <label><input class="cm-visually-hidden" type="radio" name="{{ group }}" value="pm"><span>{% render 'home-icon', name: 'moon' %}{{ 'sections.home.routine_pm' | t }}</span></label>
+        </fieldset>
+      {%- endif -%}
+    </div>
+
+    <ol class="cm-routine__path" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign nn_bk = 'nn.home_routine.' | append: block.id | replace: '-', '_'
+          assign b_title = nn_bk | append: '_title' | t
+          if b_title contains 'translation missing'
+            assign b_title = ''
+          endif
+          if block.settings.title != blank
+            assign b_title = block.settings.title
+          endif
+          assign b_text = nn_bk | append: '_text' | t
+          if b_text contains 'translation missing'
+            assign b_text = ''
+          endif
+          if block.settings.text != blank
+            assign b_text = block.settings.text
+          endif
+        -%}
+        {%- liquid
+          assign product = block.settings.product
+          if product == blank
+            assign product = store_products[forloop.index0]
+          endif
+          assign time_key = 'sections.home.routine_' | append: block.settings.time
+        -%}
+        <li class="cm-routine__step" data-time="{{ block.settings.time }}" style="--cm-i: {{ forloop.index }};" {{ block.shopify_attributes }}>
+          <div class="cm-routine__dish">
+            {%- if product.featured_media -%}
+              {% render 'image', image: product.featured_media.preview_image, sizes: '(min-width: 990px) 12rem, 40vw', max: 600, alt: '' %}
+            {%- else -%}
+              {{ 'product-2' | placeholder_svg_tag: 'cm-placeholder' }}
+            {%- endif -%}
+          </div>
+          <p class="cm-routine__label cm-small">
+            <span>{{ 'sections.home.step' | t: number: forloop.index }}</span>
+            <span class="cm-routine__time">{{ time_key | t }}</span>
+          </p>
+          <h3 class="cm-h4">{{ b_title | escape }}</h3>
+          {%- if b_text != blank -%}<p class="cm-small cm-muted">{{ b_text | escape }}</p>{%- endif -%}
+          {%- if product != blank -%}
+            <p class="cm-routine__product">
+              <a href="{{ product.url }}">{{ product.title | escape }}</a>
+              {% render 'price', product: product %}
+            </p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_routine",
+  "class": "cm-shopify-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" },
+    { "type": "checkbox", "id": "show_toggle", "label": "t:labels.show_routine_toggle", "default": true },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "t:labels.spacing",
+      "options": [
+        { "value": "tight", "label": "t:options.space_tight" },
+        { "value": "regular", "label": "t:options.space_regular" },
+        { "value": "airy", "label": "t:options.space_airy" }
+      ],
+      "default": "regular"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-4" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:names.step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "t:labels.heading" },
+        { "type": "text", "id": "text", "label": "t:labels.text" },
+        {
+          "type": "select",
+          "id": "time",
+          "label": "t:labels.time_of_day",
+          "options": [
+            { "value": "both", "label": "t:options.time_both" },
+            { "value": "am", "label": "t:options.time_am" },
+            { "value": "pm", "label": "t:options.time_pm" }
+          ],
+          "default": "both"
+        },
+        { "type": "product", "id": "product", "label": "t:labels.product", "info": "t:info.home_fallback_product" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_routine",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Cleanse", "text": "Lift away the day without stripping the skin.", "time": "both" } },
+        { "type": "step", "settings": { "title": "Treat", "text": "A serum for the one thing you want to change.", "time": "pm" } },
+        { "type": "step", "settings": { "title": "Moisturise", "text": "Seal in water with a light cream.", "time": "both" } },
+        { "type": "step", "settings": { "title": "Protect", "text": "Daily sun care, even on grey days.", "time": "am" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

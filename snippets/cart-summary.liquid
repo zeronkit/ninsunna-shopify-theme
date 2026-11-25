@@ -1,0 +1,47 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Order level discounts, subtotal and checkout buttons.
+  Params: form_id, show_note
+{%- endcomment -%}
+<div class="cm-summary">
+  {%- if show_note -%}
+    <details class="cm-fold cm-summary__note"{% if cart.note != blank %} open{% endif %}>
+      <summary class="cm-fold__summary"><span>{{ 'cart.note' | t }}</span>{% render 'icon', name: 'plus' %}</summary>
+      <label class="cm-visually-hidden" for="{{ form_id }}-note">{{ 'cart.note' | t }}</label>
+      <textarea class="cm-input" id="{{ form_id }}-note" name="note" form="{{ form_id }}" rows="3" data-cm-note>{{ cart.note }}</textarea>
+    </details>
+  {%- endif -%}
+
+  {%- if cart.cart_level_discount_applications.size > 0 -%}
+    <ul class="cm-summary__discounts" role="list">
+      {%- for discount in cart.cart_level_discount_applications -%}
+        <li class="cm-discount">
+          <span>{{ discount.title | escape }}</span>
+          <span>-{{ discount.total_allocated_amount | money }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <p class="cm-summary__total">
+    <span>{{ 'cart.subtotal' | t }}</span>
+    <span>{{ cart.total_price | money_with_currency }}</span>
+  </p>
+  <p class="cm-small cm-muted">
+    {%- if cart.duties_included and cart.taxes_included -%}
+      {{ 'cart.duties_taxes_included' | t }}
+    {%- elsif cart.taxes_included -%}
+      {{ 'cart.taxes_included' | t }}
+    {%- else -%}
+      {{ 'cart.taxes_at_checkout' | t }}
+    {%- endif -%}
+  </p>
+
+  <button type="submit" name="checkout" form="{{ form_id }}" class="cm-button cm-button--primary cm-button--full">
+    {{ 'cart.checkout' | t }}
+  </button>
+
+  {%- if additional_checkout_buttons -%}
+    <div class="cm-summary__extra">{{ content_for_additional_checkout_buttons }}</div>
+  {%- endif -%}
+</div>

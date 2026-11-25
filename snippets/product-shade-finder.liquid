@@ -1,0 +1,193 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign nn_bk = 'nn.main_product.' | append: block.id | replace: '-', '_'
+  assign b_heading = nn_bk | append: '_heading' | t
+  if b_heading contains 'translation missing'
+    assign b_heading = ''
+  endif
+  if block.settings.heading != blank
+    assign b_heading = block.settings.heading
+  endif
+  assign b_fallback = nn_bk | append: '_fallback' | t
+  if b_fallback contains 'translation missing'
+    assign b_fallback = ''
+  endif
+  if block.settings.fallback != blank
+    assign b_fallback = block.settings.fallback
+  endif
+  assign b_intro = nn_bk | append: '_intro' | t
+  if b_intro contains 'translation missing'
+    assign b_intro = ''
+  endif
+  if block.settings.intro != blank
+    assign b_intro = block.settings.intro
+  endif
+  assign b_steps = nn_bk | append: '_steps' | t
+  if b_steps contains 'translation missing'
+    assign b_steps = ''
+  endif
+  if block.settings.steps != blank
+    assign b_steps = block.settings.steps
+  endif
+  assign b_am_steps = nn_bk | append: '_am_steps' | t
+  if b_am_steps contains 'translation missing'
+    assign b_am_steps = ''
+  endif
+  if block.settings.am_steps != blank
+    assign b_am_steps = block.settings.am_steps
+  endif
+  assign b_pm_steps = nn_bk | append: '_pm_steps' | t
+  if b_pm_steps contains 'translation missing'
+    assign b_pm_steps = ''
+  endif
+  if block.settings.pm_steps != blank
+    assign b_pm_steps = block.settings.pm_steps
+  endif
+-%}
+{%- comment -%}
+  Shade finder: the shopper picks a skin depth and an undertone and sees the matching shades.
+  Each match is a label for the shade input of the variant picker, so choosing it selects the variant
+  through the normal picker logic. Filtering is pure CSS (:has), without it every shade stays visible.
+  Depth and undertone per shade, in order of preference:
+  1. variant metafields ninsunna.shade_depth (fair, light, medium, tan, deep) and ninsunna.undertone (cool, neutral, warm, olive),
+  2. words in the shade name ("Light neutral", "Deep warm", "2N", "Honey"),
+  3. the shade's place in the list (shade ranges usually run from fair to deep).
+  Params: product, section_id, block
+{%- endcomment -%}
+{%- liquid
+  assign locale_colour_names = 'products.option_names.colour' | t
+  assign colour_names = settings.colour_option_names | append: ',' | append: locale_colour_names | downcase | replace: ', ', ',' | split: ','
+  assign shade_option = blank
+  for option in product.options_with_values
+    assign option_name = option.name | downcase | strip
+    if option.values.first.swatch != blank or colour_names contains option_name
+      assign shade_option = option
+      assign shade_index = forloop.index0
+      break
+    endif
+  endfor
+  assign depths = 'fair,light,medium,tan,deep' | split: ','
+  assign tones = 'cool,neutral,warm,olive' | split: ','
+-%}
+{%- if shade_option != blank and shade_option.values.size > 1 -%}
+  {%- assign field_id = section_id | append: '-option-' | append: shade_option.position -%}
+  <details class="cm-shade-finder" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+    <summary class="cm-shade-finder__toggle">
+      <span class="cm-shade-finder__dots" aria-hidden="true">
+        {%- for depth in depths -%}<span class="cm-tone cm-tone--{{ depth }}"></span>{%- endfor -%}
+      </span>
+      <span class="cm-shade-finder__title">{{ b_heading | escape }}</span>
+      {% render 'icon', name: 'plus' %}
+    </summary>
+    <div class="cm-shade-finder__body">
+      {%- if b_intro != blank -%}
+        <p class="cm-small cm-muted">{{ b_intro | escape }}</p>
+      {%- endif -%}
+      <fieldset class="cm-shade-finder__group">
+        <legend class="cm-field__label">{{ 'products.shade_finder.depth' | t }}</legend>
+        <div class="cm-shade-finder__picks">
+          {%- for depth in depths -%}
+            {%- assign pick_key = 'products.shade_finder.' | append: depth -%}
+            <label class="cm-shade-finder__pick">
+              <input type="radio" name="ShadeDepth-{{ section_id }}" value="{{ depth }}" data-pick-depth="{{ depth }}">
+              <span class="cm-tone cm-tone--{{ depth }}" aria-hidden="true"></span>
+              <span>{{ pick_key | t }}</span>
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+      <fieldset class="cm-shade-finder__group">
+        <legend class="cm-field__label">{{ 'products.shade_finder.undertone' | t }}</legend>
+        <div class="cm-shade-finder__picks">
+          <label class="cm-shade-finder__pick">
+            <input type="radio" name="ShadeTone-{{ section_id }}" value="" data-pick-tone="any" checked>
+            <span>{{ 'products.shade_finder.not_sure' | t }}</span>
+          </label>
+          {%- for tone in tones -%}
+            {%- assign pick_key = 'products.shade_finder.' | append: tone -%}
+            <label class="cm-shade-finder__pick">
+              <input type="radio" name="ShadeTone-{{ section_id }}" value="{{ tone }}" data-pick-tone="{{ tone }}">
+              <span>{{ pick_key | t }}</span>
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+      <p class="cm-field__label">{{ 'products.shade_finder.matches' | t }}</p>
+      <ul class="cm-shade-finder__results" role="list">
+        {%- for value in shade_option.values -%}
+          {%- liquid
+            assign depth = ''
+            assign tone = ''
+            for v in product.variants limit: 250
+              if v.options[shade_index] == value
+                assign depth = v.metafields.ninsunna.shade_depth.value | append: '' | downcase | strip
+                assign tone = v.metafields.ninsunna.undertone.value | append: '' | downcase | strip
+                break
+              endif
+            endfor
+            assign name = value | downcase
+            if depth == blank
+              if name contains 'deep' or name contains 'rich' or name contains 'dark' or name contains 'espresso' or name contains 'ebony' or name contains 'cocoa' or name contains 'mocha'
+                assign depth = 'deep'
+              elsif name contains 'tan' or name contains 'honey' or name contains 'caramel' or name contains 'amber' or name contains 'bronze'
+                assign depth = 'tan'
+              elsif name contains 'medium' or name contains 'mid' or name contains 'beige' or name contains 'sand' or name contains 'natural'
+                assign depth = 'medium'
+              elsif name contains 'light'
+                assign depth = 'light'
+              elsif name contains 'fair' or name contains 'porcelain' or name contains 'ivory' or name contains 'alabaster'
+                assign depth = 'fair'
+              else
+                # No hint in the name: use the shade's place in the range.
+                assign bucket = forloop.index0 | times: 5 | divided_by: forloop.length
+                assign depth = depths[bucket]
+              endif
+            endif
+            if tone == blank
+              assign words = name | replace: '-', ' ' | replace: '/', ' ' | split: ' '
+              for word in words
+                assign code = word | slice: -1
+                assign first_char = word | slice: 0
+                if word == 'cool' or word == 'pink' or word == 'rosy'
+                  assign tone = 'cool'
+                elsif word == 'warm' or word == 'golden' or word == 'peach' or word == 'yellow'
+                  assign tone = 'warm'
+                elsif word == 'neutral'
+                  assign tone = 'neutral'
+                elsif word == 'olive'
+                  assign tone = 'olive'
+                elsif word.size <= 4 and '0123456789' contains first_char
+                  # Shade codes such as 2N, 3.5W or 110C
+                  case code
+                    when 'c'
+                      assign tone = 'cool'
+                    when 'n'
+                      assign tone = 'neutral'
+                    when 'w'
+                      assign tone = 'warm'
+                    when 'o'
+                      assign tone = 'olive'
+                  endcase
+                endif
+              endfor
+            endif
+            assign input_id = field_id | append: '-' | append: forloop.index
+          -%}
+          <li class="cm-shade-finder__result" data-depth="{{ depth | escape }}" data-tone="{{ tone | escape }}">
+            <label class="cm-shade-finder__match{% unless value.available %} is-out{% endunless %}" for="{{ input_id }}">
+              {% render 'swatch', value: value, size: 'large' %}
+              <span>{{ value | escape }}</span>
+              {%- unless value.available -%}<span class="cm-visually-hidden">{{ 'products.unavailable_short' | t }}</span>{%- endunless -%}
+            </label>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <p class="cm-small cm-muted">{{ 'products.shade_finder.hint' | t }}</p>
+      {%- if block.settings.note != blank -%}
+        <p class="cm-small cm-muted">{{ block.settings.note | escape }}</p>
+      {%- endif -%}
+    </div>
+  </details>
+{%- elsif request.design_mode -%}
+  <p class="cm-notice cm-small" {{ block.shopify_attributes }}>{{ 'products.shade_finder.editor_hint' | t }}</p>
+{%- endif -%}

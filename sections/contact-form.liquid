@@ -1,0 +1,342 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_heading = 'nn.contact_form.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_intro = 'nn.contact_form.intro_html' | t
+  if section.settings.intro != blank
+    assign t_intro = section.settings.intro
+  endif
+  assign t_button_label = 'nn.contact_form.button_label' | t
+  if section.settings.button_label != blank
+    assign t_button_label = section.settings.button_label
+  endif
+  assign t_success_message = 'nn.contact_form.success_message' | t
+  if section.settings.success_message != blank
+    assign t_success_message = section.settings.success_message
+  endif
+  assign t_info_hours = 'nn.contact_form.info_hours_html' | t
+  if section.settings.info_hours != blank
+    assign t_info_hours = section.settings.info_hours
+  endif
+  assign t_advice_heading = 'nn.contact_form.advice_heading' | t
+  if section.settings.advice_heading != blank
+    assign t_advice_heading = section.settings.advice_heading
+  endif
+  assign t_advice_text = 'nn.contact_form.advice_text_html' | t
+  if section.settings.advice_text != blank
+    assign t_advice_text = section.settings.advice_text
+  endif
+-%}
+{%- comment -%}
+  Contact form. Uses Shopify's own contact form, so messages go to the store's sender email.
+  Field blocks can be added, removed and reordered. An email field is always present, because
+  Shopify needs it to send the message.
+{%- endcomment -%}
+{%- if section.settings.enabled -%}
+  {{ 'pages.css' | asset_url | stylesheet_tag }}
+  {%- liquid
+    assign has_email_block = false
+    for block in section.blocks
+      if block.type == 'email'
+        assign has_email_block = true
+      endif
+    endfor
+    assign form_id = 'ContactForm-' | append: section.id
+    assign success_text = t_success_message
+    if success_text == blank
+      assign success_text = 'contact.success' | t
+    endif
+    assign button_text = t_button_label
+    if button_text == blank
+      assign button_text = 'contact.send' | t
+    endif
+  -%}
+  <section class="cm-section cm-contact color-{{ section.settings.color_scheme }}" aria-labelledby="ContactTitle-{{ section.id }}">
+    <div class="cm-wrap cm-contact__grid cm-contact__grid--{{ section.settings.layout }}">
+      <div class="cm-contact__main cm-contact__panel">
+        {%- if t_heading != blank -%}
+          <h2 class="cm-h3" id="ContactTitle-{{ section.id }}">{{ t_heading | escape }}</h2>
+        {%- else -%}
+          <h2 class="cm-visually-hidden" id="ContactTitle-{{ section.id }}">{{ 'contact.title' | t }}</h2>
+        {%- endif -%}
+        {%- if t_intro != blank -%}
+          <div class="cm-rte cm-muted">{{ t_intro }}</div>
+        {%- endif -%}
+
+        {%- form 'contact', id: form_id, class: 'cm-form cm-contact__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="cm-notice cm-notice--success" role="status">
+              {% render 'icon', name: 'check' %}
+              {{ success_text | escape }}
+            </p>
+          {%- elsif form.errors -%}
+            <div class="cm-notice cm-notice--error" role="alert" id="{{ form_id }}-errors">
+              <div>
+                <p class="cm-strong">{{ 'contact.error_heading' | t }}</p>
+                {{ form.errors | default_errors }}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <div class="cm-contact__fields">
+            {%- unless has_email_block -%}
+              {%- assign email_id = form_id | append: '-email' -%}
+              {% render 'contact-field', type: 'email', id: email_id, form: form, form_id: form_id, width: 'full', required: true %}
+            {%- endunless -%}
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign nn_bk = 'nn.contact_form.' | append: block.id | replace: '-', '_'
+                assign b_label = nn_bk | append: '_label' | t
+                if b_label contains 'translation missing'
+                  assign b_label = ''
+                endif
+                if block.settings.label != blank
+                  assign b_label = block.settings.label
+                endif
+                assign b_options = nn_bk | append: '_options' | t
+                if b_options contains 'translation missing'
+                  assign b_options = ''
+                endif
+                if block.settings.options != blank
+                  assign b_options = block.settings.options
+                endif
+                assign b_placeholder = nn_bk | append: '_placeholder' | t
+                if b_placeholder contains 'translation missing'
+                  assign b_placeholder = ''
+                endif
+                if block.settings.placeholder != blank
+                  assign b_placeholder = block.settings.placeholder
+                endif
+              -%}
+              {%- liquid
+                assign field_id = form_id | append: '-' | append: block.id
+                assign required = block.settings.required
+                if block.type == 'email'
+                  assign required = true
+                endif
+              -%}
+              {% render 'contact-field',
+                type: block.type,
+                id: field_id,
+                form: form,
+                form_id: form_id,
+                label: b_label,
+                placeholder: b_placeholder,
+                width: block.settings.width,
+                required: required,
+                options: b_options,
+                consent_text: block.settings.text,
+                attributes: block.shopify_attributes
+              %}
+            {%- endfor -%}
+          </div>
+          <p class="cm-small cm-muted">{{ 'contact.required_note' | t }}</p>
+          <button type="submit" class="cm-button cm-button--primary">
+            {{- button_text | escape -}}
+          </button>
+        {%- endform -%}
+      </div>
+
+      {%- if section.settings.layout == 'form_info' -%}
+        <aside class="cm-contact__info cm-contact__cards" aria-label="{{ 'contact.info_label' | t }}">
+          {%- if t_advice_heading != blank or t_advice_text != blank -%}
+            <div class="cm-contact__advice color-{{ section.settings.advice_scheme }}">
+              <span class="cm-contact__badge" aria-hidden="true">{% render 'icon', name: 'spark' %}</span>
+              {%- if t_advice_heading != blank -%}<p class="cm-h4">{{ t_advice_heading | escape }}</p>{%- endif -%}
+              {%- if t_advice_text != blank -%}<div class="cm-rte cm-small">{{ t_advice_text }}</div>{%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.info_email != blank -%}
+            <div class="cm-contact__info-item">
+              <p class="cm-field__label">{{ 'contact.email' | t }}</p>
+              <p><a href="mailto:{{ section.settings.info_email | escape }}">{{ section.settings.info_email | escape }}</a></p>
+            </div>
+          {%- endif -%}
+          {%- if t_info_hours != blank -%}
+            <div class="cm-contact__info-item">
+              <p class="cm-field__label">{{ 'contact.hours' | t }}</p>
+              <div class="cm-rte">{{ t_info_hours }}</div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.info_address != blank -%}
+            <div class="cm-contact__info-item">
+              <p class="cm-field__label">{{ 'contact.address' | t }}</p>
+              <div class="cm-rte">{{ section.settings.info_address }}</div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.info_menu.links.size > 0 -%}
+            <div class="cm-contact__info-item">
+              <p class="cm-field__label">{{ section.settings.info_menu.title | escape }}</p>
+              <ul class="cm-contact__links" role="list">
+                {%- for link in section.settings.info_menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </aside>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:names.contact_form",
+  "class": "cm-shopify-section",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "t:labels.show_contact_form", "default": true },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "intro", "label": "t:labels.intro" },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label" },
+    { "type": "text", "id": "success_message", "label": "t:labels.success_message" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [{"value": "form", "label": "t:options.form_only"}, {"value": "form_info", "label": "t:options.form_with_info"}],
+      "default": "form_info"
+    },
+    { "type": "header", "content": "t:labels.info_column" },
+    { "type": "text", "id": "info_email", "label": "t:labels.info_email" },
+    { "type": "richtext", "id": "info_hours", "label": "t:labels.info_hours" },
+    { "type": "richtext", "id": "info_address", "label": "t:labels.info_address" },
+    { "type": "link_list", "id": "info_menu", "label": "t:labels.info_menu", "info": "t:info.info_menu" },
+    { "type": "header", "content": "t:labels.advice_card" },
+    { "type": "text", "id": "advice_heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "advice_text", "label": "t:labels.text" },
+    { "type": "color_scheme", "id": "advice_scheme", "label": "t:labels.advice_scheme", "default": "scheme-5" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "paragraph", "content": "t:info.contact_form" }
+  ],
+  "blocks": [
+    {
+      "type": "name",
+      "name": "t:names.field_name",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": false },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [{"value": "half", "label": "t:options.half"}, {"value": "full", "label": "t:options.full"}],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "email",
+      "name": "t:names.field_email",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "t:info.email_required" },
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [{"value": "half", "label": "t:options.half"}, {"value": "full", "label": "t:options.full"}],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "phone",
+      "name": "t:names.field_phone",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.field_label", "default": "Phone number" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": false },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [{"value": "half", "label": "t:options.half"}, {"value": "full", "label": "t:options.full"}],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "name": "t:names.field_order",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": false },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [{"value": "half", "label": "t:options.half"}, {"value": "full", "label": "t:options.full"}],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "topic",
+      "name": "t:names.field_topic",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "options", "label": "t:labels.topic_options", "info": "t:info.topic_options" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": false },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [{"value": "half", "label": "t:options.half"}, {"value": "full", "label": "t:options.full"}],
+          "default": "half"
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "name": "t:names.field_message",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": true },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [{"value": "half", "label": "t:options.half"}, {"value": "full", "label": "t:options.full"}],
+          "default": "full"
+        }
+      ]
+    },
+    {
+      "type": "consent",
+      "name": "t:names.field_consent",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:labels.consent_text",
+          "default": "I agree that my details are used to answer this message."
+        },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": true },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:labels.width",
+          "options": [{"value": "half", "label": "t:options.half"}, {"value": "full", "label": "t:options.full"}],
+          "default": "full"
+        }
+      ]
+    }
+  ],
+  "presets": [{"name": "t:names.contact_form", "blocks": [{"type": "name"}, {"type": "email"}, {"type": "message"}]}]
+}
+{% endschema %}

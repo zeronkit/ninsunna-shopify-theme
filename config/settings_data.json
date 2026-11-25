@@ -1,0 +1,353 @@
+{
+  "current": "Petal",
+  "presets": {
+    "Petal": {
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1350,
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 21,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "search_popular": "Serum, Cleanser, Moisturiser, SPF, Lip tint",
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_scale": "balanced",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#EEEDE8",
+            "text": "#211D27",
+            "accent": "#8C2F4B",
+            "button": "#211D27",
+            "button_label": "#EEEDE8"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#211D27",
+            "text": "#EFE6E4",
+            "accent": "#E9B7C2",
+            "button": "#EFE6E4",
+            "button_label": "#211D27"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#E4D8D0",
+            "text": "#211D27",
+            "accent": "#7D2943",
+            "button": "#211D27",
+            "button_label": "#E4D8D0"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#DDE2D8",
+            "text": "#1D261F",
+            "accent": "#3A5A40",
+            "button": "#1D261F",
+            "button_label": "#DDE2D8"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#EFDDDE",
+            "text": "#2A1820",
+            "accent": "#84243F",
+            "button": "#84243F",
+            "button_label": "#FFF4F5"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#211D27",
+            "accent": "#8C2F4B",
+            "button": "#211D27",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "type_heading_font": "marcellus_n4",
+      "type_body_font": "karla_n4",
+      "corner_radius": 2,
+      "corner_style": "custom",
+      "button_style": "solid",
+      "card_style": "label",
+      "card_ratio": "0.8",
+      "spacing": "regular"
+    },
+    "Botanic": {
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1350,
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 21,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "search_popular": "Serum, Cleanser, Moisturiser, SPF, Lip tint",
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_scale": "balanced",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#F1F2EA",
+            "text": "#1F2A1C",
+            "accent": "#466536",
+            "button": "#2F4526",
+            "button_label": "#F4F6EC"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#1E2A1E",
+            "text": "#ECEFE2",
+            "accent": "#C8D6A8",
+            "button": "#ECEFE2",
+            "button_label": "#1E2A1E"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#E3E7D6",
+            "text": "#1F2A1C",
+            "accent": "#3F5C31",
+            "button": "#2F4526",
+            "button_label": "#F4F6EC"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F3E8DF",
+            "text": "#33261F",
+            "accent": "#8F4B32",
+            "button": "#33261F",
+            "button_label": "#F7EFE8"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FAF2E3",
+            "text": "#2F2414",
+            "accent": "#85560F",
+            "button": "#2F2414",
+            "button_label": "#FAF2E3"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#111111",
+            "accent": "#2F4526",
+            "button": "#111111",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "type_heading_font": "cormorant_n6",
+      "type_body_font": "jost_n4",
+      "corner_radius": 6,
+      "corner_style": "soft",
+      "button_style": "solid",
+      "card_style": "tray",
+      "card_ratio": "1",
+      "spacing": "airy"
+    },
+    "Clinic": {
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1350,
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 21,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "search_popular": "Serum, Cleanser, Moisturiser, SPF, Lip tint",
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_scale": "balanced",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#13292D",
+            "accent": "#1C6871",
+            "button": "#13292D",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#13292D",
+            "text": "#EEF5F5",
+            "accent": "#8FD3D9",
+            "button": "#EEF5F5",
+            "button_label": "#13292D"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#EEF5F5",
+            "text": "#13292D",
+            "accent": "#1C6871",
+            "button": "#13292D",
+            "button_label": "#EEF5F5"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F2EDF6",
+            "text": "#29213A",
+            "accent": "#6A4799",
+            "button": "#29213A",
+            "button_label": "#F2EDF6"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#F7E8E5",
+            "text": "#3A2226",
+            "accent": "#A3364B",
+            "button": "#3A2226",
+            "button_label": "#FFF6F4"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#000000",
+            "accent": "#0B5E66",
+            "button": "#000000",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "type_heading_font": "jost_n5",
+      "type_body_font": "dm_sans_n4",
+      "corner_radius": 4,
+      "corner_style": "custom",
+      "button_style": "outline",
+      "card_style": "minimal",
+      "card_ratio": "1",
+      "spacing": "tight"
+    },
+    "Velvet": {
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1350,
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 21,
+      "cart_type": "drawer",
+      "cart_note": false,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "animations": "subtle",
+      "search_popular": "Serum, Cleanser, Moisturiser, SPF, Lip tint",
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "type_scale": "balanced",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#1A1416",
+            "text": "#F3E9E6",
+            "accent": "#E4AAA4",
+            "button": "#F3E9E6",
+            "button_label": "#1A1416"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F7ECE8",
+            "text": "#2A1F22",
+            "accent": "#9A3B4E",
+            "button": "#2A1F22",
+            "button_label": "#F7ECE8"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#261D20",
+            "text": "#F3E9E6",
+            "accent": "#E4AAA4",
+            "button": "#F3E9E6",
+            "button_label": "#1A1416"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#2E1420",
+            "text": "#F6E9EE",
+            "accent": "#F0A9C4",
+            "button": "#F6E9EE",
+            "button_label": "#2E1420"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#3A2A1A",
+            "text": "#F7EEDF",
+            "accent": "#E8C27A",
+            "button": "#F7EEDF",
+            "button_label": "#3A2A1A"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#000000",
+            "text": "#FFFFFF",
+            "accent": "#F5B8C8",
+            "button": "#FFFFFF",
+            "button_label": "#000000"
+          }
+        }
+      },
+      "type_heading_font": "playfair_display_n4",
+      "type_body_font": "jost_n4",
+      "corner_radius": 10,
+      "corner_style": "custom",
+      "button_style": "solid",
+      "card_style": "overlay",
+      "card_ratio": "0.75",
+      "spacing": "regular"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'nn.home_categories.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'nn.home_categories.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+-%}
+{%- comment -%}
+  Category procession: collections in tall or round windows on an arrow carousel.
+  Blocks without a collection, or no blocks at all, use the store collections that have products.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign auto_list = ''
+  for c in collections limit: 30
+    if c.products_count > 0 and c.handle != 'all' and c.handle != 'frontpage'
+      assign auto_list = auto_list | append: c.handle | append: ','
+    endif
+  endfor
+  assign auto_handles = auto_list | split: ','
+  assign auto_index = 0
+  assign card_count = section.blocks.size
+  if card_count == 0
+    assign card_count = auto_handles.size | at_most: 6 | at_least: 4
+  endif
+-%}
+<section class="cm-section cm-cats cm-cats--{{ section.settings.shape }} cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}">
+  <cm-slider class="cm-wrap cm-slider">
+    <div class="cm-section__head">
+      <div>
+        {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="cm-h2">{{ t_heading | escape }}</h2>
+      </div>
+      {%- if section.settings.show_arrows -%}
+        <div class="cm-section__actions">{% render 'slider-controls', label: t_heading %}</div>
+      {%- endif -%}
+    </div>
+    <ul class="cm-cats__list cm-grid--rail" role="list" data-cm-slider-track>
+      {%- for i in (1..card_count) -%}
+        {%- liquid
+          assign block = section.blocks[forloop.index0]
+          assign card_collection = block.settings.collection
+          if card_collection == blank and auto_handles[auto_index] != blank
+            assign card_collection = collections[auto_handles[auto_index]]
+            assign auto_index = auto_index | plus: 1
+          endif
+          assign card_image = block.settings.image | default: card_collection.featured_image
+          if card_image == blank
+            assign card_image = card_collection.products.first.featured_media.preview_image
+          endif
+          assign title = block.settings.title | default: card_collection.title
+        -%}
+        <li class="cm-cats__item" style="--cm-i: {{ forloop.index }};"{% if block %} {{ block.shopify_attributes }}{% endif %}>
+          <div class="cm-cats__media">
+            {%- if card_image != blank -%}
+              {% render 'image', image: card_image, sizes: '(min-width: 990px) 18vw, 40vw', max: 900, alt: '' %}
+            {%- else -%}
+              {%- assign p_index = forloop.index0 | modulo: 6 | plus: 1 -%}
+              {%- assign placeholder = 'collection-' | append: p_index -%}
+              {{ placeholder | placeholder_svg_tag: 'cm-placeholder' }}
+            {%- endif -%}
+          </div>
+          <h3 class="cm-cats__title">
+            {%- if card_collection != blank -%}
+              <a class="cm-card__link" href="{{ card_collection.url }}">{{ title | escape }}</a>
+            {%- else -%}
+              {%- if title != blank -%}{{ title | escape }}{%- else -%}{{ 'collections.placeholder_title' | t }}{%- endif -%}
+            {%- endif -%}
+          </h3>
+          {%- if section.settings.show_count and card_collection != blank -%}
+            <p class="cm-cats__count cm-small cm-muted">{{ 'collections.product_count' | t: count: card_collection.all_products_count }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </cm-slider>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_categories",
+  "class": "cm-shopify-section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "t:labels.image_shape",
+      "options": [
+        { "value": "arch", "label": "t:options.shape_tall" },
+        { "value": "circle", "label": "t:options.shape_circle" }
+      ],
+      "default": "arch"
+    },
+    { "type": "checkbox", "id": "show_count", "label": "t:labels.show_count", "default": true },
+    { "type": "checkbox", "id": "show_arrows", "label": "t:labels.show_arrows_rail", "default": true },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "t:labels.spacing",
+      "options": [
+        { "value": "tight", "label": "t:options.space_tight" },
+        { "value": "regular", "label": "t:options.space_regular" },
+        { "value": "airy", "label": "t:options.space_airy" }
+      ],
+      "default": "regular"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "paragraph", "content": "t:info.home_fallback_collections" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:names.collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "t:labels.collection" },
+        { "type": "text", "id": "title", "label": "t:labels.custom_title" },
+        { "type": "image_picker", "id": "image", "label": "t:labels.image" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_categories",
+      "blocks": [{ "type": "collection" }, { "type": "collection" }, { "type": "collection" }, { "type": "collection" }, { "type": "collection" }]
+    }
+  ]
+}
+{% endschema %}

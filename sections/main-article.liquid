@@ -1,0 +1,160 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_products_heading = 'nn.main_article.products_heading' | t
+  if section.settings.products_heading != blank
+    assign t_products_heading = section.settings.products_heading
+  endif
+-%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200 | plus: 1
+-%}
+<article class="cm-section cm-article cm-story color-{{ section.settings.color_scheme }}">
+  <div class="cm-wrap">
+    <header class="cm-story__head">
+      <a class="cm-link-button cm-story__back" href="{{ blog.url }}">{% render 'icon', name: 'back' %} {{ blog.title | escape }}</a>
+      <p class="cm-eyebrow">
+        {{ article.published_at | time_tag: format: 'date' }}
+        {%- if section.settings.show_read_time %} &middot; {{ 'blogs.read_time' | t: minutes: minutes }}{% endif -%}
+        {%- if section.settings.show_author %} &middot; {{ article.author | escape }}{% endif -%}
+      </p>
+      <h1 class="cm-h1">{{ article.title | escape }}</h1>
+      {%- if article.excerpt != blank -%}
+        <div class="cm-text--large cm-muted cm-story__lede">{{ article.excerpt | strip_html }}</div>
+      {%- endif -%}
+    </header>
+    {%- if article.image -%}
+      <div class="cm-article__image cm-story__image cm-story__image--{{ section.settings.image_shape }}">
+        {% render 'image', image: article.image, sizes: '(min-width: 990px) 960px, 100vw', max: 2000, eager: true %}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="cm-wrap cm-wrap--narrow">
+    <div class="cm-rte cm-article__content">{{ article.content }}</div>
+
+    {%- if article.tags.size > 0 -%}
+      <ul class="cm-journal__tags cm-story__tags" role="list" aria-label="{{ 'blogs.tags' | t }}">
+        {%- for tag in article.tags -%}
+          <li><a class="cm-concern" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{% render 'tag-label', tag: tag %}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if blog.previous_article or blog.next_article -%}
+      <nav class="cm-story__nav" aria-label="{{ 'blogs.more_posts' | t }}">
+        {%- if blog.next_article -%}
+          <a class="cm-story__step" href="{{ blog.next_article.url }}" rel="prev">
+            <span class="cm-small cm-muted">{% render 'icon', name: 'back' %} {{ 'blogs.older' | t }}</span>
+            <span class="cm-story__step-title">{{ blog.next_article.title | escape }}</span>
+          </a>
+        {%- endif -%}
+        {%- if blog.previous_article -%}
+          <a class="cm-story__step cm-story__step--next" href="{{ blog.previous_article.url }}" rel="next">
+            <span class="cm-small cm-muted">{{ 'blogs.newer' | t }} {% render 'icon', name: 'arrow' %}</span>
+            <span class="cm-story__step-title">{{ blog.previous_article.title | escape }}</span>
+          </a>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_products -%}
+    {%- liquid
+      assign shop_products = section.settings.products
+      if shop_products == blank or shop_products.size == 0
+        assign shop_products = collections.all.products | sort: 'published_at' | reverse
+      endif
+    -%}
+    {%- if shop_products.size > 0 -%}
+      <div class="cm-wrap">
+        <section class="cm-story__shop color-{{ section.settings.products_scheme }}" aria-labelledby="StoryShop-{{ section.id }}">
+          <h2 class="cm-h3" id="StoryShop-{{ section.id }}">{{ t_products_heading | escape }}</h2>
+          <ul class="cm-grid cm-grid--4 cm-grid--m2" role="list">
+            {%- for product in shop_products limit: 4 -%}
+              <li>{% render 'product-card', product: product, sizes: '(min-width: 990px) 22vw, 50vw' %}</li>
+            {%- endfor -%}
+          </ul>
+        </section>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  <div class="cm-wrap cm-wrap--narrow">
+    {%- if blog.comments_enabled? -%}
+      <section class="cm-comments" aria-labelledby="Comments-{{ section.id }}">
+        <h2 class="cm-h3" id="Comments-{{ section.id }}">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 20 -%}
+          <ul class="cm-comments__list" role="list">
+            {%- for comment in article.comments -%}
+              <li class="cm-comment">
+                <div class="cm-rte">{{ comment.content }}</div>
+                <p class="cm-small cm-muted">{{ comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' }}</p>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'cm-form' -%}
+          <h3 class="cm-h4">{{ 'blogs.comments.leave' | t }}</h3>
+          {%- if form.posted_successfully? -%}
+            <p class="cm-notice cm-notice--success" role="status">
+              {%- if blog.moderated? -%}{{ 'blogs.comments.moderated' | t }}{%- else -%}{{ 'blogs.comments.posted' | t }}{%- endif -%}
+            </p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="cm-notice cm-notice--error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="cm-form__row">
+            <div class="cm-field">
+              <label class="cm-field__label" for="CommentAuthor">{{ 'blogs.comments.name' | t }}</label>
+              <input class="cm-input" type="text" id="CommentAuthor" name="comment[author]" value="{{ form.author }}" autocomplete="name" required>
+            </div>
+            <div class="cm-field">
+              <label class="cm-field__label" for="CommentEmail">{{ 'blogs.comments.email' | t }}</label>
+              <input class="cm-input" type="email" id="CommentEmail" name="comment[email]" value="{{ form.email }}" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="cm-field">
+            <label class="cm-field__label" for="CommentBody">{{ 'blogs.comments.message' | t }}</label>
+            <textarea class="cm-input" id="CommentBody" name="comment[body]" rows="5" required>{{ form.body }}</textarea>
+          </div>
+          {%- if blog.moderated? -%}<p class="cm-small cm-muted">{{ 'blogs.comments.moderation_note' | t }}</p>{%- endif -%}
+          <button type="submit" class="cm-button cm-button--primary">{{ 'blogs.comments.post' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+  <script type="application/ld+json">
+    {{ article | structured_data }}
+  </script>
+</article>
+
+{% schema %}
+{
+  "name": "t:names.blog_post",
+  "class": "cm-shopify-section",
+  "enabled_on": { "templates": ["article"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_author", "label": "t:labels.show_author", "default": true },
+    { "type": "checkbox", "id": "show_read_time", "label": "t:labels.show_read_time", "default": true },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:labels.image_shape",
+      "options": [
+        { "value": "arch", "label": "t:options.shape_tall" },
+        { "value": "rounded", "label": "t:options.shape_wide" }
+      ],
+      "default": "rounded"
+    },
+    { "type": "header", "content": "t:labels.shop_the_routine" },
+    { "type": "checkbox", "id": "show_products", "label": "t:labels.show_products", "default": true },
+    { "type": "text", "id": "products_heading", "label": "t:labels.heading" },
+    { "type": "product_list", "id": "products", "label": "t:labels.products", "limit": 4, "info": "t:info.story_products" },
+    { "type": "color_scheme", "id": "products_scheme", "label": "t:labels.panel_scheme", "default": "scheme-4" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

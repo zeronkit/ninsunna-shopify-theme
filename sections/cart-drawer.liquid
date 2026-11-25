@@ -1,0 +1,47 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Cart drawer. Loads pages.css, which also styles predictive search, so the drawer and
+  the header search share one small stylesheet on every page.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- assign form_id = 'CartForm-drawer' -%}
+<dialog class="cm-drawer cm-drawer--cart color-{{ settings.drawer_scheme }}" id="CartDrawer" aria-labelledby="CartDrawerTitle">
+  <cm-cart class="cm-drawer__cart" data-section-id="cart-drawer">
+    <div class="cm-drawer__head">
+      <h2 class="cm-h4" id="CartDrawerTitle">{{ 'cart.title' | t }}</h2>
+      <button type="button" class="cm-icon-button" data-cm-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="cm-drawer__content" data-cm-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
+      {%- if cart.item_count > 0 -%}
+        <div class="cm-drawer__ship">{% render 'cart-shipping' %}</div>
+        <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="cm-drawer__body" novalidate>
+          {% render 'cart-lines', section_id: 'drawer' %}
+          {%- if settings.cart_drawer_suggestions -%}
+            {% render 'cart-suggestions', limit: 2, compact: true, id: 'drawer' %}
+          {%- endif -%}
+        </form>
+        <div class="cm-drawer__foot">
+          {% render 'cart-summary', form_id: form_id, show_note: false %}
+          <a class="cm-link-button" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+        </div>
+      {%- else -%}
+        <div class="cm-drawer__body cm-cartempty cm-cartempty--drawer">
+          <div class="cm-cartempty__art" aria-hidden="true">{% render 'icon', name: 'bag' %}</div>
+          <p class="cm-h4">{{ 'cart.empty' | t }}</p>
+          <p class="cm-muted cm-small">{{ 'cart.empty_hint' | t }}</p>
+          <a class="cm-button cm-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+          {%- if settings.cart_drawer_suggestions -%}
+            {% render 'cart-suggestions', limit: 3, compact: true, id: 'drawer-empty' %}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </cm-cart>
+</dialog>
+
+{% schema %}
+{
+  "name": "t:names.cart_drawer",
+  "settings": []
+}
+{% endschema %}

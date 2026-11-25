@@ -1,0 +1,29 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Free shipping progress, shown when Theme settings > Cart > Free shipping from is above 0.
+  shortcut: the goal is in the store's main currency and is not converted for other currencies; use a Shopify Functions or Markets rule if the store sells in several currencies.
+{%- endcomment -%}
+{%- assign goal = settings.cart_free_shipping | times: 100 | round -%}
+{%- if goal > 0 and cart.item_count > 0 -%}
+  {%- liquid
+    assign left = goal | minus: cart.total_price
+    assign left_money = left | money
+    assign percent = cart.total_price | times: 100 | divided_by: goal
+    if percent > 100
+      assign percent = 100
+    endif
+  -%}
+  <div class="cm-ship{% if left <= 0 %} is-done{% endif %}">
+    <p class="cm-ship__text">
+      {% render 'icon', name: 'truck' %}
+      <span>
+        {%- if left > 0 -%}
+          {{ 'cart.shipping_left_html' | t: amount: left_money }}
+        {%- else -%}
+          {{ 'cart.shipping_done' | t }}
+        {%- endif -%}
+      </span>
+    </p>
+    <span class="cm-ship__bar" role="progressbar" aria-label="{{ 'cart.shipping_label' | t }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ percent }}"><span style="inline-size: {{ percent }}%;"></span></span>
+  </div>
+{%- endif -%}

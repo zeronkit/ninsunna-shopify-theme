@@ -1,0 +1,116 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign nn_bk = 'nn.main_product.' | append: block.id | replace: '-', '_'
+  assign b_heading = nn_bk | append: '_heading' | t
+  if b_heading contains 'translation missing'
+    assign b_heading = ''
+  endif
+  if block.settings.heading != blank
+    assign b_heading = block.settings.heading
+  endif
+  assign b_fallback = nn_bk | append: '_fallback' | t
+  if b_fallback contains 'translation missing'
+    assign b_fallback = ''
+  endif
+  if block.settings.fallback != blank
+    assign b_fallback = block.settings.fallback
+  endif
+  assign b_intro = nn_bk | append: '_intro' | t
+  if b_intro contains 'translation missing'
+    assign b_intro = ''
+  endif
+  if block.settings.intro != blank
+    assign b_intro = block.settings.intro
+  endif
+  assign b_steps = nn_bk | append: '_steps' | t
+  if b_steps contains 'translation missing'
+    assign b_steps = ''
+  endif
+  if block.settings.steps != blank
+    assign b_steps = block.settings.steps
+  endif
+  assign b_am_steps = nn_bk | append: '_am_steps' | t
+  if b_am_steps contains 'translation missing'
+    assign b_am_steps = ''
+  endif
+  if block.settings.am_steps != blank
+    assign b_am_steps = block.settings.am_steps
+  endif
+  assign b_pm_steps = nn_bk | append: '_pm_steps' | t
+  if b_pm_steps contains 'translation missing'
+    assign b_pm_steps = ''
+  endif
+  if block.settings.pm_steps != blank
+    assign b_pm_steps = block.settings.pm_steps
+  endif
+-%}
+{%- comment -%}
+  Morning and evening routine with this product's step highlighted.
+  Step: metafield ninsunna.routine_step (for example "Serum"), then the block setting.
+  When: metafield ninsunna.routine_time ("am", "pm" or "both"), then the block setting.
+  Params: product, block
+{%- endcomment -%}
+{%- liquid
+  assign this_step = product.metafields.ninsunna.routine_step.value | default: block.settings.step | strip | downcase
+  assign time = product.metafields.ninsunna.routine_time.value | default: block.settings.time | strip | downcase
+  if time != 'am' and time != 'pm'
+    assign time = 'both'
+  endif
+  capture am_raw
+    render 'meta-list', value: b_am_steps, by: 'commas'
+  endcapture
+  capture pm_raw
+    render 'meta-list', value: b_pm_steps, by: 'commas'
+  endcapture
+  assign am_steps = am_raw | split: '|'
+  assign pm_steps = pm_raw | split: '|'
+-%}
+{%- if am_steps.size > 0 or pm_steps.size > 0 -%}
+  <div class="cm-routine cm-ritual__card" {{ block.shopify_attributes }}>
+    <h2 class="cm-ritual__heading cm-h4">{{ b_heading | escape }}</h2>
+    <div class="cm-routine__times">
+      {%- for part in (1..2) -%}
+        {%- liquid
+          if part == 1
+            assign list = am_steps
+            assign key = 'am'
+          else
+            assign list = pm_steps
+            assign key = 'pm'
+          endif
+          assign used = false
+          if time == 'both' or time == key
+            assign used = true
+          endif
+          assign title_key = 'products.routine.' | append: key
+        -%}
+        {%- if list.size > 0 -%}
+          <section class="cm-routine__time cm-routine__time--{{ key }}{% unless used %} is-off{% endunless %}" aria-label="{{ title_key | t }}">
+            <p class="cm-routine__label">
+              {%- if key == 'am' -%}
+                <svg class="cm-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+              {%- else -%}
+                <svg class="cm-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+              {%- endif -%}
+              <span>{{ title_key | t }}</span>
+            </p>
+            <ol class="cm-routine__steps" role="list">
+              {%- for step in list -%}
+                {%- assign step_lower = step | downcase -%}
+                {%- if used and this_step != blank and step_lower == this_step -%}
+                  <li class="cm-routine__step is-this" aria-current="step">
+                    <span>{{ step | escape }}</span>
+                    <span class="cm-routine__this">{{ 'products.routine.this_product' | t }}</span>
+                  </li>
+                {%- else -%}
+                  <li class="cm-routine__step"><span>{{ step | escape }}</span></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ol>
+            {%- unless used -%}<p class="cm-small cm-muted">{{ 'products.routine.not_used' | t }}</p>{%- endunless -%}
+          </section>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}

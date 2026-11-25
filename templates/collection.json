@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "tip": {
+          "type": "tile",
+          "settings": {
+            "position": 5,
+            "color_scheme": "scheme-4"
+          }
+        }
+      },
+      "block_order": [
+        "tip"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

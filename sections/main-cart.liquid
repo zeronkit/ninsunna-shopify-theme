@@ -1,0 +1,81 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_heading = 'nn.main_cart.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_suggestions_heading = 'nn.main_cart.suggestions_heading' | t
+  if section.settings.suggestions_heading != blank
+    assign t_suggestions_heading = section.settings.suggestions_heading
+  endif
+  assign t_empty_heading = 'nn.main_cart.empty_heading' | t
+  if section.settings.empty_heading != blank
+    assign t_empty_heading = section.settings.empty_heading
+  endif
+-%}
+{%- comment -%}
+  Cart page: line items as receipt rows, a summary panel with free shipping progress,
+  and "complete your routine" suggestions. Everything inside [data-cm-cart-content] is
+  refreshed by theme.js after each change, so suggestions and progress stay current.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign form_id = 'CartForm-' | append: section.id
+  assign heading = t_heading
+  if heading == blank
+    assign heading = 'cart.title' | t
+  endif
+-%}
+<section class="cm-section cm-cartpage color-{{ section.settings.color_scheme }}">
+  <cm-cart class="cm-wrap cm-cart" data-section-id="{{ section.id }}">
+    <div data-cm-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
+      <div class="cm-cartpage__head">
+        <div>
+          <p class="cm-eyebrow">{{ 'cart.item_count' | t: count: cart.item_count }}</p>
+          <h1 class="cm-h1">{{ heading | escape }}</h1>
+        </div>
+        <a class="cm-link-button" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+      </div>
+      {%- if cart.item_count > 0 -%}
+        <div class="cm-cart__grid">
+          <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="cm-cart__lines cm-cartpage__tray" novalidate>
+            {% render 'cart-lines', section_id: section.id %}
+            <noscript><button type="submit" class="cm-button cm-button--ghost" name="update">{{ 'cart.update' | t }}</button></noscript>
+          </form>
+          <div class="cm-cartpage__side">
+            {% render 'cart-shipping' %}
+            {% render 'cart-summary', form_id: form_id, show_note: settings.cart_note %}
+          </div>
+        </div>
+        {%- if section.settings.show_suggestions -%}
+          {% render 'cart-suggestions', heading: t_suggestions_heading, limit: 4, id: section.id %}
+        {%- endif -%}
+      {%- else -%}
+        <div class="cm-cartempty">
+          <div class="cm-cartempty__art" aria-hidden="true">{% render 'icon', name: 'bag' %}</div>
+          <p class="cm-h3">{{ 'cart.empty' | t }}</p>
+          <p class="cm-muted">{{ 'cart.empty_hint' | t }}</p>
+          <a class="cm-button cm-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+        </div>
+        {%- if section.settings.show_suggestions -%}
+          {% render 'cart-suggestions', heading: t_empty_heading, limit: 4, id: section.id %}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </cm-cart>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.cart",
+  "class": "cm-shopify-section",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "checkbox", "id": "show_suggestions", "label": "t:labels.show_suggestions", "default": true, "info": "t:info.cart_suggestions" },
+    { "type": "text", "id": "suggestions_heading", "label": "t:labels.suggestions_heading" },
+    { "type": "text", "id": "empty_heading", "label": "t:labels.empty_suggestions_heading" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

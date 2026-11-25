@@ -1,0 +1,221 @@
+# Ninsunna
+
+A free Shopify theme for beauty stores: skincare, make-up and haircare. Made by [ZeronKit](https://zeronkit.com).
+
+Ninsunna looks like a cylinder seal rolled across clay: a kohl and alabaster palette, square cut frames with a pressed inner edge, hairline rules that set text out as a register, and frieze bands of small wedge marks binding the panels together. It is built on Online Store 2.0 (JSON templates, sections everywhere, header and footer section groups, theme blocks, app blocks and Custom Liquid). It ships in English and Arabic with full right-to-left support, and has no app dependencies, no build step, no frameworks, no tracking and no data sending.
+
+## Free, as is, no warranty
+
+- Ninsunna is free to use and change on your own store or stores. It is distributed only by ZeronKit, not from the Shopify Theme Store.
+- It is **not for resale or redistribution**: do not sell it, share it, upload it to theme marketplaces or present it as your own work.
+- It is provided **as is, without any warranty**, to the extent permitted by law. See `LICENSE`.
+- **Support is best-effort, on request only**, through https://zeronkit.com. Support is not guaranteed.
+- **Updates are released when needed and when time allows.** There is no schedule and no guarantee of future updates.
+
+## Installing
+
+1. Download the theme zip (`ninsunna-1.0.0.zip`).
+2. In Shopify admin go to **Online Store > Themes > Add theme > Upload zip file**, and choose the zip.
+3. Open **Customize**, pick a style preset (Petal, Botanic, Clinic or Velvet) and set your menus, collections and colours.
+4. Publish when you are ready.
+
+## Updating
+
+Themes uploaded as a zip **do not update automatically** in Shopify. To update:
+
+1. **Duplicate your current theme first** (Themes > ... > Duplicate). This keeps a backup of your settings and content.
+2. Upload the new zip as a new theme.
+3. Copy your settings across, or re-apply your customizations, and check every page before you publish.
+
+## Beauty features
+
+### Home page
+- **Impression hero**: copy set as a ruled claim register beside a square cut image frame, with up to three ingredient chips around the frame and a small product card at its base. Choose H1 or H2 for the heading.
+- **Promise register**: formula promises (clean, refillable, skin tested and so on) as ruled rows on one tray.
+- **Product shelf**: a pill switch between up to six collections, each with its own arrow carousel and a View all link.
+- **Shade finder**: skin-tone swatches as a radio group. The chosen shade shows its undertone, a note, a "Shop shade" link and matching products.
+- **Category windows**: collections in tall or round windows, stepped along a carousel.
+- **Routine steps**: Cleanse, Treat, Moisturise and Protect as tablet columns, one product per step, with a Morning / Evening / All switch.
+- **Specimen spotlight**: one product in a square cut frame with fact chips (skin type, finish, size) and the full buy form.
+- **Ingredient glossary**: glossary entries that say what each ingredient does and which skin types it suits.
+- **Join the list**: a frieze bound newsletter panel with a square cut image and a ruled perks list.
+
+Every section falls back to your own products and collections when nothing is chosen, so it never renders empty. The tabs, shade picker and routine switch work without JavaScript.
+
+### Product page
+- **Square cut viewer** with a thumbnail frame strip, arrows, lightbox, and media filtered by the chosen shade or colour.
+- **Shade finder block**: the shopper picks a skin depth and an undertone and the matching shades are shown. Each result selects the real variant.
+- **Skin type tags**, **Ingredients** (key ingredients with what they do, "free from" chips, the full INCI list with highlighted terms), **How to use** (numbered steps, amount and when to use) and **Routine** (morning and evening lists with this product's step highlighted).
+- These can sit in a full-width "Know your formula" band, set as tablet columns, or inside the ruled details tray.
+- Related products carousel that falls back to the same collection, then the whole store.
+
+### Other pages
+- **Collection**: a ledger head, "Shop by concern" pills (from a menu, or your other collections), a shade bar, a ruled toolbar with ruled filter folds, and "Routine tip" tiles between products.
+- **Search**: a search slab bound by frieze bands with "Search by concern" chips. Predictive search with square cut thumbnails.
+- **Cart page and drawer**: a receipt of ruled lines beside a kohl bordered tally, free shipping progress bar, "Complete your routine" suggestions that skip items already in the cart, starter picks in the empty cart.
+- **Contact**: a letter sheet with the skin advice set as a kohl seal card, and beauty topics (Product advice, Shade match).
+- **Journal and stories**: an index head, the newest post as a feature split across a kohl rule, topic pills, reading time, "Shop the routine" product panel.
+- **404**: a broken seal roll drawn in SVG, with a search field and the busiest collections.
+
+### Kept from the ZeronKit base
+Cart drawer and cart page logic, predictive search, filters, products per page selector, arrow carousels (no scrollbars), shade-filtered gallery and lightbox, contact form, six header layouts including a side bar, logo position, style presets, theme credit setting.
+
+## Product metafields (all optional, namespace `ninsunna`)
+
+| Key | Type | Purpose |
+| --- | --- | --- |
+| `subtitle` | Single line text | Line under the product title (falls back to the product type) |
+| `skin_types` | List or multi-line text | Skin type tags (falls back to tags with the prefix `skin:`) |
+| `ingredients` | Multi-line text | Full ingredient (INCI) list |
+| `key_ingredients` | Multi-line text | One per line as `Name: what it does` |
+| `free_from` | Single line text | Comma separated, for example `Fragrance, Parabens` |
+| `how_to_use` | Multi-line text | One step per line |
+| `amount`, `frequency` | Single line text | How much and when to use |
+| `routine_step` | Single line text | This product's step, for example `Serum` |
+| `routine_time` | Single line text | `am`, `pm` or `both` |
+| `media_notes` | Multi-line text | One caption per image, in image order |
+
+Variant metafields: `ninsunna.shade_depth` (`fair`, `light`, `medium`, `tan`, `deep`) and `ninsunna.undertone` (`cool`, `neutral`, `warm`, `olive`). Without them the shade finder reads the shade name (including codes like `2N`) and then the shade's position in the list.
+
+Without metafields, Ingredients and How to use also read headings with those names in the product description.
+
+## Theme Store feature checklist
+
+| Feature | Where |
+| --- | --- |
+| Discounts per item, per order, in cart | `snippets/cart-lines.liquid`, `snippets/cart-summary.liquid` |
+| Accelerated checkout on product and cart | `snippets/buy-form.liquid` (`payment_button`), `snippets/cart-summary.liquid` |
+| Faceted filtering on collection and search | `snippets/facets.liquid`, `assets/facets.js` |
+| Gift card page (Apple Wallet, code, QR 140 px, logo or shop name) | `templates/gift_card.liquid` |
+| Image focal points | `snippets/image.liquid` |
+| `page_image` for social sharing | `snippets/meta-tags.liquid` |
+| Country/currency and language selectors | `snippets/localization.liquid` (header navigator and footer) |
+| Nested menus (3 levels) | `sections/header.liquid` |
+| Newsletter | footer block, `sections/home-newsletter.liquid`, `sections/newsletter.liquid`, password page |
+| Pickup availability | `sections/pickup-availability.liquid` |
+| Related and complementary products | `sections/product-recommendations.liquid`, complementary block |
+| Rich media (video, external video, 3D, AR) incl. featured product | `snippets/media.liquid` |
+| Search template and predictive search | `sections/main-search.liquid`, `sections/predictive-search.liquid` |
+| Selling plans on product and in cart | `snippets/buy-form.liquid`, `snippets/cart-lines.liquid` |
+| Shop Pay Installments banner | `payment_terms` in `snippets/buy-form.liquid` |
+| Unit pricing on collection, product and cart | `snippets/price.liquid`, `snippets/cart-lines.liquid` |
+| Variant images and swatches | `snippets/variant-picker.liquid`, `snippets/swatch.liquid` |
+| Follow on Shop | footer |
+| `shopify-account` component | header |
+| SEO, canonical, Open Graph, Twitter, structured data | `layout/theme.liquid`, `snippets/meta-tags.liquid` |
+| Social icons | `snippets/social-icons.liquid` |
+| App blocks and Custom Liquid | product, footer, canvas, hero, apps section, Custom Liquid section and block |
+
+## Accessibility and performance
+
+Keyboard support everywhere, visible focus, labelled controls, 4.5:1 text contrast in the default schemes, 24 px minimum touch targets (most are 44 px), `prefers-reduced-motion` and the theme's motion-off setting respected, forced colours supported, logical CSS properties for right-to-left. One base CSS file plus one per page type, one small ES module, section scripts loaded only when their section is on the page, responsive images with focal points, video and 3D loaded on request.
+
+## Theme credit
+
+The footer shows a small "Theme by ZeronKit" link. You can switch it off in **Theme settings > Theme credit**.
+
+## Licence
+
+Copyright (c) 2026 ZeronKit. Ninsunna is released under the ZeronKit Free Theme Licence (see `LICENSE`). In short:
+
+- You may use and modify it, free of charge, on stores you own or run.
+- You may not redistribute, resell, sublicense or upload it to theme marketplaces, or present it as your own work.
+- Copyright, author and signature notices must stay in the files.
+- It is provided as is, with no warranty.
+
+## Credits
+
+- Design and code: ZeronKit (https://zeronkit.com).
+- Fonts are served by Shopify's font library under their own licences.
+- Payment icons, the Apple Wallet badge and the QR code script are provided by Shopify at runtime and are not part of this package.
+- No third-party libraries are bundled.
+
+## Authenticity
+
+Every copy made by ZeronKit carries the signature `ZK-NINSUNNA-3223FEB0834A`: in the `--zk-sig` property in `assets/theme.css`, a comment in `assets/theme.js`, and a comment, a generator meta tag and the `data-zk` attribute in `layout/theme.liquid` and `layout/password.liquid`. It is plain static text: it sends nothing, tracks nothing and does not change how the store works.
+
+## Developer notes (design tokens)
+
+These notes describe the design system for anyone extending the theme.
+
+### Naming
+
+- Class and custom property prefix: `cm-` (BEM style: `.cm-block__element--modifier`).
+- Custom elements: `cm-*` (for example `cm-slider`, `cm-cart`, `cm-facets`). Classes in JS: `Cm*`.
+- Data attributes: `data-cm-*`. Dialog open event: `cm:open`. Line item property for per page: `_cm_per_page`.
+- Global JS helper: `window.Ninsunna` (`addItems`, `announce`, `parseHTML`, `strings`, `routes`, `afterAdd`, `readJSON`, `cartSectionIds`, `closeDialog`). Lazy modules are listed in `#cm-config` in `layout/theme.liquid`.
+- Page CSS: `assets/theme.css` (base), `assets/home.css`, `assets/product.css`, `assets/pages.css`, each loaded by its own sections.
+
+### Colour
+
+Every colour scheme renders as `.color-scheme-N` and sets:
+
+| Variable | Use |
+| --- | --- |
+| `--cm-bg` | scheme background |
+| `--cm-bg-gradient` | background or gradient |
+| `--cm-text` | text |
+| `--cm-accent` | links, sale price, small highlights, eyebrow dot |
+| `--cm-button`, `--cm-button-label` | primary button |
+| `--cm-line` | hairlines (text 22%) |
+| `--cm-muted` | secondary text |
+| `--cm-tint` | 6% text overlay for hovers and chips |
+| `--cm-soft` | soft panel fill (text 5% on bg) |
+| `--cm-glow` | accent 14% on bg: hover fill, highlight panels |
+| `--cm-veil` | translucent bg for labels over images |
+
+Add `color-{{ section.settings.color_scheme }}` to each section root and use these variables. No hard-coded colours except white or black text over images.
+
+Default preset schemes (Petal): 1 alabaster `#EEEDE8` / kohl `#211D27` / madder `#8C2F4B`, 2 kohl `#211D27` reversed, 3 clay `#E4D8D0`, 4 verdigris `#DDE2D8`, 5 rose clay `#EFDDDE`, 6 white high contrast. Ready palettes (Theme settings > Style > Palette): porcelain, petal, nude, clay, matcha, lilac, serum, honey, velvet (dark), contrast.
+
+### Presets
+
+| Preset | Fonts | Corners | Buttons | Cards | Spacing |
+| --- | --- | --- | --- | --- | --- |
+| Petal (default) | Marcellus 400 + Karla | square cut (2px) | solid | label | regular |
+| Botanic | Cormorant 600 + Jost | soft (6px) | solid | tray | airy |
+| Clinic | Jost 500 + DM Sans | 4px | outline | minimal | tight |
+| Velvet | Playfair Display + Jost | 10px | solid | overlay | regular |
+
+### Type
+
+- `--cm-font-heading`, `--cm-font-heading-weight`, `--cm-font-heading-style`, `--cm-font-body`, `--cm-font-body-weight`, `--cm-font-body-weight-bold`, `--cm-font-script` (Arabic fallback, inside both stacks).
+- `--cm-heading-scale`, `--cm-body-scale`.
+- Classes: `.cm-display`, `.cm-h1` to `.cm-h4`, `.cm-eyebrow`, `.cm-text--large`, `.cm-small`, `.cm-muted`, `.cm-rte`.
+- Headings are set in Marcellus with a small positive letter-spacing. Buttons are sentence case.
+
+### Shape and depth
+
+| Variable | Value |
+| --- | --- |
+| `--cm-radius` | from Style > Corners (sharp 0, soft 8, round 18, or custom 0 to 24) |
+| `--cm-radius-lg` | radius x2 + 6px, for cards and panels |
+| `--cm-radius-xl` | 1.25rem to 2.25rem, for large panels, footer, trays |
+| `--cm-button-radius` | pill or radius |
+| `--cm-pill` | 999px |
+| `--nn-cut` | the square cut corner (2px) used on every frame, field and button |
+| `--nn-frieze` | the wedge frieze, used as a mask for the binding bands |
+| `--cm-shadow-soft`, `--cm-shadow-lift` | warm diffuse shadows |
+| `--cm-ease`, `--cm-ease-soft`, `--cm-fast` (160ms), `--cm-slow` (420ms) | motion |
+
+Wrap transforms in `@media (prefers-reduced-motion: no-preference)`. `html[data-motion="off"]` already stops animation. Reveal on scroll: add `.cm-reveal` (and `style="--cm-i: N"` for stagger).
+
+### Spacing and layout
+
+- `--cm-gutter`, `--cm-space-section`, `--cm-page-width`, `--cm-header-h`.
+- Containers: `.cm-wrap`, `.cm-wrap--narrow`, `.cm-section`, `.cm-section__head`, `.cm-center`.
+- Grid: `.cm-grid .cm-grid--{2..5}` with `.cm-grid--m1`/`--m2` for phones, `.cm-grid--rail` + `cm-slider` + `snippets/slider-controls` for arrow carousels.
+- Breakpoints: 750px (tablet), 990px (desktop). Phone first.
+- Logical properties only. For direction-aware transforms use `var(--cm-dir)` (1 or -1).
+
+### Components
+
+- Buttons: `.cm-button.cm-button--primary`, `.cm-button--ghost`, `.cm-button--text`, `.cm-button--full`, `.cm-link-button`, `.cm-icon-button`.
+- Forms: `.cm-field`, `.cm-field__label`, `.cm-input`, `.cm-select`, `.cm-form`, `.cm-notice`.
+- Badges and chips: `.cm-badge`, `.cm-badge--accent`, `.cm-pill`, `.cm-count`.
+- Cards: `render 'product-card'` (follows `settings.card_style`: `label`, `tray`, `minimal`, `overlay`), `render 'collection-card'`, `render 'article-card'`, `.cm-text-card`.
+- Icons: `render 'icon', name: 'name'`. Images: `render 'image'`. Prices: `render 'price'`.
+
+### Translations
+
+English only in code and setting labels. Arabic only in `locales/ar*.json`. No em dash in any text.

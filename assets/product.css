@@ -1,0 +1,202 @@
+/* Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. */
+/*
+  Product page in the Seal Roll language: the product is set like a printed label.
+  A square cut viewer with a pressed inner edge and a strip of small frames beside it,
+  details under a heavy kohl rule, ruled folds inside a bordered label, the ritual band
+  as columns of one tablet divided by kohl rules.
+  Loaded by sections/main-product.liquid and sections/product-recommendations.liquid, after theme.css.
+*/
+
+/* ---------- Layout ---------- */
+.cm-product__grid { gap: clamp(1.5rem, 4vw, 4rem); }
+@media (min-width: 990px) {
+  .cm-product__grid--arch, .cm-product__grid--stack { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .cm-product__grid--media-end > .cm-gallery { order: 2; }
+  .cm-product__grid--media-end > .cm-product__info { order: 1; }
+}
+
+/* ---------- Gallery: square cut viewer ---------- */
+.cm-gallery--arch, .cm-gallery--stack { display: grid; gap: 0.75rem; }
+.cm-gallery__viewer { position: relative; min-inline-size: 0; }
+.cm-gallery__media { position: relative; border-radius: var(--nn-cut); background: var(--cm-soft); }
+.cm-gallery__media--image::after { content: ""; position: absolute; inset: 0.85rem; border: 1px solid rgba(255, 255, 255, 0.75); pointer-events: none; }
+.cm-gallery__caption { display: block; font-size: 0.875rem; color: var(--cm-text); text-align: start; padding-block-start: 0.5rem; }
+
+.cm-product__grid--arch .cm-gallery__sheet {
+  grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 100%; gap: 0;
+  overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0;
+}
+.cm-product__grid--arch .cm-gallery__frame { scroll-snap-align: start; }
+.cm-product__grid--arch .cm-gallery__media--external_video,
+.cm-product__grid--arch .cm-gallery__media--video,
+.cm-product__grid--arch .cm-gallery__media--model { display: grid; align-items: center; }
+
+/* Arrows sit on a kohl tab at the foot of the viewer */
+.cm-gallery__viewer .cm-slider__controls {
+  position: absolute; inset-inline-end: 0; inset-block-end: 0; display: flex; gap: 0; pointer-events: none;
+}
+.cm-gallery__viewer .cm-slider__controls[hidden] { display: none; }
+.cm-gallery__viewer .cm-slider__button { pointer-events: auto; border-radius: 0; border: 0; background: var(--cm-text); color: var(--cm-bg); }
+.cm-gallery__viewer .cm-slider__button:hover:not(:disabled) { background: var(--cm-accent); color: var(--cm-bg); }
+
+/* Thumbnails: a strip of small frames, under the viewer on phones, beside it on desktop */
+.cm-gallery__thumbs { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; list-style: none; margin: 0; padding: 0.25rem 0.1rem; }
+.cm-gallery__thumbs::-webkit-scrollbar { display: none; }
+.cm-gallery__thumbs li[hidden] { display: none; }
+.cm-gallery__thumb {
+  position: relative; display: block; inline-size: 3.5rem; block-size: 4.4rem; padding: 0; border-radius: var(--nn-cut);
+  background: var(--cm-soft); cursor: pointer; overflow: hidden; box-shadow: inset 0 0 0 1px var(--cm-line);
+}
+.cm-gallery__thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cm-gallery__thumb::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 3px; background: var(--cm-text); transform: scaleX(0); transition: transform var(--cm-fast) var(--cm-ease); }
+.cm-gallery__thumb:hover::after { transform: scaleX(0.5); }
+.cm-gallery__thumb[aria-current="true"]::after { transform: scaleX(1); }
+.cm-gallery__thumb:focus-visible { outline: 2px solid var(--cm-text); outline-offset: 3px; }
+.cm-gallery__thumb-icon { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+@media (min-width: 990px) {
+  .cm-gallery--arch:has(.cm-gallery__thumbs) { grid-template-columns: 4.5rem minmax(0, 1fr); align-items: start; gap: 1rem; }
+  .cm-gallery--arch .cm-gallery__thumbs { order: -1; flex-direction: column; overflow: visible; padding: 0; gap: 0.6rem; }
+  .cm-gallery--arch .cm-gallery__thumb { inline-size: 4.5rem; block-size: 5.6rem; }
+}
+
+/* Single column: frames stacked, all square cut */
+@media (min-width: 750px) {
+  .cm-product__grid--stack .cm-gallery__sheet { grid-template-columns: 1fr; gap: 0.75rem; }
+}
+
+/* ---------- Info: the label ---------- */
+.cm-product__info { gap: 1.25rem; align-content: start; }
+.cm-product__info--tray { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--cm-text); border-radius: var(--nn-cut); }
+.cm-product__title { gap: 0.4rem; padding-block-start: 1rem; border-block-start: 3px solid var(--cm-text); }
+.cm-product__title .cm-h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
+.cm-product__subtitle { font-size: 1rem; }
+.cm-product__price .cm-price--large { font-size: 1.4rem; }
+.cm-product__description { font-size: 1rem; }
+
+/* Variant chips: square cut, kohl when chosen */
+.cm-product .cm-chip { border-radius: var(--nn-cut); border: 1px solid var(--cm-rule); background: transparent; min-block-size: 2.75rem; padding-inline: 1rem; }
+.cm-product .cm-chip:hover { border-color: var(--cm-text); }
+.cm-product .cm-options__input:checked + .cm-chip { background: var(--cm-text); color: var(--cm-bg); border-color: var(--cm-text); }
+.cm-product .cm-options--swatch .cm-chip { padding: 0.2rem; min-inline-size: 0; background: transparent; border-color: transparent; }
+.cm-product .cm-options--swatch .cm-options__input:checked + .cm-chip { background: transparent; border-color: var(--cm-text); box-shadow: inset 0 0 0 1px var(--cm-text); }
+.cm-product .cm-options--swatch .cm-swatch { inline-size: 2.4rem; block-size: 2.4rem; border-radius: var(--nn-cut); }
+
+/* Buy form: square cut, quantity beside the add button */
+.cm-product .cm-buy__row { align-items: stretch; }
+.cm-product .cm-buy__add { min-block-size: 3.25rem; border-radius: var(--nn-cut); }
+.cm-product .cm-plans__row { border: 1px solid var(--cm-rule); background: transparent; border-radius: var(--nn-cut); }
+.cm-product .cm-plans__row:has(input:checked) { border-color: var(--cm-text); box-shadow: inset 0 0 0 1px var(--cm-text); }
+
+/* Folds: ruled rows */
+.cm-product__info .cm-fold { border-block-end: 1px solid var(--cm-line); border-radius: 0; background: none; padding-inline: 0; }
+.cm-product__info .cm-fold:first-of-type, .cm-product__info .cm-fold:not(.cm-fold + .cm-fold) { border-block-start: 1px solid var(--cm-text); }
+
+/* Complementary products */
+.cm-product .cm-mini { border: 1px solid var(--cm-line); background: transparent; border-radius: var(--nn-cut); }
+.cm-product .cm-mini__img { border-radius: var(--nn-cut); aspect-ratio: 1; inline-size: 3.25rem; }
+
+/* ---------- Tags: skin types, free from ---------- */
+.cm-skin { display: grid; gap: 0.5rem; }
+.cm-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.cm-tag { display: inline-flex; align-items: center; gap: 0.35rem; min-block-size: 2rem; padding: 0.3rem 0.75rem; border: 1px solid var(--cm-rule); border-radius: var(--nn-cut); font-size: 0.875rem; }
+.cm-tag .cm-icon { inline-size: 0.95rem; block-size: 0.95rem; color: var(--cm-text); }
+
+/* ---------- Shade finder ---------- */
+.cm-tone { display: inline-block; inline-size: 1.1rem; block-size: 1.1rem; border-radius: var(--nn-cut); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.cm-tone--fair { background: #F3DCCB; }
+.cm-tone--light { background: #E6C3A5; }
+.cm-tone--medium { background: #C99A76; }
+.cm-tone--tan { background: #A06D48; }
+.cm-tone--deep { background: #5E3826; }
+
+.cm-shade-finder { border: 1px solid var(--cm-text); border-radius: var(--nn-cut); background: transparent; }
+.cm-shade-finder__toggle { display: flex; align-items: center; gap: 0.75rem; min-block-size: 3.25rem; padding-inline: 1rem; cursor: pointer; list-style: none; font-weight: var(--cm-font-body-weight-bold); }
+.cm-shade-finder__toggle::-webkit-details-marker { display: none; }
+.cm-shade-finder__toggle .cm-icon { margin-inline-start: auto; transition: transform var(--cm-fast) var(--cm-ease); }
+.cm-shade-finder[open] > .cm-shade-finder__toggle { border-block-end: 1px solid var(--cm-line); }
+.cm-shade-finder[open] > .cm-shade-finder__toggle .cm-icon { transform: rotate(45deg); }
+.cm-shade-finder__toggle:focus-visible { outline: 2px solid var(--cm-text); outline-offset: 2px; }
+.cm-shade-finder__dots { display: inline-flex; gap: 0; }
+.cm-shade-finder__dots .cm-tone { inline-size: 0.75rem; block-size: 1.1rem; border-radius: 0; box-shadow: none; }
+.cm-shade-finder__body { display: grid; gap: 1rem; padding: 1rem; }
+.cm-shade-finder__group { border: 0; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.cm-shade-finder__picks { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.cm-shade-finder__pick { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; min-block-size: 2.5rem; padding-block: 0.3rem; padding-inline: 0.5rem 0.85rem; border: 1px solid var(--cm-rule); border-radius: var(--nn-cut); font-size: 0.875rem; cursor: pointer; }
+.cm-shade-finder__pick input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
+.cm-shade-finder__pick:hover { border-color: var(--cm-text); }
+.cm-shade-finder__pick:has(input:checked) { background: var(--cm-text); color: var(--cm-bg); border-color: var(--cm-text); }
+.cm-shade-finder__pick:has(input:focus-visible) { outline: 2px solid var(--cm-text); outline-offset: 2px; }
+.cm-shade-finder__results { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.cm-shade-finder__match { display: flex; align-items: center; gap: 0.6rem; min-block-size: 2.75rem; padding: 0.3rem 0.6rem 0.3rem 0.3rem; border: 1px solid var(--cm-line); border-radius: var(--nn-cut); font-size: 0.875rem; cursor: pointer; }
+.cm-shade-finder__match:hover { border-color: var(--cm-text); }
+.cm-shade-finder__match.is-out { color: var(--cm-muted); }
+.cm-shade-finder__match .cm-swatch { inline-size: 2rem; block-size: 2rem; border-radius: var(--nn-cut); }
+
+/* Filtering without script. Shades with no known undertone stay visible for every undertone. */
+.cm-shade-finder:has([data-pick-depth="fair"]:checked) [data-depth]:not([data-depth="fair"]),
+.cm-shade-finder:has([data-pick-depth="light"]:checked) [data-depth]:not([data-depth="light"]),
+.cm-shade-finder:has([data-pick-depth="medium"]:checked) [data-depth]:not([data-depth="medium"]),
+.cm-shade-finder:has([data-pick-depth="tan"]:checked) [data-depth]:not([data-depth="tan"]),
+.cm-shade-finder:has([data-pick-depth="deep"]:checked) [data-depth]:not([data-depth="deep"]),
+.cm-shade-finder:has([data-pick-tone="cool"]:checked) [data-tone]:not([data-tone="cool"], [data-tone=""]),
+.cm-shade-finder:has([data-pick-tone="neutral"]:checked) [data-tone]:not([data-tone="neutral"], [data-tone=""]),
+.cm-shade-finder:has([data-pick-tone="warm"]:checked) [data-tone]:not([data-tone="warm"], [data-tone=""]),
+.cm-shade-finder:has([data-pick-tone="olive"]:checked) [data-tone]:not([data-tone="olive"], [data-tone=""]) { display: none; }
+
+/* ---------- Ritual band: columns of one tablet ---------- */
+.cm-ritual { position: relative; margin-block-start: var(--cm-space-section, 4rem); padding: calc(clamp(1.25rem, 4vw, 3rem) + 1.25rem) clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem); border-radius: var(--nn-cut); background: var(--cm-bg-gradient, var(--cm-bg)); color: var(--cm-text); }
+.cm-ritual::before {
+  content: ""; position: absolute; inset-inline: 0; inset-block-start: 0.5rem; block-size: 1.25rem; background: var(--cm-text); opacity: 0.35;
+  -webkit-mask: var(--nn-frieze) repeat-x 0 50% / 44px 12px; mask: var(--nn-frieze) repeat-x 0 50% / 44px 12px;
+}
+.cm-ritual__title { margin-block-end: clamp(1rem, 3vw, 2rem); text-align: start; }
+.cm-ritual__grid { display: grid; gap: 0; border-block: 1px solid var(--cm-text); }
+@media (min-width: 750px) { .cm-ritual__grid { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); align-items: stretch; } }
+.cm-ritual__card { display: grid; gap: 1rem; align-content: start; }
+.cm-ritual .cm-ritual__card { padding: clamp(1.1rem, 3vw, 1.75rem) clamp(0.85rem, 2vw, 1.5rem); background: none; border-radius: 0; box-shadow: none; }
+.cm-ritual .cm-ritual__card + .cm-ritual__card { border-block-start: 1px solid var(--cm-line); }
+@media (min-width: 750px) { .cm-ritual .cm-ritual__card + .cm-ritual__card { border-block-start: 0; border-inline-start: 1px solid var(--cm-line); } }
+.cm-ritual__heading { font-size: 1.4rem; }
+.cm-product__info .cm-ritual__card { padding: 1rem 0; border-block-start: 1px solid var(--cm-text); }
+
+/* Ingredients: key actives marked with a wedge, the full list in small print */
+.cm-ingredients__keys { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; }
+.cm-ingredients__key { display: grid; gap: 0.15rem; padding: 0.6rem 0 0.6rem 1.25rem; position: relative; border-block-end: 1px solid var(--cm-line); }
+.cm-ingredients__key::before {
+  content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 0.95rem; inline-size: 0.6rem; block-size: 0.85rem; background: var(--cm-accent);
+  -webkit-mask: var(--nn-wedge) no-repeat center / contain; mask: var(--nn-wedge) no-repeat center / contain;
+}
+.cm-ingredients__name { font-family: var(--cm-font-heading); font-weight: var(--cm-font-heading-weight); font-size: 1.15rem; }
+.cm-ingredients__free { display: grid; gap: 0.5rem; }
+.cm-ingredients__all { border: 0; background: none; padding: 0; }
+.cm-ingredients__list { font-size: 0.875rem; line-height: 1.75; color: var(--cm-text); overflow-wrap: anywhere; }
+.cm-ingredients mark { background: none; color: var(--cm-text); padding-inline: 0; font-weight: var(--cm-font-body-weight-bold); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.cm-ingredients__legend { display: flex; align-items: center; gap: 0.4rem; margin-block-start: 0.75rem; }
+
+/* How to use: carved numerals on a ruled list (the steps are a real sequence) */
+.cm-how__steps { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; }
+.cm-how__step { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem; align-items: baseline; padding-block: 0.65rem; border-block-end: 1px solid var(--cm-line); }
+.cm-how__number { font-family: var(--cm-font-heading); font-weight: var(--cm-font-heading-weight); font-size: 1.75rem; line-height: 1; color: var(--cm-accent); }
+.cm-how__step > span:last-child { padding-block-start: 0; }
+
+/* Routine: morning and evening as two bordered columns */
+.cm-routine__times { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; }
+.cm-routine__time { display: grid; gap: 0.6rem; align-content: start; padding: 0.9rem; border: 1px solid var(--cm-rule); border-radius: var(--nn-cut); }
+.cm-routine__time.is-off { border-style: dashed; }
+.cm-routine__label { display: flex; align-items: center; gap: 0.45rem; font-weight: var(--cm-font-body-weight-bold); }
+.cm-routine__label .cm-icon { color: var(--cm-text); }
+.cm-routine__steps { display: grid; gap: 0.3rem; list-style: none; margin: 0; padding: 0; counter-reset: cm-step; }
+.cm-routine__step { counter-increment: cm-step; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; min-block-size: 2rem; padding-inline: 0.6rem; border-radius: var(--nn-cut); font-size: 0.875rem; }
+.cm-routine__step::before { content: counter(cm-step); min-inline-size: 1.1rem; font-variant-numeric: tabular-nums; color: var(--cm-text); }
+.cm-routine__step.is-this { background: var(--cm-text); color: var(--cm-bg); }
+.cm-routine__step.is-this::before { color: inherit; }
+.cm-routine__this { font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: var(--nn-cut); background: var(--cm-bg); color: var(--cm-text); }
+
+/* ---------- Related products ---------- */
+.cm-related__panel .cm-section__head { align-items: end; padding-block-start: 1rem; border-block-start: 3px solid var(--cm-text); }
+
+/* ---------- High contrast ---------- */
+@media (forced-colors: active) {
+  .cm-shade-finder__pick, .cm-shade-finder__match, .cm-tag, .cm-gallery__thumb { border: 1px solid ButtonText; }
+  .cm-shade-finder__pick:has(input:checked), .cm-gallery__thumb[aria-current="true"] { outline: 3px solid Highlight; }
+}

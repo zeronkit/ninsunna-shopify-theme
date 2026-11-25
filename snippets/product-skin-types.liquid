@@ -1,0 +1,83 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign nn_bk = 'nn.main_product.' | append: block.id | replace: '-', '_'
+  assign b_heading = nn_bk | append: '_heading' | t
+  if b_heading contains 'translation missing'
+    assign b_heading = ''
+  endif
+  if block.settings.heading != blank
+    assign b_heading = block.settings.heading
+  endif
+  assign b_fallback = nn_bk | append: '_fallback' | t
+  if b_fallback contains 'translation missing'
+    assign b_fallback = ''
+  endif
+  if block.settings.fallback != blank
+    assign b_fallback = block.settings.fallback
+  endif
+  assign b_intro = nn_bk | append: '_intro' | t
+  if b_intro contains 'translation missing'
+    assign b_intro = ''
+  endif
+  if block.settings.intro != blank
+    assign b_intro = block.settings.intro
+  endif
+  assign b_steps = nn_bk | append: '_steps' | t
+  if b_steps contains 'translation missing'
+    assign b_steps = ''
+  endif
+  if block.settings.steps != blank
+    assign b_steps = block.settings.steps
+  endif
+  assign b_am_steps = nn_bk | append: '_am_steps' | t
+  if b_am_steps contains 'translation missing'
+    assign b_am_steps = ''
+  endif
+  if block.settings.am_steps != blank
+    assign b_am_steps = block.settings.am_steps
+  endif
+  assign b_pm_steps = nn_bk | append: '_pm_steps' | t
+  if b_pm_steps contains 'translation missing'
+    assign b_pm_steps = ''
+  endif
+  if block.settings.pm_steps != blank
+    assign b_pm_steps = block.settings.pm_steps
+  endif
+-%}
+{%- comment -%}
+  Skin or hair type tags.
+  Sources, in order: metafield ninsunna.skin_types (list or comma separated text),
+  product tags that start with the block's prefix ("skin:dry", "skin:oily"), then the block's fallback text.
+  Params: product, block
+{%- endcomment -%}
+{%- liquid
+  capture types_raw
+    render 'meta-list', value: product.metafields.ninsunna.skin_types.value, by: 'commas'
+  endcapture
+  if types_raw == blank and block.settings.tag_prefix != blank
+    assign prefix = block.settings.tag_prefix | downcase | strip
+    for tag in product.tags
+      assign tag_start = tag | downcase | slice: 0, prefix.size
+      if tag_start == prefix
+        assign tag_name = tag | slice: prefix.size, 200 | strip | replace: '-', ' ' | replace: '_', ' ' | capitalize
+        assign types_raw = types_raw | append: tag_name | append: '|'
+      endif
+    endfor
+  endif
+  if types_raw == blank
+    capture types_raw
+      render 'meta-list', value: b_fallback, by: 'commas'
+    endcapture
+  endif
+  assign types = types_raw | split: '|'
+-%}
+{%- if types.size > 0 -%}
+  <div class="cm-skin" {{ block.shopify_attributes }}>
+    <p class="cm-field__label">{{ b_heading | escape }}</p>
+    <ul class="cm-tags" role="list">
+      {%- for type in types -%}
+        <li class="cm-tag cm-tag--check">{% render 'icon', name: 'check' %}{{ type | escape }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

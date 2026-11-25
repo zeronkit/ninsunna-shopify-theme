@@ -1,0 +1,58 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="cm-section cm-page color-{{ section.settings.color_scheme }}">
+  {%- if section.settings.header_style == 'panel' -%}
+    <div class="cm-wrap">
+      <header class="cm-page__panel color-{{ section.settings.panel_scheme }}">
+        {%- if section.settings.eyebrow != blank -%}<p class="cm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h1 class="cm-h1">{{ page.title | escape }}</h1>
+      </header>
+    </div>
+  {%- endif -%}
+  <div class="cm-wrap cm-wrap--narrow cm-page__body">
+    {%- if section.settings.header_style != 'panel' -%}
+      {%- if section.settings.eyebrow != blank -%}<p class="cm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="cm-h1 cm-page__title">{{ page.title | escape }}</h1>
+    {%- endif -%}
+    <div class="cm-rte cm-page__content">{{ page.content }}</div>
+    {%- comment -%} A page with the handle contact gets a working form even on the default page template. {%- endcomment -%}
+    {%- if page.handle == 'contact' and template.suffix != 'contact' -%}
+      {%- form 'contact', class: 'cm-form cm-contact__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="cm-notice cm-notice--success" role="status">{% render 'icon', name: 'check' %} {{ 'contact.success' | t }}</p>
+        {%- elsif form.errors -%}
+          <div class="cm-notice cm-notice--error" role="alert" id="PageContact-errors">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="cm-contact__fields">
+          {% render 'contact-field', type: 'name', id: 'PageContact-name', form: form, form_id: 'PageContact', width: 'half' %}
+          {% render 'contact-field', type: 'email', id: 'PageContact-email', form: form, form_id: 'PageContact', width: 'half', required: true %}
+          {% render 'contact-field', type: 'message', id: 'PageContact-message', form: form, form_id: 'PageContact', width: 'full', required: true %}
+        </div>
+        <button type="submit" class="cm-button cm-button--primary">{{ 'contact.send' | t }}</button>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.page",
+  "class": "cm-shopify-section",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    {
+      "type": "select",
+      "id": "header_style",
+      "label": "t:labels.page_header_style",
+      "options": [
+        { "value": "panel", "label": "t:options.banner_panel" },
+        { "value": "minimal", "label": "t:options.banner_minimal" }
+      ],
+      "default": "panel"
+    },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "color_scheme", "id": "panel_scheme", "label": "t:labels.panel_scheme", "default": "scheme-3" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}
