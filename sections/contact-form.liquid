@@ -89,21 +89,21 @@
               {%- liquid
                 assign nn_bk = 'nn.contact_form.' | append: block.id | replace: '-', '_'
                 assign b_label = nn_bk | append: '_label' | t
-                if b_label contains 'translation missing'
+                if b_label contains 'ranslation missing'
                   assign b_label = ''
                 endif
                 if block.settings.label != blank
                   assign b_label = block.settings.label
                 endif
                 assign b_options = nn_bk | append: '_options' | t
-                if b_options contains 'translation missing'
+                if b_options contains 'ranslation missing'
                   assign b_options = ''
                 endif
                 if block.settings.options != blank
                   assign b_options = block.settings.options
                 endif
                 assign b_placeholder = nn_bk | append: '_placeholder' | t
-                if b_placeholder contains 'translation missing'
+                if b_placeholder contains 'ranslation missing'
                   assign b_placeholder = ''
                 endif
                 if block.settings.placeholder != blank
@@ -148,10 +148,11 @@
               {%- if t_advice_text != blank -%}<div class="cm-rte cm-small">{{ t_advice_text }}</div>{%- endif -%}
             </div>
           {%- endif -%}
-          {%- if section.settings.info_email != blank -%}
+          {%- assign contact_email = section.settings.info_email | default: settings.store_contact_email | strip -%}
+          {%- if contact_email != blank -%}
             <div class="cm-contact__info-item">
               <p class="cm-field__label">{{ 'contact.email' | t }}</p>
-              <p><a href="mailto:{{ section.settings.info_email | escape }}">{{ section.settings.info_email | escape }}</a></p>
+              <p><a href="mailto:{{ contact_email | escape }}">{{ contact_email | escape }}</a></p>
             </div>
           {%- endif -%}
           {%- if t_info_hours != blank -%}
@@ -200,7 +201,7 @@
       "default": "form_info"
     },
     { "type": "header", "content": "t:labels.info_column" },
-    { "type": "text", "id": "info_email", "label": "t:labels.info_email" },
+    { "type": "text", "id": "info_email", "label": "t:labels.info_email", "info": "t:info.info_email" },
     { "type": "richtext", "id": "info_hours", "label": "t:labels.info_hours" },
     { "type": "richtext", "id": "info_address", "label": "t:labels.info_address" },
     { "type": "link_list", "id": "info_menu", "label": "t:labels.info_menu", "info": "t:info.info_menu" },

@@ -6,7 +6,7 @@
 <article class="cm-text-card cm-article-card">
   {%- if article.image -%}
     <div class="cm-article-card__media">
-      {% render 'image', image: article.image, sizes: sizes, max: 1200, alt: '' %}
+      {% render 'image', image: article.image, sizes: sizes, max: 1200, fallback: article.title %}
     </div>
   {%- endif -%}
   <p class="cm-eyebrow">{{ article.published_at | time_tag: format: 'date' }}</p>

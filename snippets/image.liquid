@@ -1,13 +1,18 @@
 {%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
 {%- comment -%}
   Responsive image that honours the merchant's focal point.
-  Params: image (required), sizes, class, alt, eager (boolean), max (max width, default 2400)
+  Params: image (required), sizes, class, alt, fallback, eager (boolean), max (max width, default 2400)
+  alt: '' marks a decorative image (empty alt). Without alt the image's own alt text is used, then fallback (a product or article title).
 {%- endcomment -%}
 {%- liquid
   assign max = max | default: 2400
   assign focal = image.presentation.focal_point | default: '50% 50%'
   assign position = 'object-position: ' | append: focal
-  assign alt_text = alt | default: image.alt
+  if alt == nil
+    assign alt_text = image.alt | default: fallback | default: ''
+  else
+    assign alt_text = alt
+  endif
   assign sizes = sizes | default: '100vw'
   assign widths = '240, 360, 480, 640, 800, 960, 1200, 1500, 1800, 2400'
   if eager

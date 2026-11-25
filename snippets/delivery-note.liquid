@@ -1,0 +1,75 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  The one delivery message of the theme, from Theme settings > Cart > Free delivery from and Free delivery countries.
+  Set these to match Settings > Shipping and delivery. The amount is in the store currency.
+  Params: mode ('product' prints one short line under the price, 'cart' prints the tally with its progress rule), product (product mode)
+  Gift cards never get a delivery line.
+{%- endcomment -%}
+{%- liquid
+  assign dn_goal = settings.cart_free_shipping | times: 100 | round
+  assign dn_codes = settings.free_shipping_countries | upcase | remove: ' ' | split: ','
+  assign dn_country = ''
+  assign dn_applies = true
+  if dn_goal <= 0
+    assign dn_applies = false
+  elsif dn_codes.size > 0
+    if dn_codes contains localization.country.iso_code
+      assign dn_country = localization.country.name
+    else
+      assign dn_applies = false
+    endif
+  endif
+  assign dn_goal_money = dn_goal | money_without_trailing_zeros
+-%}
+{%- if mode == 'product' -%}
+  {%- unless product.gift_card? -%}
+    <p class="nn-delivery-line cm-small">
+      {%- if dn_applies -%}
+        {%- if dn_country != blank -%}
+          {{ 'nn.delivery.free_over_to_html' | t: amount: dn_goal_money, country: dn_country }}
+        {%- else -%}
+          {{ 'nn.delivery.free_over_html' | t: amount: dn_goal_money }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'nn.delivery.at_checkout' | t }}
+      {%- endif -%}
+      {%- if cart.taxes_included %} {{ 'products.tax_included' | t }}{% endif -%}
+    </p>
+  {%- endunless -%}
+{%- elsif mode == 'cart' and dn_applies and cart.item_count > 0 -%}
+  {%- liquid
+    assign dn_physical = cart.total_price
+    for item in cart.items
+      if item.product.gift_card?
+        assign dn_physical = dn_physical | minus: item.final_line_price
+      endif
+    endfor
+    assign dn_left = dn_goal | minus: dn_physical
+    assign dn_percent = dn_physical | times: 100 | divided_by: dn_goal
+    if dn_percent > 100
+      assign dn_percent = 100
+    endif
+  -%}
+  <div class="nn-tally{% if dn_left <= 0 %} is-done{% endif %}">
+    <p class="nn-tally__text">
+      {%- if dn_left > 0 -%}
+        {%- assign dn_left_money = dn_left | money_without_trailing_zeros -%}
+        {%- if dn_country != blank -%}
+          {{ 'nn.delivery.left_to_html' | t: amount: dn_left_money, country: dn_country }}
+        {%- else -%}
+          {{ 'nn.delivery.left_html' | t: amount: dn_left_money }}
+        {%- endif -%}
+      {%- else -%}
+        {%- if dn_country != blank -%}
+          {{ 'nn.delivery.done_to' | t: country: dn_country }}
+        {%- else -%}
+          {{ 'nn.delivery.done' | t }}
+        {%- endif -%}
+      {%- endif -%}
+    </p>
+    <div class="nn-tally__rule" role="progressbar" aria-label="{{ 'nn.delivery.progress' | t }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ dn_percent }}">
+      <span class="nn-tally__fill" style="inline-size: {{ dn_percent }}%;"></span>
+      <span class="nn-tally__seal" aria-hidden="true"></span>
+    </div>
+  </div>
+{%- endif -%}

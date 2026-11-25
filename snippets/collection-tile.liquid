@@ -2,28 +2,28 @@
 {%- liquid
   assign nn_bk = 'nn.main_collection.' | append: block.id | replace: '-', '_'
   assign b_eyebrow = nn_bk | append: '_eyebrow' | t
-  if b_eyebrow contains 'translation missing'
+  if b_eyebrow contains 'ranslation missing'
     assign b_eyebrow = ''
   endif
   if block.settings.eyebrow != blank
     assign b_eyebrow = block.settings.eyebrow
   endif
   assign b_heading = nn_bk | append: '_heading' | t
-  if b_heading contains 'translation missing'
+  if b_heading contains 'ranslation missing'
     assign b_heading = ''
   endif
   if block.settings.heading != blank
     assign b_heading = block.settings.heading
   endif
   assign b_text = nn_bk | append: '_text_html' | t
-  if b_text contains 'translation missing'
+  if b_text contains 'ranslation missing'
     assign b_text = ''
   endif
   if block.settings.text != blank
     assign b_text = block.settings.text
   endif
   assign b_link_label = nn_bk | append: '_link_label' | t
-  if b_link_label contains 'translation missing'
+  if b_link_label contains 'ranslation missing'
     assign b_link_label = ''
   endif
   if block.settings.link_label != blank

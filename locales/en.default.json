@@ -43,7 +43,7 @@
   "search": {
     "title": "Search",
     "label": "Search the store",
-    "placeholder": "Search for a serum, shade or concern",
+    "placeholder": "Search products and shades",
     "submit": "Search",
     "suggestions": "Search suggestions",
     "results_for": "Results for \"{{ terms }}\"",
@@ -84,7 +84,6 @@
       "other": "{{ count }} colours"
     },
     "tax_included": "Tax included.",
-    "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
     "purchase_options": "Purchase options",
     "one_time": "One-time purchase",
     "quantity": "Quantity",
@@ -158,7 +157,8 @@
       "pm": "Evening",
       "this_product": "This product",
       "not_used": "Not part of this routine."
-    }
+    },
+    "badge_sale": "Sale"
   },
   "collections": {
     "all_title": "Collections",
@@ -201,21 +201,19 @@
     "quantity_for": "Quantity for {{ title }}",
     "note": "Order note",
     "subtotal": "Subtotal",
-    "duties_taxes_included": "Duties and taxes included. Shipping calculated at checkout.",
-    "taxes_included": "Taxes included. Shipping calculated at checkout.",
-    "taxes_at_checkout": "Taxes and shipping calculated at checkout.",
+    "duties_taxes_included": "Duties and taxes included. Any delivery cost is confirmed at checkout.",
+    "taxes_included": "Taxes included. Any delivery cost is confirmed at checkout.",
+    "taxes_at_checkout": "Taxes and any delivery cost are confirmed at checkout.",
     "checkout": "Check out",
     "update": "Update cart",
     "view": "View cart",
-    "shipping_done": "Your order ships free.",
-    "shipping_label": "Progress towards free shipping",
-    "shipping_left_html": "Add {{ amount }} more for free shipping.",
     "suggest_heading": "Complete your routine",
     "empty_hint": "Your next favourite serum, balm or shade is a few taps away.",
     "item_count": {
       "one": "{{ count }} item",
       "other": "{{ count }} items"
-    }
+    },
+    "each": "{{ price }} each"
   },
   "sections": {
     "home": {
@@ -351,7 +349,7 @@
       "roll_text": "Skin, colour and hair"
     },
     "announcement": {
-      "message_1_text_html": "Free standard delivery over 100",
+      "message_1_text_html": "Free delivery on orders over $100",
       "message_2_text_html": "Free samples with every order",
       "message_3_text_html": "Just in: discover new launches"
     },
@@ -516,6 +514,29 @@
     "main_search": {
       "concerns": "Dryness, Dullness, Blemishes, Sensitive skin, Frizz, Fine lines",
       "concern_queries": "Dryness, Dullness, Blemishes, Sensitive skin, Frizz, Fine lines"
+    },
+    "delivery": {
+      "free_over_html": "Free standard delivery on orders of {{ amount }} or more.",
+      "free_over_to_html": "Free standard delivery on {{ country }} orders of {{ amount }} or more.",
+      "at_checkout": "Delivery cost for your address is shown at checkout.",
+      "left_html": "Add <strong>{{ amount }}</strong> more for free standard delivery.",
+      "left_to_html": "Add <strong>{{ amount }}</strong> more for free standard delivery on {{ country }} orders.",
+      "done": "Your order gets free standard delivery.",
+      "done_to": "Your {{ country }} order gets free standard delivery.",
+      "progress": "Progress towards free delivery"
+    },
+    "seo": {
+      "home": "Skincare, make-up and body care from {{ shop }}, with clear ingredient lists and simple routines for every skin type.",
+      "collection": "{{ title }} at {{ shop }}: compare formulas, shades and sizes, read the ingredients and find what suits your skin.",
+      "collections": "Browse every collection at {{ shop }}: skincare, make-up, body and hair, grouped by step and by concern.",
+      "blog": "{{ title }} from {{ shop }}: routines, ingredient guides and practical advice for everyday skincare.",
+      "search": "Search {{ shop }} by product name, shade, ingredient or skin concern.",
+      "search_results": "Products, articles and pages at {{ shop }} that match {{ terms }}.",
+      "cart": "Your cart at {{ shop }}. Check your products and quantities, then continue to secure checkout.",
+      "not_found": "This page could not be found at {{ shop }}. Search the shop or start again from the home page."
+    },
+    "contact": {
+      "write_to_us": "Write to us"
     }
   }
 }

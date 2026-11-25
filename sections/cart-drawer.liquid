@@ -13,7 +13,7 @@
     </div>
     <div class="cm-drawer__content" data-cm-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
       {%- if cart.item_count > 0 -%}
-        <div class="cm-drawer__ship">{% render 'cart-shipping' %}</div>
+        <div class="cm-drawer__ship">{% render 'delivery-note', mode: 'cart' %}</div>
         <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="cm-drawer__body" novalidate>
           {% render 'cart-lines', section_id: 'drawer' %}
           {%- if settings.cart_drawer_suggestions -%}

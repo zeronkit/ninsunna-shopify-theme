@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Ninsunna",
-    "theme_version": "1.0.0",
+    "theme_version": "1.1.0",
     "theme_author": "ZeronKit",
     "theme_documentation_url": "https://zeronkit.com/themes/",
     "theme_support_url": "https://zeronkit.com/legal/"
@@ -481,10 +481,10 @@
         "id": "new_badge_days",
         "label": "t:labels.new_badge_days",
         "min": 0,
-        "max": 60,
+        "max": 90,
         "step": 1,
         "unit": "d",
-        "default": 21,
+        "default": 30,
         "info": "t:info.new_badge"
       }
     ]
@@ -529,6 +529,12 @@
         "id": "cart_free_shipping",
         "label": "t:labels.cart_free_shipping",
         "info": "t:info.cart_free_shipping"
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_countries",
+        "label": "t:labels.free_shipping_countries",
+        "info": "t:info.free_shipping_countries"
       },
       {
         "type": "collection",
@@ -576,6 +582,22 @@
         "id": "logo_social",
         "label": "t:labels.logo_social",
         "info": "t:info.logo_social"
+      },
+      {
+        "type": "header",
+        "content": "t:labels.store_contact"
+      },
+      {
+        "type": "text",
+        "id": "store_contact_email",
+        "label": "t:labels.store_contact_email",
+        "info": "t:info.store_contact_email"
+      },
+      {
+        "type": "textarea",
+        "id": "seo_fallback_description",
+        "label": "t:labels.seo_fallback_description",
+        "info": "t:info.seo_fallback_description"
       }
     ]
   },

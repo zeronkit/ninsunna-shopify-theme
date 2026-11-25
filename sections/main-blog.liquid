@@ -50,7 +50,7 @@
           <article class="cm-journal__feature color-{{ section.settings.feature_scheme }}">
             <div class="cm-journal__feature-media">
               {%- if article.image -%}
-                {% render 'image', image: article.image, sizes: '(min-width: 750px) 45vw, 100vw', max: 1600, eager: true, alt: '' %}
+                {% render 'image', image: article.image, sizes: '(min-width: 750px) 45vw, 100vw', max: 1600, eager: true, fallback: article.title %}
               {%- else -%}
                 {{ 'lifestyle-1' | placeholder_svg_tag: 'cm-placeholder' }}
               {%- endif -%}

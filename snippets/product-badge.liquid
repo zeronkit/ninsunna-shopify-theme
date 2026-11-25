@@ -1,0 +1,42 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  One stamp per product: Sold out, else Sale, else New. Shared by the cards and the product page.
+  New means the product carries the tag "new", or was created within Theme settings > Cards > New badge days.
+  Params: product, variant (optional, the product page passes the selected variant), class (optional)
+{%- endcomment -%}
+{%- liquid
+  assign b_available = product.available
+  assign b_price = product.price
+  assign b_compare = product.compare_at_price
+  if variant != blank
+    assign b_available = variant.available
+    assign b_price = variant.price
+    assign b_compare = variant.compare_at_price
+  endif
+  assign b_kind = ''
+  if b_available == false
+    assign b_kind = 'sold'
+  elsif b_compare > b_price
+    assign b_kind = 'sale'
+  else
+    assign b_tags = product.tags | join: ',' | downcase | split: ','
+    if b_tags contains 'new'
+      assign b_kind = 'new'
+    elsif settings.new_badge_days > 0 and product.created_at
+      assign b_now = 'now' | date: '%s' | plus: 0
+      assign b_created = product.created_at | date: '%s' | plus: 0
+      assign b_age = b_now | minus: b_created | divided_by: 86400
+      if b_age <= settings.new_badge_days
+        assign b_kind = 'new'
+      endif
+    endif
+  endif
+-%}
+{%- case b_kind -%}
+  {%- when 'sold' -%}
+    <span class="cm-badge cm-badge--muted {{ class }}">{{ 'products.sold_out' | t }}</span>
+  {%- when 'sale' -%}
+    <span class="cm-badge cm-badge--accent {{ class }}">{{ 'products.badge_sale' | t }}</span>
+  {%- when 'new' -%}
+    <span class="cm-badge {{ class }}">{{ 'products.new' | t }}</span>
+{%- endcase -%}

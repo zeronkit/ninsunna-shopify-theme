@@ -150,22 +150,36 @@
 .cm-predictive__all a { display: inline-flex; gap: 0.5rem; border: 1px solid var(--cm-text); border-radius: var(--nn-cut); padding-inline: 1.1rem; text-decoration: none; }
 .cm-predictive__empty { padding: 1rem; border: 1px solid var(--cm-line); border-radius: var(--nn-cut); color: var(--cm-text); }
 
-/* ---------- Free shipping progress: a notched rule ---------- */
-.cm-ship { display: grid; gap: 0.55rem; }
-.cm-ship__text { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.9375rem; }
-.cm-ship__text .cm-icon { flex: none; color: var(--cm-text); }
-.cm-ship.is-done .cm-ship__text { font-weight: var(--cm-font-body-weight-bold); }
-.cm-ship__bar { display: block; block-size: 0.35rem; border-radius: 0; background: var(--cm-line); overflow: hidden; }
-.cm-ship__bar > span { display: block; block-size: 100%; border-radius: 0; background: var(--cm-text); }
-@media (prefers-reduced-motion: no-preference) { .cm-ship__bar > span { transition: inline-size var(--cm-slow) var(--cm-ease); } }
-
 /* ---------- Cart lines (page and drawer): ruled rows of a receipt ---------- */
 .cm-cart .cm-lines, .cm-drawer--cart .cm-lines { gap: 0; }
-.cm-cart .cm-line, .cm-drawer--cart .cm-line { border: 0; border-block-end: 1px solid var(--cm-line); padding: 1rem 0; border-radius: 0; background: none; }
+.cm-cart .cm-line, .cm-drawer--cart .cm-line { grid-template-columns: 7rem minmax(0, 1fr) auto; border: 0; border-block-end: 1px solid var(--cm-line); padding: 1rem 0; border-radius: 0; background: none; }
 .cm-cart .cm-line__media img, .cm-drawer--cart .cm-line__media img { aspect-ratio: 4 / 5; border-radius: var(--nn-cut); background: var(--cm-soft); }
 .cm-cart .cm-line__title, .cm-drawer--cart .cm-line__title { font-weight: var(--cm-font-heading-weight); font-family: var(--cm-font-heading); font-size: 1.1rem; line-height: 1.25; }
 .cm-cart .cm-qty, .cm-drawer--cart .cm-qty { border-radius: var(--nn-cut); background: none; border: 1px solid var(--cm-rule); }
 .cm-line__total { font-weight: var(--cm-font-body-weight-bold); }
+.cm-line__each { color: var(--cm-muted); }
+.cm-drawer--cart .cm-drawer__ship { padding: 0.9rem var(--cm-gutter) 0; }
+@media (max-width: 480px) {
+  /* Phone: the total moves under the controls so the photo keeps its width */
+  .cm-cart .cm-line, .cm-drawer--cart .cm-line { grid-template-columns: 6.75rem minmax(0, 1fr); column-gap: 0.9rem; }
+  .cm-cart .cm-line__info, .cm-drawer--cart .cm-line__info { grid-column: 2; grid-row: 1; }
+  .cm-cart .cm-line__total, .cm-drawer--cart .cm-line__total { grid-column: 2; grid-row: 2; justify-items: start; align-self: start; display: flex; gap: 0.5rem; }
+  .cm-cart .cm-line__media, .cm-drawer--cart .cm-line__media { grid-row: 1 / span 2; }
+}
+
+/* ---------- Free delivery tally: the seal rolls towards its mark ----------
+   The rolled part is the frieze in kohl, the rest is a bare hairline,
+   and the square seal at the end is pressed in once the order qualifies. */
+.nn-tally { display: grid; gap: 0.65rem; }
+.nn-tally__text { margin: 0; font-size: 0.9375rem; line-height: 1.45; }
+.nn-tally__text strong { font-family: var(--cm-font-heading); font-weight: var(--cm-font-heading-weight); font-variant-numeric: tabular-nums; }
+.nn-tally__rule { position: relative; display: block; block-size: 0.9rem; margin-inline-end: 0.6rem; border-block-end: 1px solid var(--cm-rule); }
+.nn-tally__fill { position: absolute; inset-block: 0 0.15rem; inset-inline-start: 0; max-inline-size: 100%; background: var(--cm-text); -webkit-mask: var(--nn-frieze) repeat-x 0 50% / 33px 9px; mask: var(--nn-frieze) repeat-x 0 50% / 33px 9px; }
+.nn-tally__seal { position: absolute; inset-inline-end: -0.55rem; inset-block-end: -0.5rem; inline-size: 0.85rem; block-size: 0.85rem; border: 1px solid var(--cm-text); background: var(--cm-bg); transform: rotate(45deg); }
+.nn-tally.is-done .nn-tally__seal { background: var(--cm-text); }
+.nn-tally.is-done .nn-tally__text { font-weight: var(--cm-font-body-weight-bold); }
+@media (prefers-reduced-motion: no-preference) { .nn-tally__fill { transition: inline-size var(--cm-slow) var(--cm-ease); } }
+@media (forced-colors: active) { .nn-tally__fill { -webkit-mask: none; mask: none; background: Highlight; inset-block: 0.55rem 0.15rem; } }
 
 /* ---------- Cart page: receipt and tally ---------- */
 .cm-cartpage__head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 2rem; margin-block-end: clamp(1.5rem, 3vw, 2.5rem); padding-block-start: 1rem; border-block-start: 3px solid var(--cm-text); }
@@ -207,10 +221,9 @@
 .cm-suggest__link:hover .cm-price__now, .cm-suggest__link:hover .cm-price__was { color: inherit; }
 
 /* ---------- Cart drawer ---------- */
-.cm-drawer--cart .cm-drawer__ship { padding: 0.9rem var(--cm-gutter) 0; }
 .cm-drawer--cart .cm-drawer__body { background: none; }
 .cm-drawer--cart .cm-lines { padding: 0; border-radius: 0; background: none; }
-.cm-drawer--cart .cm-line { grid-template-columns: 4.25rem 1fr auto; gap: 0.75rem; }
+.cm-drawer--cart .cm-line { gap: 0.75rem; }
 .cm-drawer--cart .cm-drawer__foot { border: 0; border-block-start: 3px solid var(--cm-text); margin: 0; border-radius: 0; background: none; padding: 1.1rem var(--cm-gutter) 1.25rem; }
 
 /* ---------- Contact: a letter sheet and a seal card ---------- */
@@ -316,3 +329,9 @@
 /* Phone toolbar keeps its count away from the edges, cart photo frame stays the photo height */
 @media (max-width: 749px) { .cm-facets .cm-toolbar { padding: 0.75rem 0; } }
 .cm-line__media { align-self: start; }
+
+/* Phone: concern chips are full tap targets */
+@media (max-width: 989px) { .cm-concern { min-block-size: 2.75rem; } }
+
+/* Tablet: the four cart suggestions sit on one row, no product left alone on a second row */
+@media (min-width: 750px) and (max-width: 989px) { .cm-suggest .cm-grid--4 { --cols: 4; } }

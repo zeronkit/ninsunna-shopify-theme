@@ -314,9 +314,13 @@
     "show_read_time": "Show reading time",
     "shop_the_routine": "Shop the routine",
     "cart_extras": "Free shipping and suggestions",
-    "cart_free_shipping": "Free shipping from",
+    "cart_free_shipping": "Free delivery from",
     "cart_suggest_collection": "Suggestions collection",
-    "cart_drawer_suggestions": "Show suggestions in the cart drawer"
+    "cart_drawer_suggestions": "Show suggestions in the cart drawer",
+    "free_shipping_countries": "Free delivery countries",
+    "store_contact": "Store contact",
+    "store_contact_email": "Store contact email",
+    "seo_fallback_description": "Search engine description"
   },
   "info": {
     "announcement": "Keep it short: two or three messages work best.",
@@ -339,7 +343,7 @@
     "load_first": "Turn on when this is the first section on the page, so the image loads quickly.",
     "logo_social": "Used in search results, social sharing and on the gift card page.",
     "nested_menu": "Supports three levels. Second level items become column headings, third level items are listed below them.",
-    "new_badge": "Days since a product was published. Set to 0 to hide the badge.",
+    "new_badge": "Days since the product was created. Products tagged new always get the badge. Set to 0 to use the tag only.",
     "newsletter": "Sign-ups are added to your customer list with the newsletter tag.",
     "rail_menu": "Optional row of pill links under the header, for example Women, Men, Kids, Sport.",
     "related": "Recommendations are made automatically. Adjust them in the Search and Discovery app.",
@@ -396,8 +400,12 @@
     "cart_suggestions": "Products come from Theme settings > Cart > Suggestions collection, or the newest products. Items already in the cart are skipped.",
     "search_concerns": "Separate searches with commas. Shown before a search is made.",
     "story_products": "Leave empty to show the newest products.",
-    "cart_free_shipping": "Order amount in the store currency. Shows a progress bar in the cart. Leave empty or 0 to hide it.",
-    "cart_suggest_collection": "Used for \"Complete your routine\" in the cart and the cart drawer. Leave empty to use the newest products."
+    "cart_free_shipping": "Order amount in the store currency, the same as the free rate in Settings > Shipping and delivery. Shows one delivery line under the product price and a progress tally in the cart. Leave empty or 0 to hide them.",
+    "cart_suggest_collection": "Used for \"Complete your routine\" in the cart and the cart drawer. Leave empty to use the newest products.",
+    "free_shipping_countries": "Country codes separated by commas, for example US or US,CA. Visitors from other countries see no free delivery message. Leave empty for every country.",
+    "store_contact_email": "Shown on the contact page and in the footer. Leave empty to show no email address. The contact form always stays.",
+    "seo_fallback_description": "Used when a page has no description of its own and the store has none in Online Store > Preferences. About 150 characters.",
+    "info_email": "Leave empty to use Theme settings > Brand > Store contact email. When both are empty no email line shows."
   },
   "options": {
     "body": "Body",

@@ -14,7 +14,7 @@ Ninsunna looks like a cylinder seal rolled across clay: a kohl and alabaster pal
 
 ## Installing
 
-1. Download the theme zip (`ninsunna-1.0.0.zip`).
+1. Download the theme zip (`ninsunna-1.1.0.zip`).
 2. In Shopify admin go to **Online Store > Themes > Add theme > Upload zip file**, and choose the zip.
 3. Open **Customize**, pick a style preset (Petal, Botanic, Clinic or Velvet) and set your menus, collections and colours.
 4. Publish when you are ready.
@@ -26,6 +26,13 @@ Themes uploaded as a zip **do not update automatically** in Shopify. To update:
 1. **Duplicate your current theme first** (Themes > ... > Duplicate). This keeps a backup of your settings and content.
 2. Upload the new zip as a new theme.
 3. Copy your settings across, or re-apply your customizations, and check every page before you publish.
+
+## Store settings to check after installing
+
+- **Theme settings > Cart > Free delivery from** and **Free delivery countries**: set them to match Settings > Shipping and delivery (for example 70 and US). They drive the one delivery line under the product price and the free delivery tally in the cart. Leave the amount empty to hide both.
+- **Theme settings > Product cards > Show New badge for**: products tagged `new` always get the New stamp; other products get it for this many days after they were created. A product on sale shows Sale instead, one stamp per card.
+- **Theme settings > Brand > Store contact email**: empty by default. When filled, the address shows on the contact page and as a line in the footer. The contact form always stays.
+- **Theme settings > Brand > Search engine description**: used as the meta description when a page has none and the store has no home page description.
 
 ## Beauty features
 
@@ -52,7 +59,7 @@ Every section falls back to your own products and collections when nothing is ch
 ### Other pages
 - **Collection**: a ledger head, "Shop by concern" pills (from a menu, or your other collections), a shade bar, a ruled toolbar with ruled filter folds, and "Routine tip" tiles between products.
 - **Search**: a search slab bound by frieze bands with "Search by concern" chips. Predictive search with square cut thumbnails.
-- **Cart page and drawer**: a receipt of ruled lines beside a kohl bordered tally, free shipping progress bar, "Complete your routine" suggestions that skip items already in the cart, starter picks in the empty cart.
+- **Cart page and drawer**: a receipt of ruled lines (each line total shown once, 112px photos) beside a kohl bordered tally, a free delivery tally where the seal frieze rolls towards a square seal mark, "Complete your routine" suggestions that skip items already in the cart, starter picks in the empty cart.
 - **Contact**: a letter sheet with the skin advice set as a kohl seal card, and beauty topics (Product advice, Shade match).
 - **Journal and stories**: an index head, the newest post as a feature split across a kohl rule, topic pills, reading time, "Shop the routine" product panel.
 - **404**: a broken seal roll drawn in SVG, with a search field and the busiest collections.
@@ -102,7 +109,7 @@ Without metafields, Ingredients and How to use also read headings with those nam
 | Variant images and swatches | `snippets/variant-picker.liquid`, `snippets/swatch.liquid` |
 | Follow on Shop | footer |
 | `shopify-account` component | header |
-| SEO, canonical, Open Graph, Twitter, structured data | `layout/theme.liquid`, `snippets/meta-tags.liquid` |
+| SEO, canonical, Open Graph, Twitter, structured data | `layout/theme.liquid`, `snippets/meta-tags.liquid`, `snippets/meta-description.liquid` (a description on every template), Product and BreadcrumbList data in `sections/main-product.liquid` |
 | Social icons | `snippets/social-icons.liquid` |
 | App blocks and Custom Liquid | product, footer, canvas, hero, apps section, Custom Liquid section and block |
 

@@ -57,42 +57,42 @@
         {%- liquid
           assign nn_bk = 'nn.main_product.' | append: block.id | replace: '-', '_'
           assign b_heading = nn_bk | append: '_heading' | t
-          if b_heading contains 'translation missing'
+          if b_heading contains 'ranslation missing'
             assign b_heading = ''
           endif
           if block.settings.heading != blank
             assign b_heading = block.settings.heading
           endif
           assign b_fallback = nn_bk | append: '_fallback' | t
-          if b_fallback contains 'translation missing'
+          if b_fallback contains 'ranslation missing'
             assign b_fallback = ''
           endif
           if block.settings.fallback != blank
             assign b_fallback = block.settings.fallback
           endif
           assign b_intro = nn_bk | append: '_intro' | t
-          if b_intro contains 'translation missing'
+          if b_intro contains 'ranslation missing'
             assign b_intro = ''
           endif
           if block.settings.intro != blank
             assign b_intro = block.settings.intro
           endif
           assign b_steps = nn_bk | append: '_steps' | t
-          if b_steps contains 'translation missing'
+          if b_steps contains 'ranslation missing'
             assign b_steps = ''
           endif
           if block.settings.steps != blank
             assign b_steps = block.settings.steps
           endif
           assign b_am_steps = nn_bk | append: '_am_steps' | t
-          if b_am_steps contains 'translation missing'
+          if b_am_steps contains 'ranslation missing'
             assign b_am_steps = ''
           endif
           if block.settings.am_steps != blank
             assign b_am_steps = block.settings.am_steps
           endif
           assign b_pm_steps = nn_bk | append: '_pm_steps' | t
-          if b_pm_steps contains 'translation missing'
+          if b_pm_steps contains 'ranslation missing'
             assign b_pm_steps = ''
           endif
           if block.settings.pm_steps != blank
@@ -125,13 +125,11 @@
 
           {%- when 'price' -%}
             <div class="cm-product__price" data-cm-swap="price-{{ block.id }}" {{ block.shopify_attributes }}>
-              {% render 'price', product: product, variant: variant, class: 'cm-price--large' %}
-              {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
-                <p class="cm-small cm-muted">
-                  {%- if cart.taxes_included -%}{{ 'products.tax_included' | t }}{% endif %}
-                  {%- if shop.shipping_policy.body != blank %} {{ 'products.shipping_policy_html' | t: link: shop.shipping_policy.url }}{% endif -%}
-                </p>
-              {%- endif -%}
+              <div class="nn-price-row">
+                {% render 'price', product: product, variant: variant, class: 'cm-price--large' %}
+                {%- if variant.compare_at_price > variant.price -%}{% render 'product-badge', product: product, variant: variant %}{%- endif -%}
+              </div>
+              {% render 'delivery-note', mode: 'product', product: product %}
             </div>
 
           {%- when 'skin_types' -%}
@@ -241,6 +239,10 @@
                 endif
               endif
             -%}
+            {%- if tab_source == 'shipping' and product.gift_card? -%}
+              {%- assign tab_body = '' -%}
+              {%- assign show_policy_links = false -%}
+            {%- endif -%}
             {%- if tab_body != blank or show_policy_links -%}
               <details class="cm-fold" {{ block.shopify_attributes }}>
                 <summary class="cm-fold__summary">
@@ -304,6 +306,32 @@
 
   <script type="application/ld+json">
     {{ product | structured_data }}
+  </script>
+  {%- liquid
+    assign crumb_collection = collection
+    if crumb_collection == blank
+      for c in product.collections
+        unless c.handle == 'all' or c.handle == 'frontpage'
+          assign crumb_collection = c
+          break
+        endunless
+      endfor
+    endif
+    assign crumb_position = 2
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ shop.name | json }}, "item": {{ request.origin | append: routes.root_url | json }} },
+        {%- if crumb_collection != blank -%}
+          { "@type": "ListItem", "position": 2, "name": {{ crumb_collection.title | json }}, "item": {{ request.origin | append: crumb_collection.url | json }} },
+          {%- assign crumb_position = 3 -%}
+        {%- endif -%}
+        { "@type": "ListItem", "position": {{ crumb_position }}, "name": {{ product.title | json }}, "item": {{ request.origin | append: product.url | json }} }
+      ]
+    }
   </script>
 </section>
 

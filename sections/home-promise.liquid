@@ -12,14 +12,14 @@
           {%- liquid
             assign nn_bk = 'nn.home_promise.' | append: block.id | replace: '-', '_'
             assign b_title = nn_bk | append: '_title' | t
-            if b_title contains 'translation missing'
+            if b_title contains 'ranslation missing'
               assign b_title = ''
             endif
             if block.settings.title != blank
               assign b_title = block.settings.title
             endif
             assign b_text = nn_bk | append: '_text' | t
-            if b_text contains 'translation missing'
+            if b_text contains 'ranslation missing'
               assign b_text = ''
             endif
             if block.settings.text != blank

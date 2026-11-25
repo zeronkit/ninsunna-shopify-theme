@@ -2,42 +2,42 @@
 {%- liquid
   assign nn_bk = 'nn.main_product.' | append: block.id | replace: '-', '_'
   assign b_heading = nn_bk | append: '_heading' | t
-  if b_heading contains 'translation missing'
+  if b_heading contains 'ranslation missing'
     assign b_heading = ''
   endif
   if block.settings.heading != blank
     assign b_heading = block.settings.heading
   endif
   assign b_fallback = nn_bk | append: '_fallback' | t
-  if b_fallback contains 'translation missing'
+  if b_fallback contains 'ranslation missing'
     assign b_fallback = ''
   endif
   if block.settings.fallback != blank
     assign b_fallback = block.settings.fallback
   endif
   assign b_intro = nn_bk | append: '_intro' | t
-  if b_intro contains 'translation missing'
+  if b_intro contains 'ranslation missing'
     assign b_intro = ''
   endif
   if block.settings.intro != blank
     assign b_intro = block.settings.intro
   endif
   assign b_steps = nn_bk | append: '_steps' | t
-  if b_steps contains 'translation missing'
+  if b_steps contains 'ranslation missing'
     assign b_steps = ''
   endif
   if block.settings.steps != blank
     assign b_steps = block.settings.steps
   endif
   assign b_am_steps = nn_bk | append: '_am_steps' | t
-  if b_am_steps contains 'translation missing'
+  if b_am_steps contains 'ranslation missing'
     assign b_am_steps = ''
   endif
   if block.settings.am_steps != blank
     assign b_am_steps = block.settings.am_steps
   endif
   assign b_pm_steps = nn_bk | append: '_pm_steps' | t
-  if b_pm_steps contains 'translation missing'
+  if b_pm_steps contains 'ranslation missing'
     assign b_pm_steps = ''
   endif
   if block.settings.pm_steps != blank

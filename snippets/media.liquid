@@ -6,7 +6,7 @@
 {%- endcomment -%}
 {%- case media.media_type -%}
   {%- when 'image' -%}
-    {% render 'image', image: media, sizes: sizes, eager: eager, class: 'cm-media__img' %}
+    {% render 'image', image: media, sizes: sizes, eager: eager, class: 'cm-media__img', fallback: title %}
   {%- when 'video', 'external_video' -%}
     <cm-deferred-media class="cm-media__deferred">
       <button type="button" class="cm-media__poster" data-cm-load>

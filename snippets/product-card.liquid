@@ -64,21 +64,12 @@
   elsif product.media[1] != blank
     assign card_image_alt = product.media[1].preview_image
   endif
-  assign is_new = false
-  if settings.new_badge_days > 0 and product.published_at
-    assign age_seconds = 'now' | date: '%s' | minus: 0
-    assign published_seconds = product.published_at | date: '%s' | minus: 0
-    assign age_days = age_seconds | minus: published_seconds | divided_by: 86400
-    if age_days <= settings.new_badge_days
-      assign is_new = true
-    endif
-  endif
 -%}
 {%- if product != blank -%}
   <article class="cm-card" data-cm-card>
     <div class="cm-card__media{% if settings.card_show_secondary and card_image_alt %} cm-card__media--swap{% endif %}">
       {%- if card_image -%}
-        {% render 'image', image: card_image, sizes: sizes, class: 'cm-card__img', eager: eager, max: 1200 %}
+        {% render 'image', image: card_image, sizes: sizes, class: 'cm-card__img', eager: eager, max: 1200, fallback: product.title %}
         {%- if settings.card_show_secondary -%}
           {%- if card_image_alt -%}
             {% render 'image', image: card_image_alt, sizes: sizes, class: 'cm-card__img cm-card__img--alt', alt: '', max: 1200 %}
@@ -90,16 +81,7 @@
         {{ 'product-1' | placeholder_svg_tag: 'cm-placeholder' }}
       {%- endif -%}
 
-      <div class="cm-card__badges">
-        {%- if product.available == false -%}
-          <span class="cm-badge cm-badge--muted">{{ 'products.sold_out' | t }}</span>
-        {%- elsif product.compare_at_price > product.price -%}
-          <span class="cm-badge cm-badge--accent">{{ 'products.price.sale' | t }}</span>
-        {%- endif -%}
-        {%- if is_new -%}
-          <span class="cm-badge">{{ 'products.new' | t }}</span>
-        {%- endif -%}
-      </div>
+      <div class="cm-card__badges">{% render 'product-badge', product: product %}</div>
 
       <div class="cm-card__tag">
         {% render 'price', product: product %}

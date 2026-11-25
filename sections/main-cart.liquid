@@ -43,7 +43,7 @@
             <noscript><button type="submit" class="cm-button cm-button--ghost" name="update">{{ 'cart.update' | t }}</button></noscript>
           </form>
           <div class="cm-cartpage__side">
-            {% render 'cart-shipping' %}
+            {% render 'delivery-note', mode: 'cart' %}
             {% render 'cart-summary', form_id: form_id, show_note: settings.cart_note %}
           </div>
         </div>

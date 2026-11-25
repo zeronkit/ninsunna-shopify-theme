@@ -57,7 +57,7 @@
         <li class="cm-cats__item" style="--cm-i: {{ forloop.index }};"{% if block %} {{ block.shopify_attributes }}{% endif %}>
           <div class="cm-cats__media">
             {%- if card_image != blank -%}
-              {% render 'image', image: card_image, sizes: '(min-width: 990px) 18vw, 40vw', max: 900, alt: '' %}
+              {% render 'image', image: card_image, sizes: '(min-width: 990px) 18vw, 40vw', max: 900, fallback: title %}
             {%- else -%}
               {%- assign p_index = forloop.index0 | modulo: 6 | plus: 1 -%}
               {%- assign placeholder = 'collection-' | append: p_index -%}

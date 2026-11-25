@@ -43,7 +43,7 @@
   "search": {
     "title": "بحث",
     "label": "ابحث في المتجر",
-    "placeholder": "ابحث عن سيروم أو درجة لون أو مشكلة",
+    "placeholder": "ابحث عن منتج أو درجة لون",
     "submit": "بحث",
     "suggestions": "اقتراحات البحث",
     "results_for": "نتائج البحث عن \"{{ terms }}\"",
@@ -92,7 +92,6 @@
       "other": "{{ count }} لون"
     },
     "tax_included": "شامل الضريبة.",
-    "shipping_policy_html": "تُحسب تكلفة <a href=\"{{ link }}\">الشحن</a> عند الدفع.",
     "purchase_options": "خيارات الشراء",
     "one_time": "شراء لمرة واحدة",
     "quantity": "الكمية",
@@ -130,7 +129,7 @@
     "show_colour": "عرض اللون {{ colour }}",
     "colour_map": "أسود:black,أبيض:white,رمادي:grey,أخضر:green,أرجواني:purple,بنفسجي:purple,أحمر:red,أزرق:blue,كحلي:navy,بيج:beige,بني:brown,وردي:pink,ذهبي:gold,فضي:silver,كريمي:cream,زيتوني:olive,خاكي:khaki,أصفر:yellow,برتقالي:orange,سماوي:sky blue,عاجي:ivory,جملي:camel,رملي:sand,noir:black,blanc:white,gris:grey,vert:green,rouge:red,bleu:blue,marine:navy,rose:pink,jaune:yellow,beige:beige,marron:brown,violet:purple,doré:gold,argenté:silver,crème:cream,negro:black,blanco:white,gris:grey,verde:green,rojo:red,azul:blue,marino:navy,rosa:pink,amarillo:yellow,marrón:brown,morado:purple,dorado:gold,plateado:silver,crema:cream,schwarz:black,weiß:white,weiss:white,grau:grey,grün:green,rot:red,blau:blue,marineblau:navy,gelb:yellow,braun:brown,lila:purple,golden:gold,silbern:silver",
     "option_names": {
-      "colour": "اللون,لون,الألوان,Color,Colour",
+      "colour": "اللون,لون,الألوان,الدرجة,درجة اللون,الدرجات,Color,Colour,Shade",
       "size": "المقاس,مقاس,الحجم,Size"
     },
     "shade_finder": {
@@ -166,7 +165,8 @@
       "pm": "المساء",
       "this_product": "هذا المنتج",
       "not_used": "ليس ضمن هذا الروتين."
-    }
+    },
+    "badge_sale": "تخفيض"
   },
   "collections": {
     "all_title": "المجموعات",
@@ -221,15 +221,12 @@
     "quantity_for": "كمية {{ title }}",
     "note": "ملاحظة الطلب",
     "subtotal": "المجموع الفرعي",
-    "duties_taxes_included": "شامل الرسوم الجمركية والضرائب. تُحسب تكلفة الشحن عند الدفع.",
-    "taxes_included": "شامل الضرائب. تُحسب تكلفة الشحن عند الدفع.",
-    "taxes_at_checkout": "تُحسب الضرائب وتكلفة الشحن عند الدفع.",
+    "duties_taxes_included": "شامل الرسوم الجمركية والضرائب. تُؤكَّد أي تكلفة توصيل عند الدفع.",
+    "taxes_included": "شامل الضرائب. تُؤكَّد أي تكلفة توصيل عند الدفع.",
+    "taxes_at_checkout": "تُؤكَّد الضرائب وأي تكلفة توصيل عند الدفع.",
     "checkout": "الدفع",
     "update": "تحديث السلة",
     "view": "عرض السلة",
-    "shipping_done": "طلبك يُشحن مجانًا.",
-    "shipping_label": "التقدّم نحو الشحن المجاني",
-    "shipping_left_html": "أضف {{ amount }} للحصول على شحن مجاني.",
     "suggest_heading": "أكمل روتينك",
     "empty_hint": "السيروم أو البلسم أو الدرجة المفضّلة القادمة على بُعد نقرات.",
     "item_count": {
@@ -239,7 +236,8 @@
       "few": "{{ count }} منتجات",
       "many": "{{ count }} منتجًا",
       "other": "{{ count }} منتج"
-    }
+    },
+    "each": "{{ price }} للقطعة"
   },
   "sections": {
     "home": {
@@ -379,7 +377,7 @@
       "roll_text": "البشرة واللون والشعر"
     },
     "announcement": {
-      "message_1_text_html": "توصيل عادي مجاني للطلبات فوق 100",
+      "message_1_text_html": "توصيل مجاني للطلبات فوق 100$",
       "message_2_text_html": "عيّنات مجانية مع كل طلب",
       "message_3_text_html": "وصل حديثًا: اكتشف أحدث الإصدارات"
     },
@@ -544,6 +542,29 @@
     "main_search": {
       "concerns": "الجفاف, البهتان, الحبوب, البشرة الحساسة, تجعّد الشعر, الخطوط الدقيقة",
       "concern_queries": "Dryness, Dullness, Blemishes, Sensitive skin, Frizz, Fine lines"
+    },
+    "delivery": {
+      "free_over_html": "توصيل عادي مجاني للطلبات بقيمة {{ amount }} أو أكثر.",
+      "free_over_to_html": "توصيل عادي مجاني إلى {{ country }} للطلبات بقيمة {{ amount }} أو أكثر.",
+      "at_checkout": "تظهر تكلفة التوصيل إلى عنوانك عند الدفع.",
+      "left_html": "يتبقّى <strong>{{ amount }}</strong> للحصول على توصيل عادي مجاني.",
+      "left_to_html": "يتبقّى <strong>{{ amount }}</strong> للحصول على توصيل عادي مجاني إلى {{ country }}.",
+      "done": "طلبك مؤهَّل للتوصيل العادي المجاني.",
+      "done_to": "طلبك مؤهَّل للتوصيل العادي المجاني إلى {{ country }}.",
+      "progress": "التقدّم نحو التوصيل المجاني"
+    },
+    "seo": {
+      "home": "العناية بالبشرة والمكياج والعناية بالجسم من {{ shop }}، بقوائم مكوّنات واضحة وروتين بسيط لكل نوع بشرة.",
+      "collection": "{{ title }} في {{ shop }}: قارن التركيبات والدرجات والأحجام، واطّلع على المكوّنات، واختر ما يناسب بشرتك.",
+      "collections": "كل مجموعات {{ shop }} في مكان واحد: العناية بالبشرة والمكياج والجسم والشعر، مرتّبة حسب الخطوة والاحتياج.",
+      "blog": "{{ title }} من {{ shop }}: روتين العناية وأدلة المكوّنات ونصائح عملية للعناية اليومية بالبشرة.",
+      "search": "ابحث في {{ shop }} باسم المنتج أو الدرجة أو المكوّن أو احتياج البشرة.",
+      "search_results": "منتجات ومقالات وصفحات في {{ shop }} تطابق {{ terms }}.",
+      "cart": "سلتك في {{ shop }}. راجع المنتجات والكميات، ثم تابع إلى الدفع الآمن.",
+      "not_found": "تعذّر العثور على هذه الصفحة في {{ shop }}. ابحث في المتجر أو ابدأ من الصفحة الرئيسية."
+    },
+    "contact": {
+      "write_to_us": "راسلونا"
     }
   }
 }

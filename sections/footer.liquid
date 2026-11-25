@@ -39,14 +39,14 @@
       {%- liquid
         assign nn_bk = 'nn.footer.' | append: block.id | replace: '-', '_'
         assign b_heading = nn_bk | append: '_heading' | t
-        if b_heading contains 'translation missing'
+        if b_heading contains 'ranslation missing'
           assign b_heading = ''
         endif
         if block.settings.heading != blank
           assign b_heading = block.settings.heading
         endif
         assign b_text = nn_bk | append: '_text_html' | t
-        if b_text contains 'translation missing'
+        if b_text contains 'ranslation missing'
           assign b_text = ''
         endif
         if block.settings.text != blank
@@ -113,11 +113,18 @@
     {%- endfor -%}
 
     <div class="cm-footer__top">
-      {%- if section.settings.show_brand or side_html != blank -%}
+      {%- if section.settings.show_brand or side_html != blank or settings.store_contact_email != blank -%}
         <div class="cm-footer__brand">
           {%- if section.settings.show_brand -%}
             <p class="cm-header__wordmark">{{ shop.name | escape }}</p>
             {%- if t_brand_text != blank -%}<div class="cm-rte cm-small">{{ t_brand_text }}</div>{%- endif -%}
+          {%- endif -%}
+          {%- assign footer_email = settings.store_contact_email | strip -%}
+          {%- if footer_email != blank -%}
+            <p class="nn-mailline">
+              <span class="nn-mailline__label">{{ 'nn.contact.write_to_us' | t }}</span>
+              <a class="nn-mailline__link" href="mailto:{{ footer_email | escape }}">{{ footer_email | escape }}</a>
+            </p>
           {%- endif -%}
           {{ side_html }}
         </div>

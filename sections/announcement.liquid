@@ -9,7 +9,7 @@
       {%- liquid
         assign nn_bk = 'nn.announcement.' | append: block.id | replace: '-', '_'
         assign b_text = nn_bk | append: '_text_html' | t
-        if b_text contains 'translation missing'
+        if b_text contains 'ranslation missing'
           assign b_text = ''
         endif
         if block.settings.text != blank

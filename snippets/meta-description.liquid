@@ -1,0 +1,54 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Meta description for every template. Shopify's own description wins (the SEO field of the page, product,
+  collection or article, or the home page description in Online Store > Preferences).
+  When that is empty the theme writes one from the page's own text, then from
+  Theme settings > Brand > Search engine description, then from a short sentence in the locale files.
+{%- endcomment -%}
+{%- liquid
+  assign md = page_description | strip_html | strip_newlines | strip
+  if md == blank
+    case request.page_type
+      when 'product'
+        assign md = product.description
+      when 'collection'
+        assign md = collection.description
+        if md == blank
+          assign md = 'nn.seo.collection' | t: title: collection.title, shop: shop.name
+        endif
+      when 'list-collections'
+        assign md = 'nn.seo.collections' | t: shop: shop.name
+      when 'blog'
+        assign md = 'nn.seo.blog' | t: title: blog.title, shop: shop.name
+      when 'article'
+        assign md = article.excerpt_or_content
+      when 'page'
+        assign md = page.content
+      when 'search'
+        if search.performed
+          assign md = 'nn.seo.search_results' | t: terms: search.terms, shop: shop.name
+        else
+          assign md = 'nn.seo.search' | t: shop: shop.name
+        endif
+      when 'cart'
+        assign md = 'nn.seo.cart' | t: shop: shop.name
+      when '404'
+        assign md = 'nn.seo.not_found' | t: shop: shop.name
+      when 'policy'
+        for policy in shop.policies
+          if policy.url == request.path
+            assign md = policy.body
+          endif
+        endfor
+    endcase
+    # Keep a space where a heading, paragraph or list item ended, so words do not run together
+    assign md = md | replace: '</', ' </' | replace: '<br', ' <br' | strip_html | strip_newlines | replace: '  ', ' ' | replace: '  ', ' ' | strip
+  endif
+  if md == blank
+    assign md = shop.description | default: settings.seo_fallback_description | strip_html | strip_newlines | strip
+  endif
+  if md == blank
+    assign md = 'nn.seo.home' | t: shop: shop.name
+  endif
+-%}
+<meta name="description" content="{{ md | replace: '  ', ' ' | truncate: 160 | escape }}">

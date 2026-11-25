@@ -59,14 +59,14 @@
               {%- liquid
                 assign nn_bk = 'nn.home_spotlight.' | append: block.id | replace: '-', '_'
                 assign b_label = nn_bk | append: '_label' | t
-                if b_label contains 'translation missing'
+                if b_label contains 'ranslation missing'
                   assign b_label = ''
                 endif
                 if block.settings.label != blank
                   assign b_label = block.settings.label
                 endif
                 assign b_value = nn_bk | append: '_value' | t
-                if b_value contains 'translation missing'
+                if b_value contains 'ranslation missing'
                   assign b_value = ''
                 endif
                 if block.settings.value != blank

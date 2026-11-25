@@ -45,7 +45,7 @@
       </div>
       {%- if banner_image -%}
         <div class="cm-cbanner__media">
-          {% render 'image', image: banner_image, sizes: '(min-width: 750px) 36vw, 80vw', max: 1400, eager: true, alt: '' %}
+          {% render 'image', image: banner_image, sizes: '(min-width: 750px) 36vw, 80vw', max: 1400, eager: true, fallback: collection.title %}
         </div>
       {%- endif -%}
     </header>

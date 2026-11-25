@@ -35,21 +35,21 @@
         {%- liquid
           assign nn_bk = 'nn.home_ingredients.' | append: block.id | replace: '-', '_'
           assign b_name = nn_bk | append: '_name' | t
-          if b_name contains 'translation missing'
+          if b_name contains 'ranslation missing'
             assign b_name = ''
           endif
           if block.settings.name != blank
             assign b_name = block.settings.name
           endif
           assign b_benefit = nn_bk | append: '_benefit' | t
-          if b_benefit contains 'translation missing'
+          if b_benefit contains 'ranslation missing'
             assign b_benefit = ''
           endif
           if block.settings.benefit != blank
             assign b_benefit = block.settings.benefit
           endif
           assign b_skin_types = nn_bk | append: '_skin_types' | t
-          if b_skin_types contains 'translation missing'
+          if b_skin_types contains 'ranslation missing'
             assign b_skin_types = ''
           endif
           if block.settings.skin_types != blank

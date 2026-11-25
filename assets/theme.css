@@ -1298,3 +1298,31 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 @media (max-width: 989px) {
   .cm-search-dialog { inset-block-start: 8.2rem; inset-inline: 0.75rem; inline-size: auto; max-block-size: 75vh; }
 }
+
+/* ---------- Store contact email in the footer: a ruled line with a wedge mark ---------- */
+.nn-mailline { display: grid; gap: 0.2rem; margin: 1rem 0 0; padding-block-start: 0.85rem; border-block-start: 1px solid var(--cm-line); }
+.nn-mailline__label { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cm-muted); }
+.nn-mailline__label::before { content: ""; inline-size: 0.45rem; block-size: 0.65rem; background: currentColor; -webkit-mask: var(--nn-wedge) no-repeat center / contain; mask: var(--nn-wedge) no-repeat center / contain; }
+.nn-mailline__link { display: inline-flex; align-items: center; min-block-size: 2.75rem; font-family: var(--cm-font-heading); font-size: 1.05rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; overflow-wrap: anywhere; }
+
+/* ---------- Phone and tablet tap targets: every visible control at least 44px ---------- */
+@media (max-width: 989px) {
+  .cm-announce__control { inline-size: 2.75rem; block-size: 2.75rem; }
+  .cm-footer__links a, .cm-footer__policies a, .cm-footer__legal a, .cm-contact__links a { display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; min-inline-size: 2.75rem; }
+  .cm-footer__links { gap: 0; }
+  .cm-footer__policies { gap: 0 1.25rem; }
+  .cm-card__link, .cm-line__title, .cm-routine__product a { display: block; padding-block: 0.75rem; margin-block: -0.75rem; }
+  .cm-slider__button { inline-size: 2.75rem; block-size: 2.75rem; }
+  .cm-pill { min-block-size: 2.75rem; }
+  .cm-icon-button { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  .cm-qty__btn, .cm-qty__input, .cm-line__controls .cm-qty__input { min-block-size: 2.75rem; }
+  .cm-qty__btn { min-inline-size: 2.75rem; }
+  .cm-line__controls .cm-link-button { min-block-size: 2.75rem; min-inline-size: 2.75rem; }
+  .cm-header__logo-link { min-block-size: 2.75rem; align-items: center; }
+  .nn-seal__menu, .nn-seal__search, .nn-seal__bag { min-inline-size: 2.75rem; min-block-size: 2.75rem; justify-content: center; }
+}
+/* Announcement on one line on phones: the icon steps aside for the words */
+@media (max-width: 480px) {
+  .cm-announce__item .cm-icon { display: none; }
+  .cm-announce__inner { gap: 0.25rem; }
+}

@@ -16,6 +16,35 @@
       assign active_count = active_count | plus: filter.active_values.size
     endif
   endfor
+  # A filter group needs two real choices to be useful (a brand filter with one brand is not). An active group always stays.
+  assign usable_filters = ''
+  for filter in filters
+    assign live_values = 0
+    if filter.type == 'price_range'
+      if filter.range_max > 0
+        assign live_values = 2
+      endif
+    else
+      for value in filter.values
+        if value.count > 0 or value.active
+          assign live_values = live_values | plus: 1
+        endif
+      endfor
+    endif
+    if live_values >= 2 or filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil
+      assign usable_filters = usable_filters | append: filter.param_name | append: filter.label | append: '|'
+    endif
+  endfor
+  # Short lists (under 12 products) get no filter button and no per page choice, unless a filter is already on.
+  assign show_filter_button = false
+  if enable_filtering and usable_filters != blank
+    if count >= 12 or active_count > 0
+      assign show_filter_button = true
+    endif
+  endif
+  if count <= 12
+    assign show_per_page = false
+  endif
   assign locale_colour_names = 'products.option_names.colour' | t
   assign colour_names = settings.colour_option_names | append: ',' | append: locale_colour_names | downcase | replace: ', ', ',' | split: ','
   assign colour_filter = nil
@@ -32,7 +61,7 @@
 -%}
 <div class="cm-facets__head" data-cm-facets-head>
   <div class="cm-toolbar">
-    {%- if enable_filtering and filters.size > 0 -%}
+    {%- if show_filter_button -%}
       <button type="button" class="cm-button cm-button--ghost cm-toolbar__filter" data-cm-open="Filters-{{ section_id }}" aria-haspopup="dialog">
         {% render 'icon', name: 'filter' %}
         {{ 'collections.filter' | t }}
@@ -120,7 +149,7 @@
   {%- endif -%}
 </div>
 
-{%- if enable_filtering and filters.size > 0 -%}
+{%- if show_filter_button -%}
   <dialog class="cm-drawer cm-drawer--start color-{{ scheme }}" id="Filters-{{ section_id }}" aria-labelledby="FiltersTitle-{{ section_id }}">
     <div class="cm-drawer__head">
       <h2 class="cm-h4" id="FiltersTitle-{{ section_id }}">{{ 'collections.filter' | t }}</h2>
@@ -133,6 +162,8 @@
         {%- if search_type != blank and search_type != 'all' -%}<input type="hidden" name="type" value="{{ search_type | escape }}">{%- endif -%}
       {%- endif -%}
       {%- for filter in filters -%}
+        {%- assign filter_key = filter.param_name | append: filter.label | append: '|' -%}
+        {%- unless usable_filters contains filter_key -%}{%- continue -%}{%- endunless -%}
         {%- assign filter_id = section_id | append: '-filter-' | append: forloop.index -%}
         <details class="cm-fold" id="{{ filter_id }}"{% if forloop.index <= 2 or filter.active_values.size > 0 %} open{% endif %}>
           <summary class="cm-fold__summary">

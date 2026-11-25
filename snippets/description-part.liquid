@@ -7,6 +7,7 @@
     moved: comma list of keys that are shown by their own block (used with want: 'main')
   Heading words decide the key: ingredient, inci, formula -> ingredients,
   how to, direction, application -> how_to_use, shipping, return, delivery -> shipping.
+  The Arabic words for the same headings are matched too, so translated descriptions split the same way.
 {%- endcomment -%}
 {%- liquid
   assign parts = description | split: '<h3'
@@ -21,11 +22,11 @@
     assign heading_html = part | split: '</h3>' | first
     assign heading = heading_html | split: '>' | last | strip_html | strip | downcase
     assign key = 'other'
-    if heading contains 'shipping' or heading contains 'return' or heading contains 'delivery'
+    if heading contains 'shipping' or heading contains 'return' or heading contains 'delivery' or heading contains 'الشحن' or heading contains 'التوصيل' or heading contains 'الإرجاع'
       assign key = 'shipping'
-    elsif heading contains 'ingredient' or heading contains 'inci' or heading contains 'formula'
+    elsif heading contains 'ingredient' or heading contains 'inci' or heading contains 'formula' or heading contains 'مكونات' or heading contains 'مكوّنات' or heading contains 'المكون' or heading contains 'المكوّن' or heading contains 'التركيبة'
       assign key = 'ingredients'
-    elsif heading contains 'how to' or heading contains 'direction' or heading contains 'application'
+    elsif heading contains 'how to' or heading contains 'direction' or heading contains 'application' or heading contains 'الاستخدام' or heading contains 'طريقة' or heading contains 'التطبيق'
       assign key = 'how_to_use'
     endif
     if want == 'main'

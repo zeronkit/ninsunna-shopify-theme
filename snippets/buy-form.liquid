@@ -48,7 +48,7 @@
       </button>
     </div>
 
-    {%- if show_checkout -%}
+    {%- if show_checkout and product.gift_card? == false -%}
       <div class="cm-buy__checkout">{{ form | payment_button }}</div>
     {%- endif -%}
 

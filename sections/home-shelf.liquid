@@ -36,7 +36,7 @@
             {%- liquid
               assign nn_bk = 'nn.home_shelf.' | append: block.id | replace: '-', '_'
               assign b_label = nn_bk | append: '_label' | t
-              if b_label contains 'translation missing'
+              if b_label contains 'ranslation missing'
                 assign b_label = ''
               endif
               if block.settings.label != blank
@@ -57,7 +57,7 @@
         assign block = section.blocks[forloop.index0]
         assign nn_bk = 'nn.home_shelf.' | append: block.id | replace: '-', '_'
         assign b_label = nn_bk | append: '_label' | t
-        if b_label contains 'translation missing'
+        if b_label contains 'ranslation missing'
           assign b_label = ''
         endif
         if block.settings.label != blank

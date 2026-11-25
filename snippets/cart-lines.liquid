@@ -44,23 +44,22 @@
           <p class="cm-line__plan cm-small">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
         {%- endif -%}
 
-        <div class="cm-line__price cm-small">
-          {%- if item.original_price != item.final_price -%}
-            <span class="cm-visually-hidden">{{ 'products.price.regular' | t }}</span>
-            <s class="cm-muted">{{ item.original_price | money }}</s>
-            <span class="cm-visually-hidden">{{ 'products.price.sale' | t }}</span>
-            <span>{{ item.final_price | money }}</span>
-          {%- else -%}
-            <span>{{ item.original_price | money }}</span>
-          {%- endif -%}
-          {%- if item.unit_price_measurement -%}
-            <span class="cm-price__unit">
-              {{ item.unit_price | money }}/
-              {%- if item.unit_price_measurement.reference_value != 1 -%}{{ item.unit_price_measurement.reference_value }}{%- endif -%}
-              {{ item.unit_price_measurement.reference_unit }}
-            </span>
-          {%- endif -%}
-        </div>
+        {%- comment -%} The line total shows once, in the total column. The price for one item only appears when there is more than one. {%- endcomment -%}
+        {%- if item.quantity > 1 or item.unit_price_measurement -%}
+          <div class="cm-line__price cm-small">
+            {%- if item.quantity > 1 -%}
+              {%- assign each_money = item.final_price | money -%}
+              <span class="cm-line__each">{{ 'cart.each' | t: price: each_money }}</span>
+            {%- endif -%}
+            {%- if item.unit_price_measurement -%}
+              <span class="cm-price__unit">
+                {{ item.unit_price | money }}/
+                {%- if item.unit_price_measurement.reference_value != 1 -%}{{ item.unit_price_measurement.reference_value }}{%- endif -%}
+                {{ item.unit_price_measurement.reference_unit }}
+              </span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
 
         {%- if item.line_level_discount_allocations.size > 0 -%}
           <ul class="cm-line__discounts" role="list">

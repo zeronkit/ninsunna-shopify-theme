@@ -39,14 +39,14 @@
               {%- liquid
                 assign nn_bk = 'nn.home_shade_finder.' | append: block.id | replace: '-', '_'
                 assign b_name = nn_bk | append: '_name' | t
-                if b_name contains 'translation missing'
+                if b_name contains 'ranslation missing'
                   assign b_name = ''
                 endif
                 if block.settings.name != blank
                   assign b_name = block.settings.name
                 endif
                 assign b_text = nn_bk | append: '_text' | t
-                if b_text contains 'translation missing'
+                if b_text contains 'ranslation missing'
                   assign b_text = ''
                 endif
                 if block.settings.text != blank
@@ -69,14 +69,14 @@
         {%- liquid
           assign nn_bk = 'nn.home_shade_finder.' | append: block.id | replace: '-', '_'
           assign b_name = nn_bk | append: '_name' | t
-          if b_name contains 'translation missing'
+          if b_name contains 'ranslation missing'
             assign b_name = ''
           endif
           if block.settings.name != blank
             assign b_name = block.settings.name
           endif
           assign b_text = nn_bk | append: '_text' | t
-          if b_text contains 'translation missing'
+          if b_text contains 'ranslation missing'
             assign b_text = ''
           endif
           if block.settings.text != blank

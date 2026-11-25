@@ -8,7 +8,7 @@
         "message-1": {
           "type": "message",
           "settings": {
-            "text": "Free standard delivery in the US on orders over $70",
+            "text": "Free US delivery on orders from $70",
             "icon": "truck"
           }
         },

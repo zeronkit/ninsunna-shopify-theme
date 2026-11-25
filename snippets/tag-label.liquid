@@ -7,7 +7,7 @@
 {%- liquid
   assign tag_key = tag | handleize | replace: '-', '_' | prepend: 'blogs.tag_names.'
   assign tag_name = tag_key | t
-  if tag_name contains 'translation missing' or tag_name contains 'blogs.tag_names.'
+  if tag_name contains 'ranslation missing' or tag_name contains 'blogs.tag_names.'
     assign tag_name = tag
   endif
   echo tag_name | escape
