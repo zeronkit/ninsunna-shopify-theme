@@ -8,7 +8,7 @@ Ninsunna is a Shopify theme for beauty stores. People who buy skincare or make-u
 
 Ninsunna is a free theme for stores that sell skincare, make-up and haircare. It works in English and Arabic. When a shopper picks Arabic, the whole layout turns around and reads from right to left.
 
-[![Ninsunna home page: The full Seal Roll beauty home page, from the store name seal in the header down to the footer.](images/home-overview-en.jpg)](images/home-overview-en.jpg)
+[![Ninsunna home page: The full Seal Roll beauty home page beside the name rail, from the hero image band and the On the counter tray down to the round sign-up seal and the footer.](images/home-overview-en.jpg)](images/home-overview-en.jpg)
 
 ### The name and the look
 
@@ -20,7 +20,8 @@ The Sumerians signed and sealed with cylinder seals. A seal was a small stone cy
 - Square cut frames with a pressed inner edge, like a picture pressed into clay.
 - Frieze bands of small wedge marks between the panels.
 - Thin hairline rules that set out text like the rows on a clay tablet.
-- Your store name sits in its own dark seal at the start of the header. In the footer it rolls across the top, the way a seal rolls over clay.
+- Long rolls and bands. Product photos, collections and suggestions run in strips that scroll sideways, like the print a seal leaves on clay. A strip never moves by itself, and it has previous and next buttons.
+- Your store name stands on its side in a dark seal, on a rail down the edge of the page. In the footer it rolls across the top, the way a seal rolls over clay.
 
 The pale stone and dark ink leave room for what a beauty shopper studies most: product photos and shade swatches.
 
@@ -29,9 +30,11 @@ The pale stone and dark ink leave room for what a beauty shopper studies most: p
 - A shade finder on the home page and on the product page. Shoppers pick their skin depth and undertone and see the shades and products that match.
 - Formula details on every product. Skin types, key ingredients with what each one does, a "free from" list, the full ingredient list, how to use, and the product's place in a routine. The theme reads all of it from product metafields.
 - Routine steps. Cleanse, treat, moisturise and protect stand in four columns, with a switch for morning and evening.
-- A product shelf with tabs, so one section can hold skincare, make-up and haircare.
-- Collection pages with "Shop by concern" links, a shade bar, and routine tip tiles between the products.
-- A cart laid out like a receipt. A small seal tally shows how much is left until free delivery, and "Complete your routine" suggests what goes with the order.
+- A product counter on the home page with tabs, so one section can hold skincare, make-up and haircare: one large product and four small ones per tab.
+- A product page that opens with all its photos in one strip, so a shopper sees the texture, the pack and the shade swatch at once.
+- Collection pages that sort the products into bands by type, such as cleansers, serums and moisturisers. Skin type pills stay in view while the shopper scrolls, and routine tip tiles sit between the products.
+- A bag that opens as a small card right beside the Bag button, and a cart page laid out like a receipt. A small seal tally shows how much is left until free delivery, and "Complete your routine" suggests what goes with the order.
+- Ready templates for an About page with a roll of product photos, and a FAQ page with one card per question.
 - Arabic built in. The Cairo font loads only on Arabic pages.
 
 ### Licence
@@ -123,16 +126,20 @@ You can skip any of them. Each block hides the parts that have no data. With no 
 
 In `Online Store`, `Navigation`:
 
-- `Main menu` drives the header links and the Shop navigator. A link with child links opens as a panel. A link to a collection shows the collection photo.
+- `Main menu` fills the menu that opens from Shop. Each top link becomes a tab. The chosen tab shows its child links as a strip of square pictures. A collection shows its photo and its number of products. A top link with no child links shows the products of its collection, or the posts of its blog. The strip always ends with a dark View all square. Links to pages, such as About and Contact, sit as plain links in the same row as the tabs.
 - `Footer menu` fills one footer column. Add a second menu for a second column.
-- A small menu of skin concerns, for example Dryness, Dullness and Blemishes, can drive the "Shop by concern" links on collection pages.
+- The skin type pills in the menu and on collection pages come from product tags such as `skin:dry` and `skin:oily`. Tag your products this way and the pills appear. To choose the pills yourself, make a small menu, for example Dryness, Dullness and Blemishes, and pick it in `Concern links in the menu` in `Header`, or in `Menu` under `Concern links` in `Product grid`.
 
 ### 3.5 Pages
 
 Create these pages in `Online Store`, `Pages` so every link in the theme leads somewhere:
 
 - `Contact`, with the theme template `page.contact`.
-- `About`, `Shipping and returns` and `FAQ`.
+- `About`, with the theme template `page.about`.
+- `FAQ`, with the theme template `page.faq`. Write each question as a Heading 3 in the page text and the answer under it. Every question becomes its own card (see 10.3).
+- `Shipping and returns`, with the default page template.
+
+To pick a template, open the page in `Online Store`, `Pages` and change `Theme template` on the right.
 
 ### 3.6 The Journal
 
@@ -142,22 +149,23 @@ Create a blog called `Journal` and write a few posts. Give each post an image an
 
 The product page is where a beauty shopper decides, so Ninsunna puts most of its work here. Open a product in the editor and click `Product information`.
 
-[![Ninsunna product page: The photos across the top, then the title and skin types beside a framed buy box with the price, the delivery line, shade swatches, the shade finder and Add to cart.](images/product-top-en.jpg)](images/product-top-en.jpg)
+[![Ninsunna product page: The impression strip of square photos across the top with its counter and caption, then the name, subtitle and skin types beside the buy tray with the price, delivery line, shade swatches, shade finder and Add to cart.](images/product-top-en.jpg)](images/product-top-en.jpg)
+
+The page reads like a seal print. All the photos of the product stand side by side in one strip across the top, in square frames of the same height. Under the strip, a counter such as "1 / 4" and the caption of the photo sit on one side, with previous and next buttons on the other. On a phone the strip shows one photo at a time, with dots.
+
+Under the strip the page splits in two. The name, the subtitle, the skin types and the description tell the product's story on the start side. The buy tray sits on the end side with the price, the shades, the shade finder, the quantity, `Add to cart` and Buy it now. On a computer and on a tablet, `Add to cart` is in the first screen, before any scrolling.
 
 The section settings shape the page:
 
-- `Gallery layout`: `Viewer with thumbnails` or `Single column`.
-- `Gallery position` puts the photos at the start or the end. `Details panel` can be `Soft tray` or `Plain`.
-- `Keep product details in view while scrolling` keeps the details beside the photos while the shopper scrolls down the gallery.
-- `Show only the selected colour's images` shows only the photos of the picked shade (see 3.2).
-
-On a computer the gallery stays in view while a long details panel scrolls past it, so no empty strip opens beside the photos. On a tablet each photo takes at most 70% of the screen height and the next one peeks in, so the price and `Add to cart` come into view sooner.
+- `Gallery layout`: `Impression strip (all images in one row)` is the default. `Viewer with thumbnails` and `Single column` put the photos beside the details instead.
+- `Keep product details in view while scrolling` keeps the buy tray in view while the shopper reads the story beside it.
+- `Show only the selected colour's images` shows only the photos of the picked shade (see 3.2). Once a shopper picks a shade, the strip and its counter change to that shade's photos.
 
 [![Ninsunna product price: A serum on sale with its struck old price, the Sale stamp and the free delivery line under the price.](images/product-price-en.jpg)](images/product-price-en.jpg)
 
 The `Price` block shows the old price struck through and a Sale stamp when a variant has a compare at price. Under the price sits one delivery line. It comes from `Free delivery from` and `Free delivery countries` in `Theme settings`, `Cart` (see 8). A shopper in a listed country reads, for example, "Free standard delivery on United States orders of $70 or more". For visitors from anywhere else, the line says the cost for their address shows at checkout. Leave `Free delivery from` empty and the line goes away.
 
-The details panel is a stack of blocks. Drag them to change the order, or remove the ones you do not need:
+The page is a stack of blocks. The theme puts each block in its place: `Title` heads the page, the buying blocks (`Price`, `Variant picker`, `Shade finder` and `Buy buttons`) go into the tray, and the others go into the story. A `Collapsible tab` that shows shipping and returns goes into the tray too. Drag blocks to change their order inside each part, or remove the ones you do not need:
 
 - `Title` (with vendor and subtitle), `Price`, `Variant picker` (buttons or a dropdown) and `Text`.
 - `Skin types`: tags from the `ninsunna.skin_types` metafield first. Without it, the block uses product tags that start with `Tag prefix`. With neither, it shows `Text when nothing is set`.
@@ -187,7 +195,7 @@ Each of these blocks reads the product metafields first (see 3.3). Once you fill
 
 ### 4.3 Related products
 
-[![Ninsunna related products: A "You may also like" row of make-up products with arrows, under the product page.](images/product-related-en.jpg)](images/product-related-en.jpg)
+[![Ninsunna related products: A "You may also like" band of make-up products in one sideways roll, with previous and next buttons, under the product page.](images/product-related-en.jpg)](images/product-related-en.jpg)
 
 Shopify picks these products, and you can change its picks in the Search & Discovery app. Until Shopify has recommendations for a product, the row shows products from the same collection, then from the whole store.
 
@@ -195,34 +203,39 @@ Shopify picks these products, and you can change its picks in the Search & Disco
 
 ### 5.1 Collection page
 
-[![Ninsunna collection head: The collection title and description on one line with the product count seal, and the skin type links beside the sort menu.](images/collection-head-en.jpg)](images/collection-head-en.jpg)
+[![Ninsunna collection head: The title and description on one line with the product count and a small square of the collection photo, then the bar of skin type pills and the sort menu.](images/collection-head-en.jpg)](images/collection-head-en.jpg)
 
-[![Ninsunna collection page: The products grouped in bands by product type, such as Moisturiser and Serum, each card with one Sale or New stamp.](images/collection-grid-en.jpg)](images/collection-grid-en.jpg)
+[![Ninsunna collection page: A Cleanser band and a More in Skincare band, each a sideways roll of stamped cards, with previous and next buttons and a routine tip tile.](images/collection-grid-en.jpg)](images/collection-grid-en.jpg)
 
 Open any collection in the editor (page picker, `Collections`) and click `Product grid`.
 
-The top of the page:
+The top of the page is one line. The title and the description sit on the start side. The number of products and a small square of the collection photo sit on the end side. `Eyebrow text`, `Show collection description` and `Show collection image` set what shows there.
 
-- `Banner style`: `Image beside the text`, `Soft panel` or `Minimal`. `Show collection description`, `Show collection image` and `Banner colour scheme` finish the top of the page.
-- `Show concern links` adds the "Shop by concern" row, with its own `Heading` and `Menu`. Leave the menu empty and the row lists your other collections instead.
+Under it a bar stays at the top of the window while the shopper scrolls. It holds the skin type pills, the sort menu and the Filter button:
 
-The products:
-
-- `Products per page` and `Pagination`: `Numbered pages`, `Load more button` or `Infinite scroll`.
+- `Show concern links` turns the pills on. They come from the `skin:` tags of the products in this collection (see 3.4), or from the menu you pick in `Menu`. The chosen pill looks pressed in, and a View all pill leads back to the whole collection.
+- `Enable sorting` and `Enable filtering`. The filters come from the Search & Discovery app.
 - A list of fewer than 12 products keeps the bar short: the product count and the sort menu. The Filter button and the per page choice come back once a list has 12 products or more. Filter groups with only one real choice are left out.
-- `Let shoppers choose how many products to show`, `Columns on desktop` and `Columns on mobile`.
-- `Enable filtering` and `Enable sorting`. The filters come from the Search & Discovery app.
-- `Show shade bar` turns the colour filter into a row of shade links above the products. It needs a colour filter in Search & Discovery.
+
+The products come in bands, one band per product type. A skincare collection shows a Moisturiser band, a Serum band and a Cleanser band, for example. Types with only one product share a last band called "More in" and the collection name. Each band is a sideways roll with previous and next buttons: three and a half cards in view on a computer, one and a half on a phone. The theme groups by the product type, so fill in `Type` under `Product organization` on every product. On phones a List view switch shows every band as two columns, so nothing needs a sideways swipe.
+
+- `Products per page` and `Pagination`: `Numbered pages`, `Load more button` or `Infinite scroll`. Each new page adds its own bands under the others.
+- `Let shoppers choose how many products to show`.
+- `Show shade bar` turns the colour filter into a row of shade links. It needs a colour filter in Search & Discovery.
 - Each card carries one stamp at most. Sold out comes first, then Sale, then New. Section 11.4 explains when a product counts as new.
-- A `Routine tip tile` block places a tile between the products, with its own text, image and link. `Show before product number` sets where it goes. Tiles show on the first page only. Use one to send shoppers from a cleanser collection to the next step, for example.
+- A `Routine tip tile` block places a tile in the band of the product at its position. `Show before product number` sets that position. Tiles show on the first page only. Use one to send shoppers from a cleanser collection to the next step, for example.
 
 ### 5.2 Search page
 
-[![Ninsunna search page: The search box pressed into a frieze band, with concern chips, popular searches and new products below.](images/search-page-en.jpg)](images/search-page-en.jpg)
+[![Ninsunna search page: The search box pressed into a frieze band, with skin concern pills on the band's lower edge and popular searches below.](images/search-page-en.jpg)](images/search-page-en.jpg)
 
-[![Ninsunna search results: Matching products under the same ruled count and sort bar as the collection pages, each card with one stamp.](images/search-results-en.jpg)](images/search-results-en.jpg)
+[![Ninsunna search results: Result type tabs on the lower edge of the frieze band, the sort menu, and the matching serums in a product band with their Sale and New stamps.](images/search-results-en.jpg)](images/search-results-en.jpg)
 
-The search page has the same filter and sort bar as collections, and the same rule: a short list of results shows only the count and the sort menu. `Show concern links` and `Concern searches` (separate them with commas) set the chips that show before a search. `Suggested collection when nothing is found` picks what shows when a search finds nothing. The popular searches come from `Theme settings`, `Search`.
+The top of the search page is a frieze band with the search box pressed into its middle. Before a search, skin concern pills sit on the band's lower edge. `Show concern links` turns them on, and `Concern searches` sets them (separate them with commas). `Panel colour scheme` colours the band.
+
+After a search, the pills change to tabs for All, Products, Articles and Pages, each with its count. Under the band come the matching collections, then the same bar as on collections, then the products in bands by product type. Articles and pages follow as a ruled list. A short list of results shows only the count and the sort menu.
+
+If a search finds nothing, the page shows one line, your popular searches and a "New on the shelf" roll. `Suggested collection when nothing is found` picks the products in that roll. Without it, the roll shows your newest products. The popular searches come from `Theme settings`, `Search`.
 
 ## 6. The home page
 
@@ -238,16 +251,16 @@ Ninsunna comes with nine home sections. Each one fills itself from your own prod
 
 ### 6.1 Impression hero
 
-[![Ninsunna Impression hero: The heading and two buttons beside a square cut photo, with ingredient chips and a floating product card.](images/home-hero-en.jpg)](images/home-hero-en.jpg)
+[![Ninsunna Impression hero: A wide photo band with ingredient chips set on its lower edge, the large heading under it, and the text, two buttons and a small product card beside the heading.](images/home-hero-en.jpg)](images/home-hero-en.jpg)
 
 The first thing a shopper sees. Use it to say what kind of beauty brand you are.
 
 - `Eyebrow text`, `Heading` and `Text` set the words. `HTML tag` makes the heading the main page heading (H1) or a section heading (H2). Pick H1 when this is the top of the home page.
 - Two buttons: `Button label` with `Link`, and `Second button label` with `Second button link`.
-- `Image` sets the photo. Without one, `Use image from collection` takes a collection image. `Image side` puts the photo at the start or the end.
-- `Product` and `Show floating product card` add the small product card under the photo.
-- Each `Chip` block adds one short line beside the photo, such as "Fragrance free".
-- `Height` and `Spacing`.
+- `Image` sets the photo. It runs across the whole width as a band, three times as wide as it is tall (4:3 on phones), so pick a wide photo with the product near the middle. Without one, `Use image from collection` takes a collection image.
+- `Product` and `Show floating product card` add the small product card under the buttons.
+- Each `Chip` block adds one short line on the lower edge of the photo, such as "Fragrance free". Three chips fit well.
+- `Height` (`Short` or `Tall`) and `Spacing`.
 
 ### 6.2 Promise strip
 
@@ -255,11 +268,11 @@ The first thing a shopper sees. Use it to say what kind of beauty brand you are.
 
 Each `Promise` block has an `Icon`, a `Heading` and a `Text`. Use it for what your shoppers check first, such as clean formulas, cruelty free or refillable jars.
 
-### 6.3 Product shelf
+### 6.3 Product shelf: on the counter
 
-[![Ninsunna Product shelf: Collection tabs above a scrolling row of products, with arrows and a View all link.](images/home-shelf-en.jpg)](images/home-shelf-en.jpg)
+[![Ninsunna Product shelf: Collection tabs with View all at the end of the row, then one large product two rows tall beside four small ones on a fixed tray.](images/home-shelf-en.jpg)](images/home-shelf-en.jpg)
 
-Add one `Tab` block per collection, with a `Tab label` and a `Collection`. You can add up to six. `Products to show`, `Columns on desktop`, `Show arrows on the scrolling row` and `Show View all link` set the rows.
+The demo calls this section "On the counter". It works like a counter top: one large product with four small ones beside it. Nothing scrolls, so it needs no arrows. Add one `Tab` block per collection, with a `Tab label` and a `Collection`. You can add up to six. Each tab shows the first five products of its collection, so put your bestseller first in the collection's sort order. `Show View all link` adds the link at the end of the tabs. On phones the large product comes first and the four small ones follow in two columns.
 
 ### 6.4 Shade finder
 
@@ -281,9 +294,9 @@ Each `Step` block has a `Heading`, a `Text`, `When to use` (`Morning and evening
 
 ### 6.7 Product spotlight
 
-[![Ninsunna Product spotlight: One product in a square cut frame, with fact rows and the full buy form on the home page.](images/home-spotlight-en.jpg)](images/home-spotlight-en.jpg)
+[![Ninsunna Product spotlight: The product photo centred like a museum specimen, its facts set at the corners on fine rules, and the full buy form under it.](images/home-spotlight-en.jpg)](images/home-spotlight-en.jpg)
 
-Use it for a bestseller or a new launch. Choose a `Product`. Each `Fact` block adds one row with a `Label` and a `Value`, for example skin type, finish or size. `Show quantity selector` and `Show accelerated checkout buttons` set the buy form. `Image side` moves the photo.
+Use it for a bestseller or a new launch. The product sits in the middle like a specimen in a museum case, with its facts at the corners and the buy form under it. Choose a `Product`. Each `Fact` block fills one corner with a `Label` and a `Value`, for example skin type, finish or size. Four facts fill all four corners. On phones the facts sit as a small grid under the photo. `Show quantity selector` and `Show accelerated checkout buttons` set the buy form.
 
 ### 6.8 Ingredient glossary
 
@@ -293,9 +306,9 @@ Each `Ingredient` block has a `Heading`, a `Text`, `Good for` (skin types, separ
 
 ### 6.9 Join the list
 
-[![Ninsunna Join the list: The newsletter sign-up between two frieze bands, with a photo and a list of perks.](images/home-newsletter-en.jpg)](images/home-newsletter-en.jpg)
+[![Ninsunna Join the list: A round seal holding the heading, a line of text and the email field, with the perks running around its edge.](images/home-newsletter-en.jpg)](images/home-newsletter-en.jpg)
 
-`Eyebrow text`, `Heading` and `Text` set the words. `Show image` and `Image` set the photo. Each `Perk` block adds one line to the list, for example early access to new shades. Sign-ups go to your customer list with the newsletter tag.
+The sign-up is shaped like a round seal. `Eyebrow text`, `Heading` and `Text` go inside the circle with the email field, so keep the text to one short line. Each `Perk` block adds one perk to the line that runs around the outside of the circle, for example early access to new shades. Three or four short perks fit best. Screen readers read the perks as a normal list. On phones the circle becomes a rounded panel with the perks listed under it. Sign-ups go to your customer list with the newsletter tag.
 
 ## 7. The header
 
@@ -334,15 +347,16 @@ Without a logo image, the header shows `Text logo`, or the store name when that 
 ### 7.4 The Shop navigator, search and icons
 
 - `Menu` picks the menu for the header links.
-- `Show the Shop navigator button` adds the Shop button. It opens the menu with collection photos. `Navigator button label` changes its word. On phones the navigator is always the menu.
+- `Show the Shop navigator button` adds the Shop button. `Navigator button label` changes its word. On a computer the menu unrolls as a band from the top of the page, beside the rail. The top links are tabs, the chosen tab shows its strip of pictures (see 3.4), and the country and language pickers sit at the end of the row. On phones the same menu rises from the bottom as a sheet, with the tabs as pills.
+- `Concern links in the menu` and `Concern tag prefix` set the "By skin type" pills under the strip. Leave the menu empty to build the pills from product tags that start with the prefix, `skin:` by default.
 - `Quick link menu` adds an optional row of pill links under the header.
 - `Hide the first menu item` hides the first link. Use it when that link is a "Shop" link the Shop button already covers.
 
-[![Ninsunna Shop menu: The top menu items as tabs across the top, a row of collection photos with their product counts, skin type links and the country and language pickers.](images/navigator-en.jpg)](images/navigator-en.jpg)
+[![Ninsunna Shop menu: The menu band beside the rail, with the top menu items as tabs, the chosen tab as a strip of collection pictures ending in View all, skin type pills, and the country and language pickers.](images/navigator-en.jpg)](images/navigator-en.jpg)
 
-- `Show search` adds "Search the shelf" to the rail. It opens a panel under the header with a search box, live suggestions and your popular searches.
+- `Show search` adds Search to the rail. It opens a wide sheet in two columns. The search box, the typed suggestions and your popular searches sit on the start side. The matching products run as a roll on the end side, and the roll ends with a dark "See all results" square. Before the shopper types, that side shows a "New in" roll. On phones the sheet rises from the bottom capsule.
 
-[![Ninsunna search panel: The search box opened from the rail, with suggestions, matching products, a collection and popular searches.](images/search-overlay-en.jpg)](images/search-overlay-en.jpg)
+[![Ninsunna search panel: The search sheet in two columns, with the search box and suggestions on one side, the matching serums as a roll ending in See all results on the other, and popular searches below.](images/search-overlay-en.jpg)](images/search-overlay-en.jpg)
 
 - `Show account`, `Show cart`, `Show country/region selector` and `Show language selector` turn the other icons on or off.
 - `Sticky header`: `Not sticky`, `Always visible` or `Show when scrolling up`.
@@ -351,11 +365,13 @@ Without a logo image, the header shows `Text logo`, or the store name when that 
 
 ## 8. The cart
 
-[![Ninsunna cart drawer: A card that opens from the Bag on the rail, with the free delivery tally, a foundation with its line total, Complete your routine photos and checkout.](images/cart-drawer-en.jpg)](images/cart-drawer-en.jpg)
+[![Ninsunna cart drawer: The bag card beside the Bag button on the rail, with a foundation and its line total, the free delivery tally, a Complete your routine roll, the subtotal and Checkout.](images/cart-drawer-en.jpg)](images/cart-drawer-en.jpg)
 
-[![Ninsunna cart page: The order in one centred column with the free delivery tally, the subtotal and checkout, and a row of routine suggestions below.](images/cart-page-en.jpg)](images/cart-page-en.jpg)
+[![Ninsunna cart page: The order as a receipt in one centred column, with the free delivery tally, the subtotal under a double rule and Checkout, and a band of routine suggestions below.](images/cart-page-en.jpg)](images/cart-page-en.jpg)
 
 In `Theme settings`, `Cart`, `Cart type` chooses between the drawer and a full page.
+
+The drawer is a small card that opens beside the Bag button on the rail, with a notch that points at it. On phones and tablets it rises from the bottom capsule as a sheet, with the subtotal and Checkout fixed at its foot. The cart page is a receipt: one centred column with the lines, the tally, the order note, the subtotal and Checkout. The suggestions run as a band under it.
 
 Each line in the bag shows the product photo, its shade or size, and the line total once. The price for one item only shows when the quantity is two or more, for example "$34 each". Under the total, the cart says that taxes and any delivery cost are confirmed at checkout.
 
@@ -391,15 +407,15 @@ Click `Footer` in the left list:
 
 ### 10.1 Contact page
 
-[![Ninsunna contact page: The title in a frieze band, the intro text, then the Write to us form beside an advice card, the opening hours and a links menu.](images/contact-en.jpg)](images/contact-en.jpg)
+[![Ninsunna contact page: One centred column with the title, the opening hours and reply time as pills, the topic as a row of pill buttons, the form fields, Send and the useful links.](images/contact-en.jpg)](images/contact-en.jpg)
 
-Beauty shoppers often write before they buy, to ask about a shade or a skin reaction. The contact page uses the `page.contact` template. It holds the `Page` section for the title and the `Contact form` section:
+Beauty shoppers often write before they buy, to ask about a shade or a skin reaction. The contact page uses the `page.contact` template, which holds one section, `Contact form`. Everything sits in one centred column: the title, the contact facts as small pills, your page text, then the form. The shopper picks a topic first, from a row of pill buttons, and then fills in the other fields. Your useful links sit on one line under the form.
 
 - `Heading`, `Intro text`, `Button label` and `Success message`.
-- `Layout`: `Form only` or `Form and information column`.
-- Each form field is a block: `Name field`, `Email field`, `Phone field`, `Order number field`, `Topic dropdown`, `Message field` and `Consent checkbox`. Each has a `Label`, a `Placeholder`, `Required` and `Width`. `Topics` takes a list separated by commas, for example Shade help, An order, Something else.
-- The side column has `Contact email`, `Opening hours`, `Address` and `Links menu`. Leave `Contact email` empty and the column uses `Store contact email` from `Theme settings`, `Brand assets`. When both are empty, the page shows no email address and shoppers write through the form.
-- `Advice card` has its own `Heading`, `Text` and `Advice card colour scheme`.
+- `Reply time line` is the pill that tells shoppers when to expect an answer, for example "We reply within one working day".
+- `Contact email`, `Opening hours` and `Address` become pills next to it. Leave `Contact email` empty and the page uses `Store contact email` from `Theme settings`, `Brand assets`. When both are empty, the page shows no email address and shoppers write through the form.
+- `Links menu` sets the links under the form, for example shipping, returns and FAQ.
+- Each form field is a block: `Name field`, `Email field`, `Phone field`, `Order number field`, `Topic dropdown`, `Message field` and `Consent checkbox`. Each has a `Label`, a `Placeholder`, `Required` and `Width`. The `Topic dropdown` block shows its `Topics` as pill buttons. Separate them with commas, for example Order, Product advice, Shade match, Returns, Other.
 
 Every text has an English and an Arabic default, including the hints inside the fields ("Your name", "Your email", "Your message"). Type into a field only when you want your own words in place of the default.
 
@@ -415,19 +431,29 @@ Turn on `Feature the newest post` in the `Blog posts` section to show the newest
 
 On a post, the `Blog post` section can show the author and the reading time. Under `Shop the routine` it adds a panel of products at the end of the post. Pick them in `Products`, or leave it empty to show your newest products. A post about reading labels can end with the serums it mentions.
 
-### 10.3 Normal pages
+### 10.3 About, FAQ and other pages
+
+[![Ninsunna About page: The story in one column beside a tall roll of square product photos framed by frieze bands.](images/about-en.jpg)](images/about-en.jpg)
+
+The `page.about` template holds the `About with image roll` section. Your page text runs in one column on the start side. On the end side a tall roll of square photos stays in view while the shopper reads and scrolls within the window. By default the roll shows your product photos, and `Product photos when no image is added` sets how many. Add `Image` blocks to show your own photos instead, for example your studio or your team. On phones the roll turns into a sideways strip under the title.
+
+[![Ninsunna FAQ page: Topic pills under the title, then the questions as numbered square cards, with one card opened across the full row to show its answer.](images/faq-en.jpg)](images/faq-en.jpg)
+
+The `page.faq` template holds the `Question cards` section. It reads your page text: each Heading 3 starts a question, and the text under it is the answer. Every question becomes a square card with a number. A click opens the card across the full row to show the answer. To group the questions, add a `Topic` block for each group, with a `Topic name` and the `Number of its first question`. The topics show as pills that jump to that question.
 
 [![Ninsunna normal page: A Shipping and returns page under a soft title panel framed by frieze bands.](images/page-en.jpg)](images/page-en.jpg)
 
-Pages such as shipping or FAQ use the `Page` section. `Title style` can be `Soft panel` or `Minimal`.
+Other pages, such as shipping and returns, use the `Page` section. `Title style` can be `Soft panel` or `Minimal`.
 
 ### 10.4 Collections list and 404
 
-[![Ninsunna collections list: Every collection as a framed card with its number of products.](images/collections-list-en.jpg)](images/collections-list-en.jpg)
+[![Ninsunna collections list: The title and count with previous and next, one strip of tall collection pictures with the first twice as wide, and a ruled list of every collection below.](images/collections-list-en.jpg)](images/collections-list-en.jpg)
 
-[![Ninsunna 404 page: A broken seal roll beside the message and a search box, then popular collections and new products.](images/not-found-en.jpg)](images/not-found-en.jpg)
+[![Ninsunna 404 page: A square card holding the broken seal roll, the message and a search box, with the collections as a line of pills under it.](images/not-found-en.jpg)](images/not-found-en.jpg)
 
-The `Collections list page` section sets the heading and the columns. The `Page not found` section has its own `Heading` and `Text`. `Show collections` and `Show products` add links back into the store.
+The collections list shows all your collections as one strip of tall pictures, with the first one twice as wide. A ruled list under the strip names every collection with its number of products, so shoppers can reach all of them without scrolling sideways. On phones each collection is a wide band with its name on a sand label. The `Collections list page` section sets the `Heading` and the `Text`.
+
+The 404 page holds everything in one square card: the broken seal roll, the message, a search box and Continue shopping. The `Page not found` section has its own `Heading` and `Text`. `Show collections` adds your collections as a line of pills under the card.
 
 ## 11. Colours, fonts and the overall style
 
@@ -505,17 +531,17 @@ Your own content still needs translating in the Translate & Adapt app: product n
 
 ## 14. On phones
 
-[![Ninsunna home page on a phone: The announcement bar, the store name seal centred in a slim top bar and the hero photo with its ingredient chips.](images/m-home-en.jpg)](images/m-home-en.jpg)
+[![Ninsunna home page on a phone: The announcement bar, the store name seal in a slim top bar, the hero photo band with its ingredient chips, and the Shop, Search and Bag capsule at the bottom of the screen.](images/m-home-en.jpg)](images/m-home-en.jpg)
 
-[![Ninsunna phone menu: A sheet that rises from the bottom with the menu items as pills and a scrolling row of collection photos.](images/m-menu-en.jpg)](images/m-menu-en.jpg)
+[![Ninsunna phone menu: A sheet that rises from the bottom with the menu tabs as pills, a strip of collection pictures, skin type pills and the page links.](images/m-menu-en.jpg)](images/m-menu-en.jpg)
 
-[![Ninsunna product page on a phone: The price with the free delivery line, shade swatches, the Find your shade button and Add to cart in a framed box.](images/m-product-en.jpg)](images/m-product-en.jpg)
+[![Ninsunna product page on a phone: The buy tray with the price, the free delivery line, shade swatches, Find your shade and Add to cart, above the skin types.](images/m-product-en.jpg)](images/m-product-en.jpg)
 
-[![Ninsunna collection on a phone: Skin type links and the sort menu, then a band of moisturisers with arrows and stamped cards.](images/m-collection-en.jpg)](images/m-collection-en.jpg)
+[![Ninsunna collection on a phone: Skin type pills, the sort menu and the List view switch, then product bands with arrows and stamped cards.](images/m-collection-en.jpg)](images/m-collection-en.jpg)
 
-[![Ninsunna cart on a phone: A sheet from the bottom with the free delivery tally and a foundation in the bag with its line total.](images/m-cart-en.jpg)](images/m-cart-en.jpg)
+[![Ninsunna cart on a phone: A sheet from the bottom with the free delivery tally, a foundation with its line total, a Complete your routine roll and Checkout.](images/m-cart-en.jpg)](images/m-cart-en.jpg)
 
-[![Ninsunna contact page on a phone: The opening hours and reply time as pills under the title, then the intro text above the form.](images/m-contact-en.jpg)](images/m-contact-en.jpg)
+[![Ninsunna contact page on a phone: The opening hours and reply time as pills under the title, the intro text, and the topic pills that start the form.](images/m-contact-en.jpg)](images/m-contact-en.jpg)
 
 Each section has its own phone layout, and you do not need to set anything. A few sections have a separate setting for phones, such as `Columns on mobile` and `Logo width on mobile`.
 
@@ -545,6 +571,10 @@ Each section has its own phone layout, and you do not need to set anything. A fe
 
 **The wrong email shows on the contact page.** Clear `Contact email` in the `Contact form` section and set `Store contact email` in `Theme settings`, `Brand assets`. Then check your own pages and policies for an old address.
 
+**The About or FAQ page looks like a plain page.** Open the page in `Online Store`, `Pages` and set `Theme template` to `about` or `faq`. On the FAQ page, check that each question is a Heading 3.
+
+**A collection shows one long band called "More in".** The theme groups products by their type. Fill in `Type` under `Product organization` on each product, for example Serum or Cleanser.
+
 **The contact form sends nothing.** Check the store email in `Settings`, `General`, and look in your spam folder.
 
 ## 16. Support
@@ -555,6 +585,11 @@ Email info@zeronkit.com. Help is best effort.
 
 ### 1.1.0 (25 November 2026)
 
+- Changed: new page layouts built on the seal roll, with long rolls and bands in place of boxes and grids. The header is a rail with the name seal (a slim name bar and a bottom capsule on phones). The menu unrolls as a band with tabs and a picture strip. The search panel has two columns with the products as a roll. Collections and search results show products in bands by product type. The product page opens with all photos in one strip and a buy tray that stays in view. The cart drawer is a card beside the Bag button, and the cart page is a receipt. The home hero, On the counter, the spotlight and Join the list, the collections list, the contact page and the 404 page have new layouts too.
+- Added: the `page.about` template (`About with image roll`) and the `page.faq` template (`Question cards`).
+- Added: `Concern links in the menu` and `Concern tag prefix` in `Header`, `Reply time line` in `Contact form`, and the `Impression strip (all images in one row)` choice in `Gallery layout`.
+- Removed: settings the new layouts no longer use, such as the collection banner style and columns, the shelf columns and arrows, the image side in the hero and the spotlight, the Join the list image, the contact advice card and the product row on the 404 page.
+- Fixed: search suggestions now show on the Arabic store, and Arabic popular searches split on the Arabic comma.
 - Added: a free delivery tally in the cart drawer and the cart page, with the settings `Free delivery from` and `Free delivery countries`.
 - Added: one delivery line and a Sale stamp beside the product price.
 - Added: `Store contact email` and `Search engine description` in `Theme settings`, `Brand assets`.
@@ -569,7 +604,7 @@ Email info@zeronkit.com. Help is best effort.
 - Fixed: Arabic product descriptions repeated How to use and Key ingredients.
 - Fixed: decorative images repeated the alt text of the product photo.
 
-To update, follow 2.3. Then set `Free delivery from` and `Free delivery countries` in the new copy, because a new theme starts with them empty.
+To update, follow 2.3. Then set `Free delivery from` and `Free delivery countries` in the new copy, because a new theme starts with them empty. Set your About and FAQ pages to the `about` and `faq` templates (see 3.5), and fill in the `Type` of your products so the collection bands group them well.
 
 ### 1.0.0
 
