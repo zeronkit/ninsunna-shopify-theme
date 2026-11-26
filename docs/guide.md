@@ -1,6 +1,6 @@
 # Ninsunna theme guide
 
-Version 1.0.0. Made by ZeronKit (https://zeronkit.com).
+Version 1.1.0, 25 November 2026. Made by ZeronKit (https://zeronkit.com).
 
 Ninsunna is a Shopify theme for beauty stores. People who buy skincare or make-up online want answers before they pay: will this shade match my skin, what is in the jar, and where does it go in my routine. Ninsunna puts those answers on the page, using data you add to each product. This guide starts with that product data, then walks through the store page by page. Labels in `code style` are the exact words you see in the Shopify theme editor.
 
@@ -31,7 +31,7 @@ The pale stone and dark ink leave room for what a beauty shopper studies most: p
 - Routine steps. Cleanse, treat, moisturise and protect stand in four columns, with a switch for morning and evening.
 - A product shelf with tabs, so one section can hold skincare, make-up and haircare.
 - Collection pages with "Shop by concern" links, a shade bar, and routine tip tiles between the products.
-- A cart laid out like a receipt. It shows how far the shopper is from free shipping and suggests products under "Complete your routine".
+- A cart laid out like a receipt. A small seal tally shows how much is left until free delivery, and "Complete your routine" suggests what goes with the order.
 - Arabic built in. The Cairo font loads only on Arabic pages.
 
 ### Licence
@@ -142,7 +142,7 @@ Create a blog called `Journal` and write a few posts. Give each post an image an
 
 The product page is where a beauty shopper decides, so Ninsunna puts most of its work here. Open a product in the editor and click `Product information`.
 
-[![Ninsunna product page: The square cut gallery viewer beside the details panel, with skin type tags, the shade finder and the buy buttons.](images/product-top-en.jpg)](images/product-top-en.jpg)
+[![Ninsunna product page: The photos across the top, then the title and skin types beside a framed buy box with the price, the delivery line, shade swatches, the shade finder and Add to cart.](images/product-top-en.jpg)](images/product-top-en.jpg)
 
 The section settings shape the page:
 
@@ -150,6 +150,12 @@ The section settings shape the page:
 - `Gallery position` puts the photos at the start or the end. `Details panel` can be `Soft tray` or `Plain`.
 - `Keep product details in view while scrolling` keeps the details beside the photos while the shopper scrolls down the gallery.
 - `Show only the selected colour's images` shows only the photos of the picked shade (see 3.2).
+
+On a computer the gallery stays in view while a long details panel scrolls past it, so no empty strip opens beside the photos. On a tablet each photo takes at most 70% of the screen height and the next one peeks in, so the price and `Add to cart` come into view sooner.
+
+[![Ninsunna product price: A serum on sale with its struck old price, the Sale stamp and the free delivery line under the price.](images/product-price-en.jpg)](images/product-price-en.jpg)
+
+The `Price` block shows the old price struck through and a Sale stamp when a variant has a compare at price. Under the price sits one delivery line. It comes from `Free delivery from` and `Free delivery countries` in `Theme settings`, `Cart` (see 8). A shopper in a listed country reads, for example, "Free standard delivery on United States orders of $70 or more". For visitors from anywhere else, the line says the cost for their address shows at checkout. Leave `Free delivery from` empty and the line goes away.
 
 The details panel is a stack of blocks. Drag them to change the order, or remove the ones you do not need:
 
@@ -189,9 +195,9 @@ Shopify picks these products, and you can change its picks in the Search & Disco
 
 ### 5.1 Collection page
 
-[![Ninsunna collection header: The collection title, description and image, with the Shop by concern links below.](images/collection-head-en.jpg)](images/collection-head-en.jpg)
+[![Ninsunna collection head: The collection title and description on one line with the product count seal, and the skin type links beside the sort menu.](images/collection-head-en.jpg)](images/collection-head-en.jpg)
 
-[![Ninsunna collection grid: The ruled filter and sort bar, the product cards and a routine tip tile between the products.](images/collection-grid-en.jpg)](images/collection-grid-en.jpg)
+[![Ninsunna collection page: The products grouped in bands by product type, such as Moisturiser and Serum, each card with one Sale or New stamp.](images/collection-grid-en.jpg)](images/collection-grid-en.jpg)
 
 Open any collection in the editor (page picker, `Collections`) and click `Product grid`.
 
@@ -203,18 +209,20 @@ The top of the page:
 The products:
 
 - `Products per page` and `Pagination`: `Numbered pages`, `Load more button` or `Infinite scroll`.
+- A list of fewer than 12 products keeps the bar short: the product count and the sort menu. The Filter button and the per page choice come back once a list has 12 products or more. Filter groups with only one real choice are left out.
 - `Let shoppers choose how many products to show`, `Columns on desktop` and `Columns on mobile`.
 - `Enable filtering` and `Enable sorting`. The filters come from the Search & Discovery app.
 - `Show shade bar` turns the colour filter into a row of shade links above the products. It needs a colour filter in Search & Discovery.
+- Each card carries one stamp at most. Sold out comes first, then Sale, then New. Section 11.4 explains when a product counts as new.
 - A `Routine tip tile` block places a tile between the products, with its own text, image and link. `Show before product number` sets where it goes. Tiles show on the first page only. Use one to send shoppers from a cleanser collection to the next step, for example.
 
 ### 5.2 Search page
 
-[![Ninsunna search page: The search box with concern chips and popular searches, before the shopper types anything.](images/search-page-en.jpg)](images/search-page-en.jpg)
+[![Ninsunna search page: The search box pressed into a frieze band, with concern chips, popular searches and new products below.](images/search-page-en.jpg)](images/search-page-en.jpg)
 
-[![Ninsunna search results: Matching products under the same filter and sort bar as the collection pages.](images/search-results-en.jpg)](images/search-results-en.jpg)
+[![Ninsunna search results: Matching products under the same ruled count and sort bar as the collection pages, each card with one stamp.](images/search-results-en.jpg)](images/search-results-en.jpg)
 
-The search page has the same filter and sort bar as collections. `Show concern links` and `Concern searches` (separate them with commas) set the chips that show before a search. `Suggested collection when nothing is found` picks what shows when a search finds nothing. The popular searches come from `Theme settings`, `Search`.
+The search page has the same filter and sort bar as collections, and the same rule: a short list of results shows only the count and the sort menu. `Show concern links` and `Concern searches` (separate them with commas) set the chips that show before a search. `Suggested collection when nothing is found` picks what shows when a search finds nothing. The popular searches come from `Theme settings`, `Search`.
 
 ## 6. The home page
 
@@ -293,11 +301,13 @@ Each `Ingredient` block has a `Heading`, a `Text`, `Good for` (skin types, separ
 
 The header group holds the announcement bar and the header.
 
-[![Ninsunna header: The announcement bar, the store name in its dark seal and the seal rail with the menu, search, account and bag, above a frieze band.](images/header-en.jpg)](images/header-en.jpg)
+[![Ninsunna header: The store name pressed on its side in a dark seal, on a rail along the start edge with Shop, Search, Account, Bag and the language links.](images/header-en.jpg)](images/header-en.jpg)
 
 ### 7.1 Announcement bar
 
 Click `Announcement bar` in the left list. Add one `Message` block per message, each with its own text, link and icon. `Display` can be `Static`, `Rotating fade` or `Marquee`. Moving messages always have a pause button. `Let shoppers close the bar` adds a close button.
+
+On a phone the bar has room for one line of about 40 characters, so keep each message short. "Free US delivery on orders from $70" fits in English and in Arabic. If you offer free delivery, write the same amount you set in `Free delivery from` (see 8). Then shoppers see one number on every page.
 
 ### 7.2 Logo
 
@@ -311,13 +321,13 @@ Without a logo image, the header shows `Text logo`, or the store name when that 
 
 `Layout` changes the shape of the whole header:
 
-- `Seal rail`: the default. The name stands in a dark seal, and a long rail beside it holds the Shop button, the menu links, search, account and the bag.
+- `Seal on its side (rail and bottom capsule)`: the default. On a computer a fixed rail runs down the start edge of the page with the store name pressed sideways in a dark seal, then Shop, Search, Account, Bag and the language links. On phones and tablets the name sits in a slim top bar and the tools move into a capsule at the bottom of the screen. `Side header edge` picks the side for the rail.
 - `Logo left, menu inline`
 - `Logo centred, menu below`
 - `Logo centred, menu split`
 - `Minimal, menu button only`
 - `Editorial masthead`
-- `Side bar (desktop)`, with `Side header edge` to pick the side.
+- `Seal rail`: the name in a dark seal beside one long rail with the Shop button, the menu links, search, account and the bag.
 
 `Logo position` moves the logo to the start, the centre or the end in the layouts that allow it.
 
@@ -328,11 +338,11 @@ Without a logo image, the header shows `Text logo`, or the store name when that 
 - `Quick link menu` adds an optional row of pill links under the header.
 - `Hide the first menu item` hides the first link. Use it when that link is a "Shop" link the Shop button already covers.
 
-[![Ninsunna Shop navigator: The open menu panel with collection photos, and the country and language pickers.](images/navigator-en.jpg)](images/navigator-en.jpg)
+[![Ninsunna Shop menu: The top menu items as tabs across the top, a row of collection photos with their product counts, skin type links and the country and language pickers.](images/navigator-en.jpg)](images/navigator-en.jpg)
 
 - `Show search` adds "Search the shelf" to the rail. It opens a panel under the header with a search box, live suggestions and your popular searches.
 
-[![Ninsunna search panel: The Search the shelf box open under the header, with live suggestions for products and collections.](images/search-overlay-en.jpg)](images/search-overlay-en.jpg)
+[![Ninsunna search panel: The search box opened from the rail, with suggestions, matching products, a collection and popular searches.](images/search-overlay-en.jpg)](images/search-overlay-en.jpg)
 
 - `Show account`, `Show cart`, `Show country/region selector` and `Show language selector` turn the other icons on or off.
 - `Sticky header`: `Not sticky`, `Always visible` or `Show when scrolling up`.
@@ -341,13 +351,23 @@ Without a logo image, the header shows `Text logo`, or the store name when that 
 
 ## 8. The cart
 
-[![Ninsunna cart drawer: The bag after adding a product, with Complete your routine suggestions above the total and checkout.](images/cart-drawer-en.jpg)](images/cart-drawer-en.jpg)
+[![Ninsunna cart drawer: A card that opens from the Bag on the rail, with the free delivery tally, a foundation with its line total, Complete your routine photos and checkout.](images/cart-drawer-en.jpg)](images/cart-drawer-en.jpg)
 
-[![Ninsunna cart page: The order set out as a receipt, with the total in a kohl bordered tally.](images/cart-page-en.jpg)](images/cart-page-en.jpg)
+[![Ninsunna cart page: The order in one centred column with the free delivery tally, the subtotal and checkout, and a row of routine suggestions below.](images/cart-page-en.jpg)](images/cart-page-en.jpg)
 
 In `Theme settings`, `Cart`, `Cart type` chooses between the drawer and a full page.
 
-`Free shipping from` adds a progress bar that tells the shopper how much is left until free shipping. Enter the amount in your store's main currency.
+Each line in the bag shows the product photo, its shade or size, and the line total once. The price for one item only shows when the quantity is two or more, for example "$34 each". Under the total, the cart says that taxes and any delivery cost are confirmed at checkout.
+
+#### The free delivery tally
+
+If you offer free delivery above an amount, tell the theme in two settings:
+
+1. In `Settings`, `Shipping and delivery`, note the amount of your free rate, for example $70 for the United States.
+2. In `Theme settings`, `Cart`, type that amount into `Free delivery from`. Use your store's main currency.
+3. In `Free delivery countries`, type the country codes where the rate applies, separated by commas, for example `US` or `US,CA`. Leave it empty if free delivery applies everywhere you ship.
+
+The cart drawer and the cart page then show a tally above the total: "Add $32 more for free standard delivery on United States orders". A thin rule fills as the order grows, and the frieze rolls towards a small square seal. When the order reaches the amount, the seal is pressed in and the line changes to "Your United States order gets free standard delivery". Gift cards do not count towards the amount. Shoppers from other countries see no tally at all. The same two settings write the delivery line under the product price (see 4).
 
 `Suggestions collection` sets the "Complete your routine" products. The cart skips items that are already in it. Pick a collection of small add-ons, such as lip balms or travel sizes.
 
@@ -356,6 +376,8 @@ On the cart page (`Cart` section) you can change the `Heading`, `Show product su
 ## 9. The footer
 
 [![Ninsunna footer: The rolled name band, the store name, the newsletter, menu columns and the base row with policies and payment icons.](images/footer-en.jpg)](images/footer-en.jpg)
+
+Your store email can show in the footer as a ruled line with a small wedge mark. Type it into `Store contact email` in `Theme settings`, `Brand assets`. Leave the setting empty and no email line shows (the screenshot shows the footer without it).
 
 Click `Footer` in the left list:
 
@@ -369,17 +391,17 @@ Click `Footer` in the left list:
 
 ### 10.1 Contact page
 
-[![Ninsunna contact page: The form on a letter sheet, a kohl advice card and the store's contact details.](images/contact-en.jpg)](images/contact-en.jpg)
+[![Ninsunna contact page: The title in a frieze band, the intro text, then the Write to us form beside an advice card, the opening hours and a links menu.](images/contact-en.jpg)](images/contact-en.jpg)
 
 Beauty shoppers often write before they buy, to ask about a shade or a skin reaction. The contact page uses the `page.contact` template. It holds the `Page` section for the title and the `Contact form` section:
 
 - `Heading`, `Intro text`, `Button label` and `Success message`.
 - `Layout`: `Form only` or `Form and information column`.
 - Each form field is a block: `Name field`, `Email field`, `Phone field`, `Order number field`, `Topic dropdown`, `Message field` and `Consent checkbox`. Each has a `Label`, a `Placeholder`, `Required` and `Width`. `Topics` takes a list separated by commas, for example Shade help, An order, Something else.
-- The side column has `Contact email`, `Opening hours`, `Address` and `Links menu`.
+- The side column has `Contact email`, `Opening hours`, `Address` and `Links menu`. Leave `Contact email` empty and the column uses `Store contact email` from `Theme settings`, `Brand assets`. When both are empty, the page shows no email address and shoppers write through the form.
 - `Advice card` has its own `Heading`, `Text` and `Advice card colour scheme`.
 
-Every text has an English and an Arabic default. Type into a field only when you want your own words in place of the default.
+Every text has an English and an Arabic default, including the hints inside the fields ("Your name", "Your email", "Your message"). Type into a field only when you want your own words in place of the default.
 
 Messages go to your store email, which you set in `Settings`, `General`.
 
@@ -403,7 +425,7 @@ Pages such as shipping or FAQ use the `Page` section. `Title style` can be `Soft
 
 [![Ninsunna collections list: Every collection as a framed card with its number of products.](images/collections-list-en.jpg)](images/collections-list-en.jpg)
 
-[![Ninsunna 404 page: A broken seal roll, a search box and products that lead the shopper back into the store.](images/not-found-en.jpg)](images/not-found-en.jpg)
+[![Ninsunna 404 page: A broken seal roll beside the message and a search box, then popular collections and new products.](images/not-found-en.jpg)](images/not-found-en.jpg)
 
 The `Collections list page` section sets the heading and the columns. The `Page not found` section has its own `Heading` and `Text`. `Show collections` and `Show products` add links back into the store.
 
@@ -447,10 +469,10 @@ You do not need to set anything for Arabic. When a shopper views the store in Ar
 ### 11.4 Other theme settings
 
 - `Layout`: `Page width` and `Corner radius`.
-- `Product cards`: `Image ratio`, second image on hover, sizes in stock, colour swatches, vendor, and `Show New badge for` a number of days.
-- `Cart`: `Cart type` (drawer or page), an order note, currency codes, `Free shipping from`, `Suggestions collection` and `Show suggestions in the cart drawer`.
+- `Product cards`: `Image ratio`, second image on hover, sizes in stock, colour swatches and vendor. `Show New badge for` sets how many days after you create a product it carries the New stamp (30 by default). A product tagged `new` always gets it. Set the days to 0 to stamp only the products you tag.
+- `Cart`: `Cart type` (drawer or page), an order note, currency codes, `Free delivery from`, `Free delivery countries` (see 8), `Suggestions collection` and `Show suggestions in the cart drawer`.
 - `Search`: `Enable search suggestions` and your `Popular searches` (separate them with commas).
-- `Brand assets`: the favicon and the logo used for sharing and gift cards.
+- `Brand assets`: the favicon and the logo used for sharing and gift cards. Under `Store contact`, `Store contact email` puts your address on the contact page and in the footer. `Search engine description` is a sentence of about 150 characters that Google can show for pages with no description of their own, such as the cart or search page. If your store already has a description in `Online Store`, `Preferences`, the theme uses that one first.
 - `Social media`: links for the footer icons.
 - `Theme credit`: turns the small "Theme by ZeronKit" link in the footer on or off.
 
@@ -483,17 +505,17 @@ Your own content still needs translating in the Translate & Adapt app: product n
 
 ## 14. On phones
 
-[![Ninsunna home page on a phone: The announcement bar, the name seal header and the Impression hero with its two buttons.](images/m-home-en.jpg)](images/m-home-en.jpg)
+[![Ninsunna home page on a phone: The announcement bar, the store name seal centred in a slim top bar and the hero photo with its ingredient chips.](images/m-home-en.jpg)](images/m-home-en.jpg)
 
-[![Ninsunna phone menu: The Shop navigator as a full screen list, with the country and language pickers at the bottom.](images/m-menu-en.jpg)](images/m-menu-en.jpg)
+[![Ninsunna phone menu: A sheet that rises from the bottom with the menu items as pills and a scrolling row of collection photos.](images/m-menu-en.jpg)](images/m-menu-en.jpg)
 
-[![Ninsunna product page on a phone: Skin type tags, shade swatches and the Find your shade button above Add to cart.](images/m-product-en.jpg)](images/m-product-en.jpg)
+[![Ninsunna product page on a phone: The price with the free delivery line, shade swatches, the Find your shade button and Add to cart in a framed box.](images/m-product-en.jpg)](images/m-product-en.jpg)
 
-[![Ninsunna collection on a phone: Two columns of product cards under the filter and sort bar.](images/m-collection-en.jpg)](images/m-collection-en.jpg)
+[![Ninsunna collection on a phone: Skin type links and the sort menu, then a band of moisturisers with arrows and stamped cards.](images/m-collection-en.jpg)](images/m-collection-en.jpg)
 
-[![Ninsunna cart drawer on a phone: A foundation in the bag, Complete your routine suggestions and the checkout button.](images/m-cart-en.jpg)](images/m-cart-en.jpg)
+[![Ninsunna cart on a phone: A sheet from the bottom with the free delivery tally and a foundation in the bag with its line total.](images/m-cart-en.jpg)](images/m-cart-en.jpg)
 
-[![Ninsunna contact form on a phone: The Write to us form with name, email, topic, order number and message fields.](images/m-contact-en.jpg)](images/m-contact-en.jpg)
+[![Ninsunna contact page on a phone: The opening hours and reply time as pills under the title, then the intro text above the form.](images/m-contact-en.jpg)](images/m-contact-en.jpg)
 
 Each section has its own phone layout, and you do not need to set anything. A few sections have a separate setting for phones, such as `Columns on mobile` and `Logo width on mobile`.
 
@@ -515,7 +537,13 @@ Each section has its own phone layout, and you do not need to set anything. A fe
 
 **The gallery shows the photos of every shade.** Give each variant its own image, or end the alt text of each photo with "in" and the shade name.
 
-**The free shipping bar shows the wrong amount in other currencies.** `Free shipping from` uses your main currency and does not convert. Leave it empty if you sell in several currencies.
+**The free delivery tally does not show.** Check that `Free delivery from` has an amount and that the shopper's country is in `Free delivery countries`. A visitor from another country sees no tally.
+
+**The free delivery tally shows the wrong amount in other currencies.** `Free delivery from` uses your main currency and does not convert. Leave it empty if you sell in several currencies.
+
+**Every product carries a New stamp.** Products count as new for the number of days in `Show New badge for`. A fresh store has only new products. Set it to 0 to stamp only the products tagged `new`.
+
+**The wrong email shows on the contact page.** Clear `Contact email` in the `Contact form` section and set `Store contact email` in `Theme settings`, `Brand assets`. Then check your own pages and policies for an old address.
 
 **The contact form sends nothing.** Check the store email in `Settings`, `General`, and look in your spam folder.
 
@@ -525,4 +553,24 @@ Email info@zeronkit.com. Help is best effort.
 
 ## 17. Changelog
 
-1.0.0: first release.
+### 1.1.0 (25 November 2026)
+
+- Added: a free delivery tally in the cart drawer and the cart page, with the settings `Free delivery from` and `Free delivery countries`.
+- Added: one delivery line and a Sale stamp beside the product price.
+- Added: `Store contact email` and `Search engine description` in `Theme settings`, `Brand assets`.
+- Added: a description for search engines on every page, and breadcrumb data on product pages.
+- Changed: the product gallery stays in view beside a long details panel on computers. Tablet photos are shorter.
+- Changed: one stamp per product card. `Show New badge for` now counts from the day the product was created, 30 days by default.
+- Changed: cart lines show the total once, with bigger photos.
+- Changed: lists of fewer than 12 products show no Filter button and no per page choice.
+- Changed: buttons and links on phones measure at least 44 pixels, so they are easy to tap. The announcement fits one line on phones. The search hint is shorter.
+- Fixed: the contact form showed "Translation missing" inside its fields.
+- Fixed: Arabic shade names showed a letter in place of their colour swatch.
+- Fixed: Arabic product descriptions repeated How to use and Key ingredients.
+- Fixed: decorative images repeated the alt text of the product photo.
+
+To update, follow 2.3. Then set `Free delivery from` and `Free delivery countries` in the new copy, because a new theme starts with them empty.
+
+### 1.0.0
+
+First release.
