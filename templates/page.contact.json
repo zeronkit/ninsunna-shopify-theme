@@ -1,9 +1,5 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "settings": {}
-    },
     "form": {
       "type": "contact-form",
       "blocks": {
@@ -51,14 +47,12 @@
       ],
       "settings": {
         "enabled": true,
-        "layout": "form_info",
         "info_menu": "footer",
         "color_scheme": "scheme-1"
       }
     }
   },
   "order": [
-    "main",
     "form"
   ]
 }

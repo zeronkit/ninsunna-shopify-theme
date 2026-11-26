@@ -1,0 +1,92 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Questions, "square cards": the title centred, a row of topic pills, then the questions as square cards in a three
+  column grid. Each card is a <details>: the question shows on the closed card; opening it widens the card in place
+  to the full row with the answer. The questions come from the page text: every h3 starts a card, the text after it
+  is the answer. Topic blocks name a topic and the number of its first question; their pills jump to that card.
+  Phones: one column of cards.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign parts = page.content | split: '<h3'
+  assign intro = parts.first
+  assign question_count = parts.size | minus: 1
+-%}
+<section class="cm-section nn-faq color-{{ section.settings.color_scheme }}">
+  <div class="cm-wrap">
+    <header class="nn-faq__head">
+      <h1 class="cm-h1 nn-faq__title">{{ page.title | escape }}</h1>
+      {%- if intro != blank and question_count > 0 -%}<div class="cm-rte nn-faq__intro">{{ intro }}</div>{%- endif -%}
+    </header>
+    {%- if question_count > 0 -%}
+      {%- if section.blocks.size > 0 -%}
+        <nav class="nn-faq__topics" aria-label="{{ 'nn.faq.topics_label' | t }}">
+          <ul role="list">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign nn_bk = 'nn.faq.' | append: block.id | replace: '-', '_'
+                assign b_label = nn_bk | append: '_label' | t
+                if b_label contains 'ranslation missing'
+                  assign b_label = ''
+                endif
+                if block.settings.label != blank
+                  assign b_label = block.settings.label
+                endif
+                assign first_q = block.settings.first | at_most: question_count
+              -%}
+              {%- if b_label != blank -%}
+                <li {{ block.shopify_attributes }}><a class="nn-faq__pill" href="#Faq-{{ section.id }}-{{ first_q }}">{{ b_label | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+      <div class="nn-faq__grid">
+        {%- for part in parts offset: 1 -%}
+          {%- liquid
+            assign pieces = part | split: '</h3>'
+            assign question = pieces.first | split: '>' | last | strip_html | strip
+            assign answer = ''
+            if pieces.size > 1
+              assign answer = pieces.last
+            endif
+            assign number = forloop.index
+          -%}
+          <details class="nn-faq__card" id="Faq-{{ section.id }}-{{ number }}">
+            <summary class="nn-faq__q">
+              <span class="nn-faq__n" aria-hidden="true">{{ number | prepend: '0' | slice: -2, 2 }}</span>
+              <span class="nn-faq__qtext">{{ question }}</span>
+              <span class="nn-faq__mark" aria-hidden="true"></span>
+            </summary>
+            <div class="cm-rte nn-faq__a">{{ answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="cm-rte nn-faq__intro">{{ page.content }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.nn_faq",
+  "class": "cm-shopify-section",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "paragraph", "content": "t:info.nn_faq" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "t:names.nn_faq_topic",
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.nn_faq_topic_label" },
+        { "type": "range", "id": "first", "label": "t:labels.nn_faq_topic_first", "min": 1, "max": 40, "step": 1, "default": 1 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:names.nn_faq" }]
+}
+{% endschema %}

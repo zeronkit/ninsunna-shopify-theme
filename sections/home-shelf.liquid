@@ -16,7 +16,7 @@
 {%- endcomment -%}
 {{ 'home.css' | asset_url | stylesheet_tag }}
 {%- liquid
-  assign limit = section.settings.limit
+  assign limit = 5
   assign newest = collections.all.products | sort: 'published_at' | reverse
   assign tab_count = section.blocks.size
   if tab_count == 0
@@ -50,6 +50,17 @@
           {%- endfor -%}
         </fieldset>
       {%- endif -%}
+      {%- if section.settings.show_view_all -%}
+        <div class="nn-tray__alls">
+          {%- for i in (1..tab_count) -%}
+            {%- liquid
+              assign block = section.blocks[forloop.index0]
+              assign all_label = block.settings.label | default: block.settings.collection.title | default: t_heading
+            -%}
+            <a class="nn-tray__all cm-shelf__all" data-shelf="{{ i }}" href="{{ block.settings.collection.url | default: routes.all_products_collection_url }}">{{ 'collections.view_all' | t }}<span class="cm-visually-hidden">: {{ all_label | escape }}</span></a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
 
     {%- for i in (1..tab_count) -%}
@@ -77,28 +88,24 @@
         endif
         assign label = b_label | default: collection.title | default: t_heading
       -%}
-      <cm-slider class="cm-shelf__panel cm-slider" data-shelf="{{ i }}"{% if section.blocks.size > 1 %} role="group" aria-label="{{ label | escape }}"{% endif %}>
-        <div class="cm-shelf__bar">
-          {%- if section.settings.show_arrows -%}{% render 'slider-controls', label: label %}{%- endif -%}
-          {%- if section.settings.show_view_all -%}
-            <a class="cm-button cm-button--text" href="{{ collection.url | default: routes.all_products_collection_url }}">
-              {{ 'collections.view_all' | t }}<span class="cm-visually-hidden">: {{ label | escape }}</span> {% render 'icon', name: 'arrow' %}
-            </a>
-          {%- endif -%}
-        </div>
-        <ul class="cm-grid cm-grid--{{ section.settings.columns }} cm-grid--m2 cm-grid--rail" role="list" data-cm-slider-track>
+      {%- comment -%} The tray: one large product on the start side, two rows tall, and four small ones beside it. Nothing scrolls. {%- endcomment -%}
+      <div class="cm-shelf__panel nn-tray-panel" data-shelf="{{ i }}"{% if section.blocks.size > 1 %} role="group" aria-label="{{ label | escape }}"{% endif %}>
+        <ul class="nn-tray" role="list">
           {%- if products.size > 0 -%}
-            {%- for product in products limit: limit offset: offset -%}
-              <li>{% render 'product-card', product: product %}</li>
+            {%- for product in products limit: 5 offset: offset -%}
+              {%- if forloop.first -%}
+                <li class="nn-tray__big">{% render 'product-card', product: product, sizes: '(min-width: 990px) 40vw, 100vw' %}</li>
+              {%- else -%}
+                <li>{% render 'product-card', product: product, sizes: '(min-width: 990px) 20vw, 50vw' %}</li>
+              {%- endif -%}
             {%- endfor -%}
           {%- else -%}
-            {%- for p in (1..4) -%}
-              <li>{% render 'product-card', product: blank, placeholder_index: p %}</li>
+            {%- for p in (1..5) -%}
+              <li{% if forloop.first %} class="nn-tray__big"{% endif %}>{% render 'product-card', product: blank, placeholder_index: p %}</li>
             {%- endfor -%}
           {%- endif -%}
         </ul>
-        <span class="cm-slider__progress" data-cm-slider-progress hidden aria-hidden="true"><span></span></span>
-      </cm-slider>
+      </div>
     {%- endfor -%}
   </div>
 </section>
@@ -111,9 +118,6 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
     { "type": "text", "id": "heading", "label": "t:labels.heading" },
-    { "type": "range", "id": "limit", "label": "t:labels.products_to_show", "min": 2, "max": 16, "step": 1, "default": 8 },
-    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
-    { "type": "checkbox", "id": "show_arrows", "label": "t:labels.show_arrows_rail", "default": true },
     { "type": "checkbox", "id": "show_view_all", "label": "t:labels.show_view_all", "default": true },
     {
       "type": "select",

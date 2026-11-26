@@ -2,7 +2,7 @@
 {%- comment -%}
   "Complete your routine": products from Theme settings > Cart > Suggestions collection,
   or the newest products of the store. Products already in the cart are skipped.
-  Params: heading, limit, compact (true in the drawer: small rows instead of cards), id
+  Params: heading, limit, compact (true in the bag card: a short roll of impressions instead of cards), id
 {%- endcomment -%}
 {%- liquid
   assign limit = limit | default: 4
@@ -23,20 +23,8 @@
     {%- if shown < limit and product.available -%}{%- unless in_cart contains key -%}
       {%- assign shown = shown | plus: 1 -%}
       {%- if compact -%}
-        <li class="cm-suggest__row">
-          <a class="cm-suggest__link" href="{{ product.url }}">
-            <span class="cm-suggest__media">
-              {%- if product.featured_media -%}
-                {% render 'image', image: product.featured_media.preview_image, sizes: '64px', max: 160, alt: '' %}
-              {%- endif -%}
-            </span>
-            <span class="cm-suggest__info">
-              <span class="cm-suggest__title">{{ product.title | escape }}</span>
-              {% render 'price', product: product %}
-            </span>
-            {% render 'icon', name: 'arrow' %}
-          </a>
-        </li>
+        {%- capture price -%}{% render 'price', product: product %}{%- endcapture -%}
+        <li>{% render 'nav-tile', url: product.url, title: product.title, image: product.featured_media.preview_image, sub_html: price %}</li>
       {%- else -%}
         <li>{% render 'product-card', product: product, sizes: '(min-width: 990px) 22vw, 50vw' %}</li>
       {%- endif -%}
@@ -44,10 +32,18 @@
   {%- endfor -%}
 {%- endcapture -%}
 {%- if shown > 0 -%}
-  <div class="cm-suggest{% if compact %} cm-suggest--compact{% endif %}">
-    <h2 class="cm-suggest__heading{% unless compact %} cm-h3{% endunless %}" id="Suggest-{{ id }}">{{ heading | escape }}</h2>
-    <ul class="{% if compact %}cm-suggest__list{% else %}cm-grid cm-grid--4 cm-grid--m2{% endif %}" role="list" aria-labelledby="Suggest-{{ id }}">
-      {{ items }}
-    </ul>
-  </div>
+  {%- if compact -%}
+    {%- comment -%} In the bag card: a short roll, two and a half impressions in view. {%- endcomment -%}
+    <div class="cm-suggest cm-suggest--compact">
+      {%- capture strip_heading -%}<h2 class="cm-suggest__heading" id="Suggest-{{ id }}">{{ heading | escape }}</h2>{%- endcapture -%}
+      {%- assign strip_id = 'SuggestRoll-' | append: id -%}
+      {% render 'nn-strip', id: strip_id, label: heading, heading: strip_heading, items: items, size: 'mini' %}
+    </div>
+  {%- else -%}
+    {%- comment -%} On the cart page: one full width band roll. {%- endcomment -%}
+    <div class="cm-suggest nn-suggest-band">
+      {%- assign band_id = 'SuggestBand-' | append: id -%}
+      {% render 'nn-band', id: band_id, heading: heading, items: items %}
+    </div>
+  {%- endif -%}
 {%- endif -%}

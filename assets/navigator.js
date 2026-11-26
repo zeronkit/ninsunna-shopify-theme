@@ -1,46 +1,51 @@
 /* Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. */
 /*
-  The navigator menu. Imported on first interaction with a menu trigger.
+  The navigator, "the roll unrolls": one tab at a time unrolls its strip of impressions.
+  Tabs are disclosure buttons (aria-expanded); Left and Right (mirrored in Arabic), Home and End move between them.
+  Imported on first interaction with a menu trigger.
 */
 
-/* ---------- Navigator: columns that open level by level ---------- */
 class CmNavigator extends HTMLElement {
   connectedCallback() {
     this.dialog = this.closest('dialog');
+    this.tabs = [...this.querySelectorAll('.nn-menu__tab[aria-controls]')];
     this.addEventListener('click', (event) => {
-      const trigger = event.target.closest('.cm-nav__root [aria-controls]');
-      if (trigger) this.show(trigger.getAttribute('aria-controls'), true);
-      if (event.target.closest('[data-cm-back]')) this.back();
+      const tab = event.target.closest('.nn-menu__tab[aria-controls]');
+      if (tab) this.show(tab.getAttribute('aria-controls'));
     });
+    this.addEventListener('keydown', (event) => this.onKey(event));
     this.dialog?.addEventListener('cm:open', (event) => {
-      const panel = event.detail?.opener?.dataset.cmPanel;
-      const wide = window.matchMedia('(min-width: 750px)').matches;
-      const first = this.querySelector('.cm-nav__root [aria-controls]');
-      if (panel) this.show(panel, true);
-      else if (wide && first) this.show(first.getAttribute('aria-controls'), false);
-      else this.back(false);
+      const wanted = event.detail?.opener?.dataset.cmPanel;
+      const tab = this.tabs.find((item) => item.getAttribute('aria-controls') === wanted) || this.tabs[0];
+      if (tab) this.show(tab.getAttribute('aria-controls'));
+      // Start each roll at its beginning (the reading start in both directions).
+      this.querySelectorAll('[data-cm-slider-track]').forEach((track) => { track.scrollLeft = 0; });
+      (wanted && tab ? tab : this.querySelector('.nn-menu__tab, .nn-menu__page'))?.focus({ preventScroll: true });
     });
   }
 
-  show(id, moveFocus) {
-    this.querySelectorAll('.cm-nav__root [aria-controls]').forEach((button) => {
-      const active = button.getAttribute('aria-controls') === id;
-      button.setAttribute('aria-expanded', String(active));
-      const panel = document.getElementById(button.getAttribute('aria-controls'));
+  show(id) {
+    this.tabs.forEach((tab) => {
+      const active = tab.getAttribute('aria-controls') === id;
+      tab.setAttribute('aria-expanded', String(active));
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
       if (panel) panel.hidden = !active;
     });
-    const panel = document.getElementById(id);
-    if (moveFocus && panel) {
-      const narrow = window.matchMedia('(max-width: 749px)').matches;
-      (narrow ? panel.querySelector('[data-cm-back]') : panel.querySelector('a'))?.focus({ preventScroll: true });
-    }
   }
 
-  back(moveFocus = true) {
-    const open = this.querySelector('.cm-nav__root [aria-expanded="true"]');
-    this.querySelectorAll('.cm-nav__panel').forEach((panel) => { panel.hidden = true; });
-    this.querySelectorAll('.cm-nav__root [aria-controls]').forEach((button) => button.setAttribute('aria-expanded', 'false'));
-    if (moveFocus) open?.focus();
+  onKey(event) {
+    const index = this.tabs.indexOf(event.target);
+    if (index < 0) return;
+    const rtl = getComputedStyle(this).direction === 'rtl';
+    const keys = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 };
+    let next = null;
+    if (event.key in keys) next = (index + keys[event.key] + this.tabs.length) % this.tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = this.tabs.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    this.tabs[next].focus();
+    this.show(this.tabs[next].getAttribute('aria-controls'));
   }
 }
 if (!customElements.get('cm-navigator')) customElements.define('cm-navigator', CmNavigator);

@@ -1,0 +1,28 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  One band of products: a header line (name, count, previous and next) over one roll of product cards.
+  Used by the collection page, search results, the product page and the cart page.
+  Params: id, heading, heading_tag (default h2), products (array) or items (rendered <li> elements),
+          first_items (rendered <li> placed before the products, such as a routine tile), count (number),
+          limit, all_url, all_text, sizes, class
+{%- endcomment -%}
+{%- liquid
+  assign heading_tag = heading_tag | default: 'h2'
+  assign limit = limit | default: 50
+  assign sizes = sizes | default: '(min-width: 990px) 26vw, (min-width: 750px) 40vw, 66vw'
+-%}
+{%- capture band_items -%}
+  {{- first_items -}}
+  {%- if items != blank -%}
+    {{- items -}}
+  {%- else -%}
+    {%- for product in products limit: limit -%}
+      <li>{% render 'product-card', product: product, sizes: sizes %}</li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture band_heading -%}<{{ heading_tag }} class="nn-pband__title">{{ heading | escape }}</{{ heading_tag }}>{%- endcapture -%}
+{%- capture band_count -%}{%- if count != blank -%}{{ 'collections.product_count' | t: count: count }}{%- endif -%}{%- endcapture -%}
+<div class="nn-pband{% if class != blank %} {{ class }}{% endif %}">
+  {% render 'nn-strip', id: id, label: heading, heading: band_heading, count: band_count, items: band_items, all_url: all_url, all_text: all_text, size: 'band' %}
+</div>

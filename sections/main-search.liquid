@@ -22,19 +22,35 @@
     assign per_page = chosen
   endif
 -%}
-<section class="cm-section cm-search-page color-{{ section.settings.color_scheme }}">
+{%- comment -%}
+  Search, "pressed into the band": a frieze band with the title in small type and the field pressed into its middle,
+  the type tabs as pills on its lower edge. Product results form rolled bands (one per product type, as on
+  collections), articles and pages a ruled list under them. Nothing found: one line, the popular searches and
+  a roll of the newest products.
+{%- endcomment -%}
+<section class="cm-section cm-search-page nn-searchpage color-{{ section.settings.color_scheme }}">
   <div class="cm-wrap">
-    <header class="cm-search-hero cm-searchpanel color-{{ section.settings.panel_scheme }}">
-      <p class="cm-eyebrow">{{ 'search.title' | t }}</p>
-      <h1 class="cm-h2">
+    <header class="nn-press color-{{ section.settings.panel_scheme }}">
+      <h1 class="nn-press__title">
         {%- if search.performed -%}
           {{ 'search.results_for' | t: terms: search.terms }}
         {%- else -%}
           {{ 'search.page_heading' | t }}
         {%- endif -%}
       </h1>
-      {% render 'search-form', id: 'MainSearch', predictive: settings.predictive_search, value: search.terms %}
-      {%- if search.performed == false and section.settings.show_concerns -%}
+      <div class="nn-press__field">
+        {% render 'search-form', id: 'MainSearch', predictive: settings.predictive_search, value: search.terms %}
+      </div>
+      {%- if search.performed -%}
+        <nav class="nn-press__tabs" aria-label="{{ 'search.tabs_label' | t }}">
+          <ul role="list">
+            <li><a href="{{ base_url }}"{% if current_type == 'all' %} aria-current="page"{% endif %}>{{ 'search.tab_all' | t }}{% if current_type == 'all' %} <span class="nn-press__n">{{ search.results_count }}</span>{% endif %}</a></li>
+            <li><a href="{{ base_url }}&amp;type=product"{% if current_type == 'product' %} aria-current="page"{% endif %}>{{ 'search.tab_products' | t }}{% if current_type == 'product' %} <span class="nn-press__n">{{ search.results_count }}</span>{% endif %}</a></li>
+            <li><a href="{{ base_url }}&amp;type=article"{% if current_type == 'article' %} aria-current="page"{% endif %}>{{ 'search.tab_articles' | t }}{% if current_type == 'article' %} <span class="nn-press__n">{{ search.results_count }}</span>{% endif %}</a></li>
+            <li><a href="{{ base_url }}&amp;type=page"{% if current_type == 'page' %} aria-current="page"{% endif %}>{{ 'search.tab_pages' | t }}{% if current_type == 'page' %} <span class="nn-press__n">{{ search.results_count }}</span>{% endif %}</a></li>
+          </ul>
+        </nav>
+      {%- elsif section.settings.show_concerns -%}
         {%- liquid
           assign concern_list = t_concerns | split: ','
           assign concern_queries = concern_list
@@ -43,123 +59,124 @@
           endif
         -%}
         {%- if concern_list.size > 0 -%}
-          <div class="cm-searchpanel__concerns">
-            <p class="cm-small cm-muted" id="SearchConcerns-{{ section.id }}">{{ 'search.by_concern' | t }}</p>
-            <ul class="cm-chips" role="list" aria-labelledby="SearchConcerns-{{ section.id }}">
+          <nav class="nn-press__tabs" aria-labelledby="SearchConcerns-{{ section.id }}">
+            <p class="cm-visually-hidden" id="SearchConcerns-{{ section.id }}">{{ 'search.by_concern' | t }}</p>
+            <ul role="list">
               {%- for term in concern_list -%}
                 {%- assign clean = term | strip -%}
                 {%- if clean != blank -%}
-                  <li><a class="cm-concern" href="{{ routes.search_url }}?q={{ concern_queries[forloop.index0] | default: clean | strip | url_encode }}&amp;options%5Bprefix%5D=last">{{ clean | escape }}</a></li>
+                  <li><a href="{{ routes.search_url }}?q={{ concern_queries[forloop.index0] | default: clean | strip | url_encode }}&amp;options%5Bprefix%5D=last">{{ clean | escape }}</a></li>
                 {%- endif -%}
               {%- endfor -%}
             </ul>
-          </div>
+          </nav>
         {%- endif -%}
       {%- endif -%}
     </header>
+  </div>
 
-    {%- if search.performed -%}
-      <nav class="cm-tabs cm-tabs--pills" aria-label="{{ 'search.tabs_label' | t }}">
-        <a href="{{ base_url }}"{% if current_type == 'all' %} aria-current="page"{% endif %}>
-          {{ 'search.tab_all' | t }}{% if current_type == 'all' %} <span class="cm-count">{{ search.results_count }}</span>{% endif %}
-        </a>
-        <a href="{{ base_url }}&amp;type=product"{% if current_type == 'product' %} aria-current="page"{% endif %}>
-          {{ 'search.tab_products' | t }}{% if current_type == 'product' %} <span class="cm-count">{{ search.results_count }}</span>{% endif %}
-        </a>
-        <a href="{{ base_url }}&amp;type=article"{% if current_type == 'article' %} aria-current="page"{% endif %}>
-          {{ 'search.tab_articles' | t }}{% if current_type == 'article' %} <span class="cm-count">{{ search.results_count }}</span>{% endif %}
-        </a>
-        <a href="{{ base_url }}&amp;type=page"{% if current_type == 'page' %} aria-current="page"{% endif %}>
-          {{ 'search.tab_pages' | t }}{% if current_type == 'page' %} <span class="cm-count">{{ search.results_count }}</span>{% endif %}
-        </a>
-      </nav>
+  {%- liquid
+    assign newest = collections.all.products | sort: 'published_at' | reverse
+    if section.settings.suggested_collection != blank
+      assign newest = section.settings.suggested_collection.products
+    endif
+    assign t_new = 'nn.main_search.new_on_shelf' | t
+  -%}
 
-      <div class="cm-search-block" data-cm-search-collections data-terms="{{ search.terms | escape }}" hidden>
+  {%- if search.performed and search.results_count > 0 -%}
+    <div class="cm-wrap">
+      <div class="cm-search-block nn-searchpage__collections" data-cm-search-collections data-terms="{{ search.terms | escape }}" hidden>
         <h2 class="cm-field__label">{{ 'search.matching_collections' | t }}</h2>
         <ul class="cm-chips" role="list" data-cm-search-collections-list></ul>
       </div>
-
-      {%- paginate search.results by per_page -%}
-        <cm-facets class="cm-facets" data-section-id="{{ section.id }}">
-          {%- liquid
-            assign clear_url = base_url
-            if current_type != 'all'
-              assign clear_url = clear_url | append: '&type=' | append: current_type
-            endif
-          -%}
-          {% render 'facets',
-            filters: search.filters,
-            sort_options: search.sort_options,
-            sort_by: search.sort_by,
-            default_sort: search.default_sort_by,
-            count: search.results_count,
-            section_id: section.id,
-            clear_url: clear_url,
-            enable_filtering: section.settings.enable_filtering,
-            enable_sorting: section.settings.enable_sorting,
-            show_colour_bar: section.settings.enable_filtering,
-            terms: search.terms,
-            search_type: current_type,
-            scheme: section.settings.color_scheme,
-            show_per_page: section.settings.show_per_page,
-            per_page: per_page
-          %}
+    </div>
+    {%- paginate search.results by per_page -%}
+      <cm-facets class="cm-facets nn-bandpage" data-section-id="{{ section.id }}">
+        {%- liquid
+          assign clear_url = base_url
+          if current_type != 'all'
+            assign clear_url = clear_url | append: '&type=' | append: current_type
+          endif
+          assign found_products = search.results | where: 'object_type', 'product'
+          assign found_articles = search.results | where: 'object_type', 'article'
+          assign found_pages = search.results | where: 'object_type', 'page'
+        -%}
+        <div class="nn-cbar nn-cbar--search">
+          <div class="cm-wrap nn-cbar__inner">
+            <p class="nn-cbar__note">{{ 'nn.main_search.found' | t: count: search.results_count }}</p>
+            {% render 'facets',
+              filters: search.filters,
+              sort_options: search.sort_options,
+              sort_by: search.sort_by,
+              default_sort: search.default_sort_by,
+              count: search.results_count,
+              section_id: section.id,
+              clear_url: clear_url,
+              enable_filtering: section.settings.enable_filtering,
+              enable_sorting: section.settings.enable_sorting,
+              show_colour_bar: section.settings.enable_filtering,
+              terms: search.terms,
+              search_type: current_type,
+              scheme: section.settings.color_scheme,
+              show_per_page: section.settings.show_per_page,
+              per_page: per_page
+            %}
+            {%- if found_products.size > 0 -%}
+              <button type="button" class="nn-cbar__listview" aria-pressed="false" data-nn-listview>{{ 'nn.bands.list_view' | t }}</button>
+            {%- endif -%}
+          </div>
+        </div>
+        <div class="cm-wrap">
           <div class="cm-facets__results" data-cm-results>
-            {%- if search.results_count > 0 -%}
-              <ul class="cm-grid cm-grid--{{ section.settings.columns }} cm-grid--m2" role="list">
-                {%- for item in search.results -%}
-                  <li>
-                    {%- case item.object_type -%}
-                      {%- when 'product' -%}
-                        {% render 'product-card', product: item %}
-                      {%- when 'article' -%}
-                        {% render 'article-card', article: item %}
-                      {%- when 'page' -%}
-                        <article class="cm-text-card">
-                          <p class="cm-eyebrow">{{ 'search.page' | t }}</p>
-                          <h3 class="cm-h4"><a class="cm-card__link" href="{{ item.url }}">{{ item.title | escape }}</a></h3>
-                          <p class="cm-small cm-muted">{{ item.content | strip_html | truncatewords: 20 }}</p>
-                        </article>
-                    {%- endcase -%}
-                  </li>
-                {%- endfor -%}
-              </ul>
-            {%- else -%}
-              <div class="cm-no-results cm-no-results--soft">
-                <div>
-                  <p class="cm-h3">{{ 'search.no_results_title' | t: terms: search.terms }}</p>
-                  <p class="cm-no-results__hint">{{ 'search.no_results_hint' | t }}</p>
-                </div>
-                {% render 'search-discovery', id: 'NoResults', show_products: false, heading_tag: 'h2' %}
-                {%- liquid
-                  assign suggested = section.settings.suggested_collection
-                  if suggested == blank
-                    assign suggested_products = collections.all.products | sort: 'published_at' | reverse
-                  else
-                    assign suggested_products = suggested.products
-                  endif
-                -%}
-                {%- if suggested_products.size > 0 -%}
-                  <div class="cm-search-block">
-                    <h2 class="cm-field__label">{{ 'search.you_may_like' | t }}</h2>
-                    <ul class="cm-grid cm-grid--4 cm-grid--m2" role="list">
-                      {%- for product in suggested_products limit: 4 -%}
-                        <li>{% render 'product-card', product: product %}</li>
-                      {%- endfor -%}
-                    </ul>
-                  </div>
-                {%- endif -%}
+            {%- if found_products.size > 0 -%}
+              {%- assign band_prefix = 'Band-' | append: section.id | append: '-' | append: paginate.current_page -%}
+              {%- assign band_title = 'search.tab_products' | t -%}
+              {% render 'nn-bands', products: found_products, title: band_title, id_prefix: band_prefix %}
+            {%- endif -%}
+            {%- if found_articles.size > 0 or found_pages.size > 0 -%}
+              <div class="nn-ruled" data-nn-ruled-block>
+                <h2 class="nn-pband__title">{{ 'nn.main_search.reading' | t }}</h2>
+                <ul class="nn-ruled__list" role="list" data-nn-ruled>
+                  {%- for item in found_articles -%}
+                    <li>
+                      <a class="nn-ruled__row" href="{{ item.url }}">
+                        <span class="nn-ruled__kind">{{ 'search.tab_articles' | t }}</span>
+                        <span class="nn-ruled__name">{{ item.title | escape }}</span>
+                        <span class="nn-ruled__meta">{{ item.published_at | time_tag: format: 'date' }}</span>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                  {%- for item in found_pages -%}
+                    <li>
+                      <a class="nn-ruled__row" href="{{ item.url }}">
+                        <span class="nn-ruled__kind">{{ 'search.page' | t }}</span>
+                        <span class="nn-ruled__name">{{ item.title | escape }}</span>
+                        <span class="nn-ruled__meta">{{ item.content | strip_html | truncatewords: 12 }}</span>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
               </div>
             {%- endif -%}
             {%- assign shown = paginate.current_offset | plus: search.results.size -%}
             {% render 'pagination', paginate: paginate, style: section.settings.pagination_style, shown: shown %}
           </div>
-        </cm-facets>
-      {%- endpaginate -%}
-    {%- else -%}
-      {% render 'search-discovery', id: 'SearchStart', show_products: true, heading_tag: 'h2' %}
-    {%- endif -%}
-  </div>
+        </div>
+      </cm-facets>
+    {%- endpaginate -%}
+  {%- else -%}
+    <div class="cm-wrap nn-searchpage__empty">
+      {%- if search.performed -%}
+        <p class="nn-searchpage__nothing">{{ 'nn.main_search.nothing' | t: terms: search.terms }}</p>
+      {%- endif -%}
+      <div class="nn-searchpage__popular">
+        {% render 'search-discovery', id: 'SearchStart', show_products: false, heading_tag: 'h2' %}
+      </div>
+      {%- if newest.size > 0 -%}
+        {% render 'nn-band', id: 'SearchNew', heading: t_new, products: newest, limit: 10, all_url: routes.all_products_collection_url %}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
@@ -181,7 +198,6 @@
       "default": "load_more"
     },
     { "type": "checkbox", "id": "show_per_page", "label": "t:labels.show_per_page", "default": true, "info": "t:info.show_per_page" },
-    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
     { "type": "checkbox", "id": "enable_filtering", "label": "t:labels.enable_filtering", "default": true, "info": "t:info.filters" },
     { "type": "checkbox", "id": "enable_sorting", "label": "t:labels.enable_sorting", "default": true },
     { "type": "collection", "id": "suggested_collection", "label": "t:labels.suggested_collection", "info": "t:info.suggested_collection" },

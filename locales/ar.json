@@ -501,7 +501,8 @@
       "k_3_text": "بلا رسائل مزعجة أبدًا"
     },
     "main_list_collections": {
-      "heading": "تسوّق حسب روتينك"
+      "heading": "تسوّق حسب روتينك",
+      "index": "كل المجموعات"
     },
     "contact_form": {
       "heading": "راسلنا",
@@ -518,7 +519,8 @@
       "topic_placeholder": "اختر موضوعًا",
       "order_label": "رقم الطلب",
       "order_placeholder": "#1001",
-      "message_label": "الرسالة"
+      "message_label": "الرسالة",
+      "info_reply": "نردّ خلال يوم عمل واحد"
     },
     "main_product": {
       "band_heading": "تعرّف على تركيبتك",
@@ -541,7 +543,18 @@
     },
     "main_search": {
       "concerns": "الجفاف, البهتان, الحبوب, البشرة الحساسة, تجعّد الشعر, الخطوط الدقيقة",
-      "concern_queries": "Dryness, Dullness, Blemishes, Sensitive skin, Frizz, Fine lines"
+      "concern_queries": "Dryness, Dullness, Blemishes, Sensitive skin, Frizz, Fine lines",
+      "new_on_shelf": "جديد على الرف",
+      "nothing": "لم نجد شيئًا لـ «{{ terms }}». جرّب كلمة أخرى، أو ابدأ من هنا.",
+      "reading": "مقالات وصفحات",
+      "found": {
+        "zero": "لا نتائج",
+        "one": "نتيجة واحدة",
+        "two": "نتيجتان",
+        "few": "{{ count }} نتائج",
+        "many": "{{ count }} نتيجة",
+        "other": "{{ count }} نتيجة"
+      }
     },
     "delivery": {
       "free_over_html": "توصيل عادي مجاني للطلبات بقيمة {{ amount }} أو أكثر.",
@@ -565,6 +578,35 @@
     },
     "contact": {
       "write_to_us": "راسلونا"
+    },
+    "rail": {
+      "tools": "أدوات المتجر",
+      "account": "الحساب"
+    },
+    "menu": {
+      "concerns": "حسب نوع البشرة"
+    },
+    "skin_tags": {
+      "dry": "جافة",
+      "oily": "دهنية",
+      "sensitive": "حساسة",
+      "combination": "مختلطة",
+      "normal": "عادية",
+      "mature": "ناضجة",
+      "dull": "باهتة"
+    },
+    "bands": {
+      "more": "المزيد من {{ title }}",
+      "list_view": "عرض القائمة",
+      "concerns": "حسب نوع البشرة"
+    },
+    "about": {
+      "roll_label": "صور من الاستوديو"
+    },
+    "faq": {
+      "topics_label": "المواضيع",
+      "topic_products_label": "المنتجات والعناية",
+      "topic_orders_label": "الطلبات والتوصيل"
     }
   }
 }

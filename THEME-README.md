@@ -37,35 +37,38 @@ Themes uploaded as a zip **do not update automatically** in Shopify. To update:
 ## Beauty features
 
 ### Home page
-- **Impression hero**: copy set as a ruled claim register beside a square cut image frame, with up to three ingredient chips around the frame and a small product card at its base. Choose H1 or H2 for the heading.
+- **Impression hero**: a full width image band (3:1, 4:3 on phones) with up to three ingredient chips on its lower edge, then the large title on one side and the text, two buttons and a small product card on the other. Choose H1 or H2 for the heading.
 - **Promise register**: formula promises (clean, refillable, skin tested and so on) as ruled rows on one tray.
-- **Product shelf**: a pill switch between up to six collections, each with its own arrow carousel and a View all link.
+- **Product tray**: a switch between up to six collections; each shows a fixed tray of one large product and four small ones, with View all at the end of the tab row.
 - **Shade finder**: skin-tone swatches as a radio group. The chosen shade shows its undertone, a note, a "Shop shade" link and matching products.
 - **Category windows**: collections in tall or round windows, stepped along a carousel.
 - **Routine steps**: Cleanse, Treat, Moisturise and Protect as tablet columns, one product per step, with a Morning / Evening / All switch.
-- **Specimen spotlight**: one product in a square cut frame with fact chips (skin type, finish, size) and the full buy form.
+- **Specimen spotlight**: the product's square image centred with up to four facts at its corners, joined to it by rules, and the full buy form centred under it.
 - **Ingredient glossary**: glossary entries that say what each ingredient does and which skin types it suits.
-- **Join the list**: a frieze bound newsletter panel with a square cut image and a ruled perks list.
+- **Join the list**: a seal: a large circle with the title, text and email field, and the perks running around it on a curved line (a list on phones and for screen readers).
 
 Every section falls back to your own products and collections when nothing is chosen, so it never renders empty. The tabs, shade picker and routine switch work without JavaScript.
 
 ### Product page
-- **Square cut viewer** with a thumbnail frame strip, arrows, lightbox, and media filtered by the chosen shade or colour.
+- **Impression strip**: all images side by side in one strip across the page (square, touching), with arrows, a counter and caption, dots on phones, a lightbox, and media filtered by the chosen shade or colour. The name and story sit beside a buy tray that stays in view.
 - **Shade finder block**: the shopper picks a skin depth and an undertone and the matching shades are shown. Each result selects the real variant.
 - **Skin type tags**, **Ingredients** (key ingredients with what they do, "free from" chips, the full INCI list with highlighted terms), **How to use** (numbered steps, amount and when to use) and **Routine** (morning and evening lists with this product's step highlighted).
 - These can sit in a full-width "Know your formula" band, set as tablet columns, or inside the ruled details tray.
-- Related products carousel that falls back to the same collection, then the whole store.
+- Related products as one band roll that falls back to the same collection, then the whole store.
 
 ### Other pages
-- **Collection**: a ledger head, "Shop by concern" pills (from a menu, or your other collections), a shade bar, a ruled toolbar with ruled filter folds, and "Routine tip" tiles between products.
-- **Search**: a search slab bound by frieze bands with "Search by concern" chips. Predictive search with square cut thumbnails.
-- **Cart page and drawer**: a receipt of ruled lines (each line total shown once, 112px photos) beside a kohl bordered tally, a free delivery tally where the seal frieze rolls towards a square seal mark, "Complete your routine" suggestions that skip items already in the cart, starter picks in the empty cart.
-- **Contact**: a letter sheet with the skin advice set as a kohl seal card, and beauty topics (Product advice, Shade match).
+- **Collection**: a compact head line, a bar that stays at the top with skin type pills (from a menu, or `skin:` product tags), Sort, Filter and a List view switch on phones, and the products grouped into rolled bands by product type, with "Routine tip" tiles opening a band.
+- **Search**: the field pressed into a frieze band with the type tabs as pills on its edge, products as rolled bands, articles and pages as a ruled list. The header search is a two column sheet with the results as a roll; it also works in Arabic.
+- **Cart page and drawer**: the page is one centred receipt column; the drawer is a card that opens from the rail's Bag (a sheet on phones). Each line total shows once, 112px photos, a free delivery tally where the seal frieze rolls towards a square seal mark, "Complete your routine" suggestions that skip items already in the cart, starter picks in the empty cart.
+- **Contact**: one centred column with the contact facts as pills and the topic (Product advice, Shade match...) as pill buttons.
+- **About and FAQ templates**: `page.about` sets the text beside a vertical roll of images; `page.faq` turns every h3 into a square question card that opens to the full row.
+- **Collections list**: one strip of tall impressions with a ruled list of every collection under it.
 - **Journal and stories**: an index head, the newest post as a feature split across a kohl rule, topic pills, reading time, "Shop the routine" product panel.
-- **404**: a broken seal roll drawn in SVG, with a search field and the busiest collections.
+- **404**: one square card with a broken seal roll drawn in SVG, the search field and Continue shopping, and the collections as a line of pills.
+- **Header and menu**: a rail on the start edge with the name pressed vertically (a name bar and a bottom capsule on phones); the menu unrolls as tabs over a strip of collection impressions.
 
 ### Kept from the ZeronKit base
-Cart drawer and cart page logic, predictive search, filters, products per page selector, arrow carousels (no scrollbars), shade-filtered gallery and lightbox, contact form, six header layouts including a side bar, logo position, style presets, theme credit setting.
+Cart drawer and cart page logic, predictive search, filters, products per page selector, arrow carousels (no scrollbars), shade-filtered gallery and lightbox, contact form, seven header layouts (the seal rail is the default), logo position, style presets, theme credit setting.
 
 ## Product metafields (all optional, namespace `ninsunna`)
 

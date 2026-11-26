@@ -40,6 +40,25 @@ class CmFacets extends HTMLElement {
     });
     window.addEventListener('popstate', () => this.load(window.location.href, false, false));
     this.watchInfinite();
+    this.listView();
+  }
+
+  /* "List view" on phones: every band shows its products as a two-column grid, so nothing needs a swipe. */
+  listView() {
+    const button = this.querySelector('[data-nn-listview]');
+    if (!button) return;
+    let on = false;
+    try { on = window.sessionStorage.getItem('nn-listview') === '1'; } catch (error) { /* storage blocked */ }
+    const apply = () => {
+      this.classList.toggle('is-list', on);
+      button.setAttribute('aria-pressed', String(on));
+    };
+    apply();
+    button.addEventListener('click', () => {
+      on = !on;
+      apply();
+      try { window.sessionStorage.setItem('nn-listview', on ? '1' : '0'); } catch (error) { /* storage blocked */ }
+    });
   }
 
   formUrl() {
@@ -88,10 +107,19 @@ class CmFacets extends HTMLElement {
       const fetchUrl = new URL(url);
       fetchUrl.searchParams.set('section_id', this.sectionId);
       const doc = parseHTML(await (await fetch(fetchUrl)).text());
+      // Rolled bands: the next page's bands go under the last band. A plain grid gets its items appended.
+      const bands = this.querySelector('[data-cm-results] [data-nn-bands]');
       const grid = this.querySelector('[data-cm-results] .cm-grid');
-      const items = [...doc.querySelectorAll('[data-cm-results] .cm-grid > li')];
+      const items = bands
+        ? [...doc.querySelectorAll('[data-cm-results] [data-nn-bands] > *')]
+        : [...doc.querySelectorAll('[data-cm-results] .cm-grid > li')];
       const first = items[0];
-      grid?.append(...items);
+      (bands || grid)?.append(...items);
+      // Search: the next page's articles and pages join the ruled list.
+      const ruled = this.querySelector('[data-cm-results] [data-nn-ruled]');
+      const freshRuled = doc.querySelector('[data-cm-results] [data-nn-ruled-block]');
+      if (ruled && freshRuled) ruled.append(...freshRuled.querySelectorAll('[data-nn-ruled] > li'));
+      else if (freshRuled) this.querySelector('[data-cm-results] [data-cm-load-more]')?.before(freshRuled);
       const nextBlock = doc.querySelector('[data-cm-load-more]');
       if (block && nextBlock) block.replaceWith(nextBlock);
       window.history.replaceState({}, '', `${url.pathname}${url.search}`);

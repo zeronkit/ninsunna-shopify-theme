@@ -29,7 +29,6 @@
       ],
       "settings": {
         "heading_tag": "h1",
-        "image_side": "end",
         "eager": true,
         "show_product": true,
         "height": "tall",
@@ -99,9 +98,6 @@
         "tab-3"
       ],
       "settings": {
-        "limit": 8,
-        "columns": 4,
-        "show_arrows": true,
         "show_view_all": true,
         "spacing": "regular",
         "color_scheme": "scheme-1"
@@ -265,7 +261,6 @@
         "show_description": true,
         "show_quantity": true,
         "show_dynamic_checkout": true,
-        "image_side": "start",
         "spacing": "regular",
         "color_scheme": "scheme-5"
       }
@@ -339,7 +334,6 @@
         "k-3"
       ],
       "settings": {
-        "show_image": true,
         "spacing": "regular",
         "color_scheme": "scheme-3"
       }

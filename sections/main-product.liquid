@@ -6,8 +6,12 @@
   endif
 -%}
 {%- comment -%}
-  Product page: square cut gallery beside a ruled tray of product details.
-  Ingredients, how to use and routine blocks can sit in the tray or in a full width band below it.
+  Product page, "the impression strip": all product images in one strip across the page (square, same height,
+  touching, scrolled sideways). Under it two columns: the name and the story on the start side (description,
+  skin types, other blocks), the buy tray on the end side (price, delivery line, pickers, quantity, Add to cart,
+  Buy it now, the delivery fold), which stays in view while the story scrolls. Ingredients, how to use and the
+  routine form the full width "Know your formula" band below. Phones: the strip with a dot counter, then the
+  name, the buy tray and the story.
 {%- endcomment -%}
 {{ 'product.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -46,13 +50,19 @@
 -%}
 <section class="cm-product color-{{ section.settings.color_scheme }} cm-section" aria-label="{{ product.title | escape }}">
   <cm-product
-    class="cm-wrap cm-product__grid cm-product__grid--{{ section.settings.gallery_layout }} cm-product__grid--media-{{ section.settings.media_position }}"
+    class="nn-pdp"
     data-section-id="{{ section.id }}"
     data-url="{{ product.url }}"
   >
-    {% render 'product-gallery', product: product, variant: variant, section_id: section.id, layout: section.settings.gallery_layout, colour_filter: section.settings.colour_gallery %}
-
-    <div class="cm-product__info cm-product__info--{{ section.settings.info_style }}{% if section.settings.sticky_info %} cm-product__info--sticky{% endif %}">
+    {%- liquid
+      assign gallery_layout = section.settings.gallery_layout | default: 'strip'
+      assign head_html = ''
+      assign tray_html = ''
+      assign story_html = ''
+    -%}
+    <div class="nn-pdp__strip{% if gallery_layout != 'strip' %} cm-wrap{% endif %}">
+      {% render 'product-gallery', product: product, variant: variant, section_id: section.id, layout: gallery_layout, colour_filter: section.settings.colour_gallery %}
+    </div>
       {%- for block in section.blocks -%}
         {%- liquid
           assign nn_bk = 'nn.main_product.' | append: block.id | replace: '-', '_'
@@ -99,6 +109,8 @@
             assign b_pm_steps = block.settings.pm_steps
           endif
         -%}
+        {%- assign tab_source = '' -%}
+        {%- capture block_out -%}
         {%- case block.type -%}
           {%- when '@app' -%}
             {% render block %}
@@ -289,7 +301,31 @@
           {%- when 'custom_liquid' -%}
             <div {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
         {%- endcase -%}
+        {%- endcapture -%}
+        {%- liquid
+          # Where each block goes: the name heads the page, buying parts go to the tray, everything else tells the story.
+          case block.type
+            when 'title'
+              assign head_html = head_html | append: block_out
+            when 'price', 'variant_picker', 'shade_finder', 'buy_buttons'
+              assign tray_html = tray_html | append: block_out
+            when 'collapsible'
+              if tab_source == 'shipping'
+                assign tray_html = tray_html | append: block_out
+              else
+                assign story_html = story_html | append: block_out
+              endif
+            else
+              assign story_html = story_html | append: block_out
+          endcase
+        -%}
       {%- endfor -%}
+    <div class="cm-wrap nn-pdp__body">
+      <div class="nn-pdp__head">{{ head_html }}</div>
+      <div class="cm-product__info nn-pdp__tray{% if section.settings.sticky_info %} nn-pdp__tray--sticky{% endif %}">{{ tray_html }}</div>
+      {%- if story_html != blank -%}
+        <div class="nn-pdp__story">{{ story_html }}</div>
+      {%- endif -%}
     </div>
   </cm-product>
 
@@ -347,30 +383,11 @@
       "id": "gallery_layout",
       "label": "t:labels.gallery_layout",
       "options": [
+        { "value": "strip", "label": "t:options.gallery_strip" },
         { "value": "arch", "label": "t:options.gallery_frames" },
         { "value": "stack", "label": "t:options.single_column" }
       ],
-      "default": "arch"
-    },
-    {
-      "type": "select",
-      "id": "media_position",
-      "label": "t:labels.media_position",
-      "options": [
-        { "value": "start", "label": "t:options.position_start" },
-        { "value": "end", "label": "t:options.position_end" }
-      ],
-      "default": "start"
-    },
-    {
-      "type": "select",
-      "id": "info_style",
-      "label": "t:labels.info_style",
-      "options": [
-        { "value": "tray", "label": "t:options.info_tray" },
-        { "value": "plain", "label": "t:options.info_plain" }
-      ],
-      "default": "tray"
+      "default": "strip"
     },
     { "type": "checkbox", "id": "sticky_info", "label": "t:labels.sticky_info", "default": true },
     { "type": "checkbox", "id": "colour_gallery", "label": "t:labels.colour_gallery", "default": true, "info": "t:info.colour_gallery" },

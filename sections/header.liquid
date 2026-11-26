@@ -6,8 +6,9 @@
   endif
 -%}
 {%- comment -%}
-  Header layouts: seal (default: one capsule rail with the name pressed into a centre seal and an impression band below),
-  inline, center_below, split, minimal, editorial, side.
+  Header layouts: side (default: the seal on its side, a fixed rail on the start edge on desktop, a top name bar and a
+  bottom capsule on phones and tablets), seal (one capsule bar with the name pressed into a centre seal),
+  inline, center_below, split, minimal, editorial.
   The navigator (a dialog) is the mega menu on desktop and the drawer on mobile.
   When the chosen menu is empty, navigation is built from the store: collections, blog and key pages.
 {%- endcomment -%}
@@ -30,7 +31,8 @@
   assign key_pages = 'about-us,faq,contact' | split: ','
   assign nav_label_down = nav_label | downcase | strip
   assign logo_tag = 'p'
-  if request.page_type == 'index'
+  # The side layout leaves the page heading to the page itself (the home hero carries the h1).
+  if request.page_type == 'index' and layout != 'side'
     assign logo_tag = 'h1'
   endif
   assign transparent = false
@@ -218,6 +220,50 @@
       </div>
     </div>
     <div class="nn-band nn-header__band" aria-hidden="true"></div>
+  {%- elsif layout == 'side' -%}
+    {%- comment -%}
+      The seal on its side: a fixed rail on the start edge (desktop) with the name pressed vertically,
+      a frieze, the tools stacked with short captions and the languages at the foot.
+      Under 990px the same markup becomes a slim top bar with the name and a floating capsule at the bottom.
+    {%- endcomment -%}
+    <div class="nn-rail">
+      <div class="nn-rail__name{% if section.settings.logo != blank %} nn-rail__name--image{% endif %}">{{ logo }}</div>
+      <span class="nn-rail__frieze" aria-hidden="true"></span>
+      <nav class="nn-rail__tools" aria-label="{{ 'nn.rail.tools' | t }}">
+        <button type="button" class="nn-rail__tool" data-cm-open="Navigator" aria-haspopup="dialog">
+          <span class="nn-rail__icon">{% render 'icon', name: 'menu' %}</span><span class="nn-rail__cap">{{ nav_label | escape }}</span>
+        </button>
+        {%- if section.settings.show_search -%}
+          <button type="button" class="nn-rail__tool" data-cm-open="SearchDialog" aria-haspopup="dialog">
+            <span class="nn-rail__icon">{% render 'icon', name: 'search' %}</span><span class="nn-rail__cap">{{ 'header.search' | t }}</span>
+          </button>
+        {%- endif -%}
+        {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+          <a class="nn-rail__tool nn-rail__tool--account" href="{{ routes.account_url }}">
+            <span class="nn-rail__icon">{% render 'icon', name: 'account' %}</span><span class="nn-rail__cap">{{ 'nn.rail.account' | t }}</span>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.show_cart -%}
+          <a href="{{ routes.cart_url }}" class="nn-rail__tool nn-rail__bag cm-header__cart" data-cm-cart-toggle data-nn-bag>
+            <span class="nn-rail__icon">{% render 'icon', name: 'bag' %}<span class="cm-count" data-cm-cart-count aria-hidden="true"{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></span>
+            <span class="nn-rail__cap" aria-hidden="true">{{ 'nn.header.bag' | t }}</span>
+            <span class="cm-visually-hidden" data-cm-cart-label>{{ 'cart.title_with_count' | t: count: cart.item_count }}</span>
+          </a>
+        {%- endif -%}
+      </nav>
+      {%- if section.settings.show_language and localization.available_languages.size > 1 -%}
+        {%- form 'localization', id: 'RailLanguage', class: 'nn-rail__lang' -%}
+          <p class="cm-visually-hidden" id="RailLanguageLabel">{{ 'localization.language_label' | t }}</p>
+          <ul class="nn-rail__langs" role="list" aria-labelledby="RailLanguageLabel">
+            {%- for language in localization.available_languages -%}
+              <li>
+                <button type="submit" name="locale_code" value="{{ language.iso_code }}" lang="{{ language.iso_code }}" class="nn-rail__langbtn"{% if language.iso_code == localization.language.iso_code %} aria-current="true"{% endif %}>{{ language.endonym_name | capitalize }}</button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
   {%- elsif layout == 'editorial' -%}
     <div class="cm-wrap cm-header__topline">
       {{ menu_button }}
@@ -250,21 +296,6 @@
     {%- endif -%}
   {%- endif -%}
 
-  {%- if layout == 'side' -%}
-    <div class="cm-side">
-      {{ logo | replace: '<h1 ', '<p ' | replace: '</h1>', '</p>' }}
-      {% render 'header-side-nav', menu: menu, use_auto: use_auto, auto_handles: auto_handles %}
-      <div class="cm-side__icons">
-        {%- if section.settings.show_country or section.settings.show_language -%}
-          <div class="cm-header__locale">
-            {% render 'localization', id: 'SideLocalization', show_country: section.settings.show_country, show_language: section.settings.show_language %}
-          </div>
-        {%- endif -%}
-        {{ utility_icons }}
-      </div>
-    </div>
-  {%- endif -%}
-
   {%- if section.settings.rail_menu.links.size > 0 -%}
     <nav class="cm-rail" aria-label="{{ 'header.quick_nav' | t }}">
       <ul class="cm-wrap cm-rail__list" role="list">
@@ -276,16 +307,42 @@
   {%- endif -%}
 </cm-header>
 
-{% render 'header-navigator', menu: menu, use_auto: use_auto, auto_handles: auto_handles, key_pages: key_pages, section_id: section.id, nav_label: nav_label, scheme: section.settings.menu_color_scheme %}
+{%- liquid
+  assign nav_account = false
+  if section.settings.show_account and shop.customer_accounts_enabled
+    assign nav_account = true
+  endif
+-%}
+{% render 'header-navigator', menu: menu, use_auto: use_auto, auto_handles: auto_handles, key_pages: key_pages, section_id: section.id, nav_label: nav_label, scheme: section.settings.menu_color_scheme, concern_menu: section.settings.concern_menu, concern_prefix: section.settings.concern_prefix, show_account: nav_account %}
 
 {%- if section.settings.show_search -%}
-  <dialog class="cm-search-dialog color-{{ section.settings.menu_color_scheme }}" id="SearchDialog" aria-label="{{ 'header.search' | t }}">
-    <div class="cm-wrap cm-search-dialog__inner">
+  {%- comment -%}
+    The search sheet: two columns on desktop, hanging from the rail. Start column: the field, the typed
+    suggestions, popular and recent searches. End column: the product results as a roll (before typing,
+    the newest products). On phones it rises from the capsule as one column.
+  {%- endcomment -%}
+  <dialog class="nn-find color-{{ section.settings.menu_color_scheme }}" id="SearchDialog" aria-labelledby="SearchDialogTitle">
+    <div class="nn-find__grid">
+      <p class="nn-find__title" id="SearchDialogTitle">{{ 'header.search' | t }}</p>
+      <button type="button" class="nn-menu__close nn-find__close" data-cm-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
       {% render 'search-form', id: 'HeaderSearch', predictive: settings.predictive_search %}
-      <button type="button" class="cm-icon-button" data-cm-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
-    </div>
-    <div class="cm-wrap cm-search-dialog__body">
-      {% render 'search-discovery', id: 'SearchOverlay', show_products: false, heading_tag: 'p' %}
+      <div class="nn-find__discover">
+        {% render 'search-discovery', id: 'SearchOverlay', show_products: false, heading_tag: 'p' %}
+      </div>
+      {%- assign newest = collections.all.products | sort: 'published_at' | reverse -%}
+      {%- if newest.size > 0 -%}
+        <div class="nn-find__new">
+          {%- capture items -%}
+            {%- for product in newest limit: 8 -%}
+              {%- capture price -%}{% render 'price', product: product %}{%- endcapture -%}
+              <li>{% render 'nav-tile', url: product.url, title: product.title, image: product.featured_media.preview_image, sub_html: price %}</li>
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- capture new_heading -%}<p class="nn-find__label">{{ 'search.new_in' | t }}</p>{%- endcapture -%}
+          {%- assign new_label = 'search.new_in' | t -%}
+          {% render 'nn-strip', id: 'FindNew', label: new_label, heading: new_heading, items: items, all_url: routes.all_products_collection_url, all_item: true, size: 'find' %}
+        </div>
+      {%- endif -%}
     </div>
   </dialog>
 {%- endif -%}
@@ -309,7 +366,7 @@
         { "value": "editorial", "label": "t:options.header_editorial" },
         { "value": "side", "label": "t:options.header_side" }
       ],
-      "default": "seal"
+      "default": "side"
     },
     {
       "type": "select",
@@ -366,6 +423,8 @@
     { "type": "checkbox", "id": "show_navigator", "label": "t:labels.show_navigator", "default": true, "info": "t:info.navigator" },
     { "type": "text", "id": "navigator_label", "label": "t:labels.navigator_label" },
     { "type": "checkbox", "id": "hide_first_item", "label": "t:labels.hide_first_item", "default": false, "info": "t:info.hide_first_item" },
+    { "type": "link_list", "id": "concern_menu", "label": "t:labels.nav_concern_menu", "info": "t:info.nav_concern_menu" },
+    { "type": "text", "id": "concern_prefix", "label": "t:labels.nav_concern_prefix", "default": "skin:", "info": "t:info.nav_concern_prefix" },
     { "type": "link_list", "id": "rail_menu", "label": "t:labels.rail_menu", "info": "t:info.rail_menu" },
     { "type": "header", "content": "t:labels.header_icons" },
     { "type": "checkbox", "id": "show_search", "label": "t:labels.show_search", "default": true },

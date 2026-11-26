@@ -1,25 +1,28 @@
 {%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
 {%- comment -%}
-  Image tile in the navigator.
-  Params: url, title, collection, count, current
-  Uses the collection image, or the first product image when the collection has none.
+  One square cut impression in a roll: picture, name and a short line under it.
+  Params: url, title, collection, image, sub (plain text), sub_html (already rendered, such as a price), current
+  The picture is the given image, else the collection image, else the collection's first product image.
+  The picture is decorative (alt=""): the name is the link text.
 {%- endcomment -%}
 {%- liquid
-  assign image = collection.featured_image
-  if image == blank
-    assign image = collection.products.first.featured_media.preview_image
+  assign img = image
+  if img == blank and collection
+    assign img = collection.featured_image
+    if img == blank
+      assign img = collection.products.first.featured_media.preview_image
+    endif
   endif
 -%}
-<a class="cm-nav__tile" href="{{ url }}"{% if current %} aria-current="page"{% endif %}>
-  <span class="cm-nav__tile-media">
-    {%- if image -%}
-      {% render 'image', image: image, sizes: '(min-width: 990px) 200px, 45vw', max: 600, alt: '' %}
+<a class="nn-imp" href="{{ url }}"{% if current %} aria-current="page"{% endif %}>
+  <span class="nn-imp__media">
+    {%- if img -%}
+      {% render 'image', image: img, sizes: '(min-width: 990px) 260px, 42vw', max: 640, alt: '' %}
     {%- else -%}
-      {{ 'collection-1' | placeholder_svg_tag: 'cm-placeholder' }}
+      <span class="nn-imp__blank" aria-hidden="true"></span>
     {%- endif -%}
   </span>
-  <span class="cm-nav__tile-title">{{ title | escape }}</span>
-  {%- if count -%}
-    <span class="cm-nav__tile-count">{{ 'collections.product_count' | t: count: count }}</span>
-  {%- endif -%}
+  <span class="nn-imp__name">{{ title | escape }}</span>
+  {%- if sub != blank -%}<span class="nn-imp__sub">{{ sub }}</span>{%- endif -%}
+  {%- if sub_html != blank -%}<span class="nn-imp__sub nn-imp__sub--price">{{ sub_html }}</span>{%- endif -%}
 </a>

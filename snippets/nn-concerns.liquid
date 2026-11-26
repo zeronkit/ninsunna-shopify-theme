@@ -1,0 +1,49 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Skin concern links as list items: the links of the chosen menu, or else the store's product tags that start
+  with the prefix ("skin:Dry" becomes "Dry", linked to base_url/skin-dry). Tags such as "skin:All skin types" are skipped.
+  Labels come from nn.skin_tags.<name> when the language has one, so Arabic shows Arabic words.
+  Params: menu, prefix, base_url, link_class, source_tags (optional, such as collection.all_tags)
+{%- endcomment -%}
+{%- liquid
+  assign prefix = prefix | default: 'skin:' | downcase | strip
+  assign base_url = base_url | default: routes.all_products_collection_url
+-%}
+{%- if menu.links.size > 0 -%}
+  {%- for link in menu.links -%}
+    <li><a class="{{ link_class }}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+  {%- endfor -%}
+{%- elsif prefix != blank -%}
+  {%- liquid
+    # A collection knows its own tags; the store-wide list is gathered from the products (the "all" collection has no tag list).
+    if source_tags != blank
+      assign tag_list = source_tags
+    else
+      assign tag_list = collections.all.products | map: 'tags' | uniq | sort_natural
+    endif
+  -%}
+  {%- for tag in tag_list -%}
+    {%- liquid
+      assign low = tag | downcase
+      assign start = low | slice: 0, prefix.size
+      if start != prefix
+        continue
+      endif
+      assign name = tag | slice: prefix.size, 80 | strip
+      assign key = name | handleize | replace: '-', '_'
+      if key == blank or key contains 'all_'
+        continue
+      endif
+      assign label_key = 'nn.skin_tags.' | append: key
+      assign label = label_key | t
+      if label contains 'ranslation missing'
+        assign label = name
+      endif
+      assign active = false
+      if current_tags contains tag
+        assign active = true
+      endif
+    -%}
+    <li><a class="{{ link_class }}" href="{{ base_url }}/{{ tag | handleize }}"{% if active %} aria-current="page"{% endif %}>{{ label | escape }}</a></li>
+  {%- endfor -%}
+{%- endif -%}

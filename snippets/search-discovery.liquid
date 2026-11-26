@@ -4,7 +4,7 @@
   Params: id (unique), show_products (boolean), heading_tag
 {%- endcomment -%}
 {%- liquid
-  assign popular = settings.search_popular | split: ','
+  assign popular = settings.search_popular | replace: '،', ',' | split: ','
   assign heading_tag = heading_tag | default: 'h2'
 -%}
 {%- if popular.size > 0 -%}

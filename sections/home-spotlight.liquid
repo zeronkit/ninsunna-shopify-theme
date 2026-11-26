@@ -6,8 +6,10 @@
   endif
 -%}
 {%- comment -%}
-  Specimen spotlight: one hero product in a square cut frame, with a row of facts (skin type,
-  size, finish) and the full buy form. Uses the same cm-product logic as the product page.
+  Specimen spotlight: the product's square cut image centred, its four facts (skin type, size, finish, scent) set
+  at the image's four corners outside it, joined to it by thin rules like notes around a specimen, and the full
+  buy form centred under it. Phones: the image, the facts as a two by two grid, then the form.
+  Uses the same cm-product logic as the product page.
 {%- endcomment -%}
 {{ 'home.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -23,17 +25,17 @@
   assign variant = product.selected_or_first_available_variant
   assign models = product.media | where: 'media_type', 'model'
 -%}
-<section class="cm-section cm-featured-product cm-spot cm-spot--image-{{ section.settings.image_side }} cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}">
+<section class="cm-section cm-featured-product nn-spec cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}">
   {%- if product != blank -%}
-    <cm-product class="cm-wrap cm-spot__grid" data-section-id="{{ section.id }}" data-url="{{ product.url }}">
-      <div class="cm-spot__stage">
-        <span class="cm-spot__plinth" aria-hidden="true"></span>
-        <div class="cm-gallery" data-cm-gallery>
-          <ol class="cm-gallery__sheet cm-gallery__sheet--rail" role="list" aria-label="{{ 'products.media.gallery' | t }}">
+    <cm-product class="cm-wrap nn-specimen" data-section-id="{{ section.id }}" data-url="{{ product.url }}">
+      {%- if t_eyebrow != blank -%}<p class="cm-eyebrow nn-specimen__eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <div class="nn-specimen__plate">
+        <div class="nn-specimen__image cm-gallery" data-cm-gallery>
+          <ol class="cm-gallery__sheet" role="list" aria-label="{{ 'products.media.gallery' | t }}">
             {%- for media in product.media limit: section.settings.media_limit -%}
               <li class="cm-gallery__frame" data-media-id="{{ media.id }}">
                 <div class="cm-gallery__media cm-gallery__media--{{ media.media_type }}">
-                  {% render 'media', media: media, title: product.title, sizes: '(min-width: 990px) 40vw, 86vw' %}
+                  {% render 'media', media: media, title: product.title, sizes: '(min-width: 990px) 30vw, 90vw' %}
                 </div>
               </li>
             {%- else -%}
@@ -44,17 +46,8 @@
             <script type="application/json" data-cm-models>{{ models | json }}</script>
           {%- endif -%}
         </div>
-      </div>
-      <div class="cm-spot__info">
-        {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
-        <h2 class="cm-h1">{{ product.title | escape }}</h2>
-        {%- if section.settings.show_vendor and product.vendor != blank -%}<p class="cm-small cm-muted">{{ product.vendor | escape }}</p>{%- endif -%}
-        <div data-cm-swap="price-featured">{% render 'price', product: product, variant: variant, class: 'cm-price--large' %}</div>
-        {%- if section.settings.show_description and product.description != blank -%}
-          <p class="cm-spot__excerpt cm-muted">{{ product.description | strip_html | truncatewords: 32 }}</p>
-        {%- endif -%}
-        {%- if section.blocks.size > 0 -%}
-          <dl class="cm-spot__facts">
+          {%- if section.blocks.size > 0 -%}
+          <dl class="nn-specimen__facts">
             {%- for block in section.blocks -%}
               {%- liquid
                 assign nn_bk = 'nn.home_spotlight.' | append: block.id | replace: '-', '_'
@@ -73,29 +66,36 @@
                   assign b_value = block.settings.value
                 endif
               -%}
-              <div class="cm-spot__fact" {{ block.shopify_attributes }}>
-                <dt class="cm-small cm-muted">{{ b_label | escape }}</dt>
+              <div class="nn-specimen__fact" {{ block.shopify_attributes }}>
+                <dt>{{ b_label | escape }}</dt>
                 <dd>{{ b_value | escape }}</dd>
               </div>
             {%- endfor -%}
           </dl>
         {%- endif -%}
-        <div data-cm-swap="picker-featured" data-variant-id="{{ variant.id }}" data-variant-media="{{ variant.featured_media.id }}">
+      </div>
+      <div class="nn-specimen__form">
+        <h2 class="cm-h1 nn-specimen__title">{{ product.title | escape }}</h2>
+        {%- if section.settings.show_vendor and product.vendor != blank -%}<p class="cm-small cm-muted">{{ product.vendor | escape }}</p>{%- endif -%}
+        <div data-cm-swap="price-featured">{% render 'price', product: product, variant: variant, class: 'cm-price--large' %}</div>
+        {%- if section.settings.show_description and product.description != blank -%}
+          <p class="nn-specimen__excerpt">{{ product.description | strip_html | truncatewords: 26 }}</p>
+        {%- endif -%}
+        <div class="nn-specimen__picker" data-cm-swap="picker-featured" data-variant-id="{{ variant.id }}" data-variant-media="{{ variant.featured_media.id }}">
           {% render 'variant-picker', product: product, section_id: section.id, style: 'chips' %}
         </div>
-        <div data-cm-swap="buy-featured">
+        <div class="nn-specimen__buy" data-cm-swap="buy-featured">
           {% render 'buy-form', product: product, variant: variant, section_id: section.id, show_checkout: section.settings.show_dynamic_checkout, show_pickup: false, show_quantity: section.settings.show_quantity %}
         </div>
-        <a class="cm-button cm-button--text" href="{{ product.url }}">{{ 'products.view_details' | t }} {% render 'icon', name: 'arrow' %}</a>
+        <a class="nn-specimen__details" href="{{ product.url }}">{{ 'products.view_details' | t }}</a>
       </div>
     </cm-product>
   {%- else -%}
-    <div class="cm-wrap cm-spot__grid">
-      <div class="cm-spot__stage">
-        <span class="cm-spot__plinth" aria-hidden="true"></span>
-        <div class="cm-gallery"><div class="cm-gallery__media">{{ 'product-3' | placeholder_svg_tag: 'cm-placeholder' }}</div></div>
+    <div class="cm-wrap nn-specimen">
+      <div class="nn-specimen__plate">
+        <div class="nn-specimen__image cm-gallery"><div class="cm-gallery__media">{{ 'product-3' | placeholder_svg_tag: 'cm-placeholder' }}</div></div>
       </div>
-      <div class="cm-spot__info">
+      <div class="nn-specimen__form">
         <h2 class="cm-h1">{{ 'products.placeholder_title' | t }}</h2>
         <p class="cm-muted">{{ 'products.placeholder_help' | t }}</p>
       </div>
@@ -116,16 +116,6 @@
     { "type": "checkbox", "id": "show_description", "label": "t:labels.show_description", "default": true },
     { "type": "checkbox", "id": "show_quantity", "label": "t:labels.show_quantity", "default": true },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "t:labels.show_dynamic_checkout", "default": true },
-    {
-      "type": "select",
-      "id": "image_side",
-      "label": "t:labels.image_side",
-      "options": [
-        { "value": "start", "label": "t:options.position_start" },
-        { "value": "end", "label": "t:options.position_end" }
-      ],
-      "default": "start"
-    },
     {
       "type": "select",
       "id": "spacing",

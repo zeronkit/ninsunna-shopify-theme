@@ -1,0 +1,107 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Rolled bands: the given products grouped into one band per product type. Types with two or more products get
+  their own band; the rest share one band ("More in ..."). When nothing repeats, all products form one band.
+  Routine tip tiles (collection blocks) open the band of the product at their position.
+  Params: products, title (the collection or search name), id_prefix, blocks (optional), show_tiles, heading_tag
+{%- endcomment -%}
+{%- liquid
+  assign seen = '|'
+  assign big = ''
+  for p in products
+    assign k = p.type | strip
+    if k == blank
+      continue
+    endif
+    assign kk = '|' | append: k | append: '|'
+    if seen contains kk
+      continue
+    endif
+    assign seen = seen | append: k | append: '|'
+    assign n = products | where: 'type', k | size
+    if n > 1
+      assign big = big | append: k | append: '|'
+    endif
+  endfor
+  assign big_keys = big | split: '|'
+  assign big_marked = '|' | append: big
+
+  # Which band each routine tile opens: the band of the product at the tile's position.
+  assign tile_bands = ''
+  if show_tiles and blocks.size > 0
+    for block in blocks
+      assign at = block.settings.position | minus: 1
+      if at >= products.size
+        assign at = products.size | minus: 1
+      endif
+      assign target = products[at]
+      assign tk = target.type | strip
+      assign tkk = '|' | append: tk | append: '|'
+      unless big_marked contains tkk
+        assign tk = '~more'
+      endunless
+      assign tile_bands = tile_bands | append: '|' | append: tk | append: '=' | append: forloop.index0
+    endfor
+  endif
+  assign t_more = 'nn.bands.more' | t: title: title
+  assign band_index = 0
+-%}
+<div class="nn-bands" data-nn-bands>
+  {%- for k in big_keys -%}
+    {%- liquid
+      assign band_index = band_index | plus: 1
+      assign group = products | where: 'type', k
+      assign band_id = id_prefix | append: '-' | append: band_index
+      assign marker = '|' | append: k | append: '='
+      capture tiles
+        for block in blocks
+          assign this_marker = marker | append: forloop.index0
+          assign this_marker_end = this_marker | append: '|'
+          assign probe = tile_bands | append: '|'
+          if probe contains this_marker_end
+            echo '<li class="cm-tile-cell">'
+            render 'collection-tile', block: block
+            echo '</li>'
+          endif
+        endfor
+      endcapture
+    -%}
+    {% render 'nn-band', id: band_id, heading: k, products: group, count: group.size, first_items: tiles %}
+  {%- endfor -%}
+  {%- liquid
+    assign rest_count = 0
+    capture rest
+      for p in products
+        assign pk = '|' | append: p.type | append: '|'
+        unless big_marked contains pk
+          assign rest_count = rest_count | plus: 1
+          echo '<li>'
+          render 'product-card', product: p, sizes: '(min-width: 990px) 26vw, (min-width: 750px) 40vw, 66vw'
+          echo '</li>'
+        endunless
+      endfor
+    endcapture
+  -%}
+  {%- if rest_count > 0 -%}
+    {%- liquid
+      assign band_index = band_index | plus: 1
+      assign band_id = id_prefix | append: '-' | append: band_index
+      assign rest_heading = t_more
+      if big_keys.size == 0
+        assign rest_heading = title
+      endif
+      capture tiles
+        for block in blocks
+          assign this_marker_end = '|~more=' | append: forloop.index0 | append: '|'
+          assign probe = tile_bands | append: '|'
+          if probe contains this_marker_end
+            echo '<li class="cm-tile-cell">'
+            render 'collection-tile', block: block
+            echo '</li>'
+          endif
+        endfor
+      endcapture
+    -%}
+    {% render 'nn-band', id: band_id, heading: rest_heading, items: rest, count: rest_count, first_items: tiles, class: 'nn-pband--rest' %}
+  {%- endif -%}
+</div>

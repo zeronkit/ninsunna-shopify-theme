@@ -2,18 +2,44 @@
 {%- comment -%}
   Rendered by /search/suggest?section_id=predictive-search. Results are grouped:
   suggestions, products, collections, pages and articles. Every result is a listbox option.
+  Products are a sideways roll of square impressions that ends with "See all results"; Up and Down move through
+  every option and bring the chosen one into view. The step buttons scroll the roll for pointer users.
 {%- endcomment -%}
-{%- if predictive_search.performed -%}
-  {%- assign res = predictive_search.resources -%}
+{%- liquid
+  # Shopify's suggest endpoint refuses some languages (Arabic: "Unsupported buyer locale"). search.js then asks the
+  # search page for this same section, and the results are built from the search object instead.
+  assign none = '' | split: ','
+  assign ps_on = false
+  assign terms = ''
+  if predictive_search.performed
+    assign ps_on = true
+    assign terms = terms
+    assign r_queries = predictive_search.resources.queries
+    assign r_products = predictive_search.resources.products
+    assign r_collections = predictive_search.resources.collections
+    assign r_pages = predictive_search.resources.pages
+    assign r_articles = predictive_search.resources.articles
+  elsif search.performed
+    assign ps_on = true
+    assign terms = search.terms
+    assign r_queries = none
+    assign r_collections = none
+    assign r_products = search.results | where: 'object_type', 'product'
+    assign r_pages = search.results | where: 'object_type', 'page'
+    assign r_articles = search.results | where: 'object_type', 'article'
+  endif
+-%}
+{%- if ps_on -%}
+  {%- assign products_label = 'search.tab_products' | t -%}
   <div class="cm-predictive__inner" data-cm-predictive-content>
-    {%- assign total = res.products.size | plus: res.collections.size | plus: res.pages.size | plus: res.articles.size | plus: res.queries.size -%}
+    {%- assign total = r_products.size | plus: r_collections.size | plus: r_pages.size | plus: r_articles.size | plus: r_queries.size -%}
     {%- if total > 0 -%}
       <ul class="cm-predictive__list" role="listbox" aria-label="{{ 'search.suggestions' | t }}">
-        {%- if res.queries.size > 0 -%}
+        {%- if r_queries.size > 0 -%}
           <li class="cm-predictive__group" role="presentation">
             <p class="cm-predictive__heading" id="cm-ps-h-q" aria-hidden="true">{{ 'search.suggestions' | t }}</p>
             <ul role="group" aria-labelledby="cm-ps-h-q">
-              {%- for query in res.queries -%}
+              {%- for query in r_queries -%}
                 <li role="option" id="cm-ps-q-{{ forloop.index }}" aria-selected="false" class="cm-predictive__query">
                   <a href="{{ query.url }}" tabindex="-1">{% render 'icon', name: 'search' %} {{ query.styled_text }}</a>
                 </li>
@@ -21,31 +47,39 @@
             </ul>
           </li>
         {%- endif -%}
-        {%- if res.products.size > 0 -%}
+        {%- if r_products.size > 0 -%}
+          {%- comment -%} Products roll sideways as square impressions; "See all results" is the last impression. {%- endcomment -%}
           <li class="cm-predictive__group cm-predictive__group--products" role="presentation">
             <p class="cm-predictive__heading" id="cm-ps-h-p" aria-hidden="true">{{ 'search.tab_products' | t }}</p>
-            <ul role="group" aria-labelledby="cm-ps-h-p">
-              {%- for product in res.products limit: 6 -%}
+            <ul role="group" aria-labelledby="cm-ps-h-p" class="nn-find__roll" data-nn-find-roll>
+              {%- for product in r_products limit: 6 -%}
                 <li role="option" id="cm-ps-p-{{ forloop.index }}" aria-selected="false" class="cm-predictive__product">
-                  <a href="{{ product.url }}" tabindex="-1">
-                    {%- if product.featured_media -%}
-                      {% render 'image', image: product.featured_media.preview_image, sizes: '64px', max: 160, alt: '' %}
-                    {%- endif -%}
-                    <span>
-                      <span class="cm-predictive__title">{{ product.title | escape }}</span>
-                      {% render 'price', product: product %}
+                  <a href="{{ product.url }}" tabindex="-1" class="nn-imp">
+                    <span class="nn-imp__media">
+                      {%- if product.featured_media -%}
+                        {% render 'image', image: product.featured_media.preview_image, sizes: '(min-width: 990px) 180px, 40vw', max: 480, alt: '' %}
+                      {%- else -%}
+                        <span class="nn-imp__blank"></span>
+                      {%- endif -%}
                     </span>
+                    <span class="nn-imp__name cm-predictive__title">{{ product.title | escape }}</span>
+                    <span class="nn-imp__sub nn-imp__sub--price">{% render 'price', product: product %}</span>
                   </a>
                 </li>
               {%- endfor -%}
+              <li role="option" id="cm-ps-all" aria-selected="false" class="cm-predictive__all cm-predictive__all--roll">
+                <a href="{{ routes.search_url }}?q={{ terms | url_encode }}&amp;options%5Bprefix%5D=last" tabindex="-1" class="nn-imp nn-imp--all">
+                  <span class="nn-imp__media nn-imp__media--all"><span class="nn-imp__allword">{{ 'search.view_all' | t: terms: terms }}</span>{% render 'icon', name: 'arrow' %}</span>
+                </a>
+              </li>
             </ul>
           </li>
         {%- endif -%}
-        {%- if res.collections.size > 0 -%}
+        {%- if r_collections.size > 0 -%}
           <li class="cm-predictive__group" role="presentation">
             <p class="cm-predictive__heading" id="cm-ps-h-c" aria-hidden="true">{{ 'header.collections' | t }}</p>
             <ul role="group" aria-labelledby="cm-ps-h-c">
-              {%- for collection in res.collections -%}
+              {%- for collection in r_collections -%}
                 <li role="option" id="cm-ps-c-{{ forloop.index }}" aria-selected="false">
                   <a href="{{ collection.url }}" tabindex="-1">{{ collection.title | escape }}</a>
                 </li>
@@ -53,11 +87,11 @@
             </ul>
           </li>
         {%- endif -%}
-        {%- if res.pages.size > 0 -%}
+        {%- if r_pages.size > 0 -%}
           <li class="cm-predictive__group" role="presentation">
             <p class="cm-predictive__heading" id="cm-ps-h-pg" aria-hidden="true">{{ 'search.tab_pages' | t }}</p>
             <ul role="group" aria-labelledby="cm-ps-h-pg">
-              {%- for page in res.pages -%}
+              {%- for page in r_pages -%}
                 <li role="option" id="cm-ps-pg-{{ forloop.index }}" aria-selected="false">
                   <a href="{{ page.url }}" tabindex="-1">{{ page.title | escape }}</a>
                 </li>
@@ -65,11 +99,11 @@
             </ul>
           </li>
         {%- endif -%}
-        {%- if res.articles.size > 0 -%}
+        {%- if r_articles.size > 0 -%}
           <li class="cm-predictive__group" role="presentation">
             <p class="cm-predictive__heading" id="cm-ps-h-a" aria-hidden="true">{{ 'search.tab_articles' | t }}</p>
             <ul role="group" aria-labelledby="cm-ps-h-a">
-              {%- for article in res.articles -%}
+              {%- for article in r_articles -%}
                 <li role="option" id="cm-ps-a-{{ forloop.index }}" aria-selected="false">
                   <a href="{{ article.url }}" tabindex="-1">{{ article.title | escape }}</a>
                 </li>
@@ -77,16 +111,24 @@
             </ul>
           </li>
         {%- endif -%}
+        {%- if r_products.size == 0 -%}
         <li class="cm-predictive__group" role="presentation">
           <ul role="group">
             <li role="option" id="cm-ps-all" aria-selected="false" class="cm-predictive__all">
-              <a href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&amp;options%5Bprefix%5D=last" tabindex="-1">{{ 'search.view_all' | t: terms: predictive_search.terms }} {% render 'icon', name: 'arrow' %}</a>
+              <a href="{{ routes.search_url }}?q={{ terms | url_encode }}&amp;options%5Bprefix%5D=last" tabindex="-1">{{ 'search.view_all' | t: terms: terms }} {% render 'icon', name: 'arrow' %}</a>
             </li>
           </ul>
         </li>
+        {%- endif -%}
       </ul>
+      {%- if r_products.size > 1 -%}
+        <div class="nn-find__steps">
+          <button type="button" class="cm-slider__button" data-nn-find-step="-1" aria-label="{{ 'general.slider.previous' | t: label: products_label }}" tabindex="-1">{% render 'icon', name: 'back' %}</button>
+          <button type="button" class="cm-slider__button" data-nn-find-step="1" aria-label="{{ 'general.slider.next' | t: label: products_label }}" tabindex="-1">{% render 'icon', name: 'chevron' %}</button>
+        </div>
+      {%- endif -%}
     {%- else -%}
-      <p class="cm-predictive__empty">{{ 'search.no_results_title' | t: terms: predictive_search.terms }} {{ 'search.no_results_hint' | t }}</p>
+      <p class="cm-predictive__empty">{{ 'search.no_results_title' | t: terms: terms }} {{ 'search.no_results_hint' | t }}</p>
     {%- endif -%}
     <p class="cm-visually-hidden" data-cm-predictive-status>{{ 'search.results_count' | t: count: total }}</p>
   </div>

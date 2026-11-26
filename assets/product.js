@@ -17,6 +17,7 @@ class CmProduct extends HTMLElement {
     });
     this.setupModels();
     this.setupThumbs();
+    this.setupStrip();
     this.addEventListener('click', (event) => {
       const thumb = event.target.closest('[data-cm-thumb]');
       if (thumb) this.showMedia(thumb.dataset.cmThumb);
@@ -96,7 +97,41 @@ class CmProduct extends HTMLElement {
     });
     const sheet = frames[0].parentElement;
     if (sheet.scrollWidth > sheet.clientWidth + 1) sheet.scrollTo({ left: 0, behavior: 'auto' });
+    this.updateStrip?.();
     this.syncThumbs();
+  }
+
+  /* The impression strip: the counter, the caption and the dots follow the image at the reading start. */
+  setupStrip() {
+    const sheet = this.querySelector('.cm-gallery--strip .cm-gallery__sheet');
+    if (!sheet || !this.querySelector('[data-nn-gallery-status]')) return;
+    sheet.addEventListener('scroll', () => {
+      window.cancelAnimationFrame(this.stripFrame);
+      this.stripFrame = window.requestAnimationFrame(() => this.updateStrip());
+    }, { passive: true });
+    this.updateStrip();
+  }
+
+  updateStrip() {
+    const sheet = this.querySelector('.cm-gallery--strip .cm-gallery__sheet');
+    const status = this.querySelector('[data-nn-gallery-status]');
+    if (!sheet || !status) return;
+    const frames = [...sheet.querySelectorAll('.cm-gallery__frame[data-media-id]:not([hidden])')];
+    if (!frames.length) return;
+    const width = Math.max(frames[0].getBoundingClientRect().width, 1);
+    const index = Math.min(frames.length - 1, Math.round(Math.abs(sheet.scrollLeft) / width));
+    status.hidden = frames.length < 2;
+    const count = status.querySelector('[data-nn-gallery-count]');
+    if (count) count.textContent = `${index + 1} / ${frames.length}`;
+    const caption = status.querySelector('[data-nn-gallery-caption]');
+    if (caption) caption.textContent = frames[index].dataset.caption || '';
+    const dots = status.querySelector('[data-nn-gallery-dots]');
+    if (dots) {
+      if (dots.children.length !== frames.length) {
+        dots.replaceChildren(...frames.map(() => Object.assign(document.createElement('span'), { className: 'nn-strip-status__dot' })));
+      }
+      [...dots.children].forEach((dot, i) => dot.classList.toggle('is-on', i === index));
+    }
   }
 
   /* Round thumbnails follow the frame in view. */

@@ -26,9 +26,24 @@ const defineOnce = (name, constructor) => {
 /* ---------- Dialogs: navigator, search, drawers, size guide ---------- */
 let lastOpener = null;
 
+// The bag card opens level with the Bag button of the rail (desktop): its foot lines up with the button.
+const anchorBag = (dialog) => {
+  if (!dialog?.classList.contains('nn-bagcard')) return;
+  const bag = [...document.querySelectorAll('[data-nn-bag]')].find((el) => el.offsetParent);
+  const wide = window.matchMedia('(min-width: 990px)').matches;
+  if (!bag || !wide) {
+    dialog.style.removeProperty('--nn-bag-bottom');
+    return;
+  }
+  const rect = bag.getBoundingClientRect();
+  dialog.style.setProperty('--nn-bag-bottom', `${Math.max(12, Math.round(window.innerHeight - rect.bottom))}px`);
+};
+window.addEventListener('resize', () => anchorBag(document.querySelector('dialog.nn-bagcard[open]')));
+
 const openDialog = (dialog, opener) => {
   if (!dialog || dialog.open) return;
   lastOpener = opener || document.activeElement;
+  anchorBag(dialog);
   dialog.showModal();
   dialog.dispatchEvent(new CustomEvent('cm:open', { detail: { opener } }));
 };

@@ -1,0 +1,35 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  A roll: one strip of impressions that scrolls sideways, like a seal rolled over clay. The strip is a labelled,
+  focusable scroll region (arrow keys scroll it), with previous and next buttons that appear when it overflows.
+  It never moves by itself. In right to left languages it starts on the right and the buttons mirror.
+  Params: id, label, items (rendered <li> elements), heading (optional rendered heading), count (optional text),
+          all_url and all_text (optional "View all" link), all_item (true: the link is the last impression of the strip
+          instead of a link in the bar), size (menu, band, mini...), class
+{%- endcomment -%}
+<cm-slider class="nn-strip nn-strip--{{ size | default: 'band' }}{% if class != blank %} {{ class }}{% endif %}" id="{{ id }}">
+  <div class="nn-strip__bar">
+    {%- if heading != blank -%}<div class="nn-strip__heading">{{ heading }}</div>{%- endif -%}
+    {%- if count != blank -%}<span class="nn-strip__count">{{ count }}</span>{%- endif -%}
+    {%- if all_text == blank -%}{%- assign all_text = 'header.view_all_plain' | t -%}{%- endif -%}
+    {%- if all_url != blank and all_item != true -%}
+      {%- if all_text == blank -%}{%- assign all_text = 'header.view_all_plain' | t -%}{%- endif -%}
+      <a class="nn-strip__all" href="{{ all_url }}">{{ all_text }}<span class="cm-visually-hidden">: {{ label | strip_html | escape }}</span></a>
+    {%- endif -%}
+    {%- assign control_label = label | strip_html -%}
+    {% render 'slider-controls', label: control_label %}
+  </div>
+  <div class="nn-strip__track" data-cm-slider-track role="region" tabindex="0" aria-label="{{ label | strip_html | escape }}">
+    <ul class="nn-strip__list" role="list">
+      {{- items -}}
+      {%- if all_url != blank and all_item -%}
+        <li class="nn-strip__end">
+          <a class="nn-imp nn-imp--all" href="{{ all_url }}">
+            <span class="nn-imp__media nn-imp__media--all"><span class="nn-imp__allword">{{ all_text }}</span>{% render 'icon', name: 'arrow' %}</span>
+            <span class="nn-imp__name">{{ label | strip_html | escape }}</span>
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </div>
+</cm-slider>

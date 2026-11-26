@@ -473,7 +473,8 @@
       "k_3_text": "No spam, ever"
     },
     "main_list_collections": {
-      "heading": "Shop by ritual"
+      "heading": "Shop by ritual",
+      "index": "All collections"
     },
     "contact_form": {
       "heading": "Write to us",
@@ -490,7 +491,8 @@
       "topic_placeholder": "Choose a topic",
       "order_label": "Order number",
       "order_placeholder": "#1001",
-      "message_label": "Message"
+      "message_label": "Message",
+      "info_reply": "We reply within one working day"
     },
     "main_product": {
       "band_heading": "Know your formula",
@@ -513,7 +515,14 @@
     },
     "main_search": {
       "concerns": "Dryness, Dullness, Blemishes, Sensitive skin, Frizz, Fine lines",
-      "concern_queries": "Dryness, Dullness, Blemishes, Sensitive skin, Frizz, Fine lines"
+      "concern_queries": "Dryness, Dullness, Blemishes, Sensitive skin, Frizz, Fine lines",
+      "new_on_shelf": "New on the shelf",
+      "nothing": "Nothing pressed for “{{ terms }}”. Try another word, or start from these.",
+      "reading": "Articles and pages",
+      "found": {
+        "one": "{{ count }} result",
+        "other": "{{ count }} results"
+      }
     },
     "delivery": {
       "free_over_html": "Free standard delivery on orders of {{ amount }} or more.",
@@ -537,6 +546,35 @@
     },
     "contact": {
       "write_to_us": "Write to us"
+    },
+    "rail": {
+      "tools": "Shop tools",
+      "account": "Account"
+    },
+    "menu": {
+      "concerns": "By skin type"
+    },
+    "skin_tags": {
+      "dry": "Dry",
+      "oily": "Oily",
+      "sensitive": "Sensitive",
+      "combination": "Combination",
+      "normal": "Normal",
+      "mature": "Mature",
+      "dull": "Dull"
+    },
+    "bands": {
+      "more": "More in {{ title }}",
+      "list_view": "List view",
+      "concerns": "By skin type"
+    },
+    "about": {
+      "roll_label": "Pictures from the studio"
+    },
+    "faq": {
+      "topics_label": "Topics",
+      "topic_products_label": "Products and care",
+      "topic_orders_label": "Orders and delivery"
     }
   }
 }

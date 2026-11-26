@@ -6,8 +6,10 @@
   endif
 -%}
 {%- comment -%}
-  Collection: a ledger head (image beside the text, centred panel or minimal), a row of concern chips,
-  the toolbar and filter drawer, and a product grid that can hold routine tip tiles on page one.
+  Collection, "rolled bands": a compact head line (title on the start side; count and a small square impression of
+  the collection on the end side), a bar that stays under the top of the window with the skin type pills, Sort, Filter
+  and on phones a List view switch, then the products of the page grouped into bands, one per product type,
+  each band a sideways roll. Routine tip tiles open a band. "Show more" adds the next page's bands.
 {%- endcomment -%}
 {{ 'pages.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -17,109 +19,85 @@
   if section.settings.show_per_page and chosen >= 8 and chosen <= 48
     assign per_page = chosen
   endif
-
-  assign banner = section.settings.banner_style
-  assign banner_image = nil
-  if section.settings.show_image and banner != 'minimal'
-    assign banner_image = collection.image
-    if banner_image == blank
-      assign banner_image = collection.products.first.featured_media.preview_image
+  assign head_image = nil
+  if section.settings.show_image
+    assign head_image = collection.image
+    if head_image == blank
+      assign head_image = collection.products.first.featured_media.preview_image
     endif
   endif
+  assign quick_heading = t_quick_links_heading
+  if quick_heading == blank
+    assign quick_heading = 'nn.bands.concerns' | t
+  endif
 -%}
-<section class="cm-section cm-collection color-{{ section.settings.color_scheme }}">
+<section class="cm-section nn-collection color-{{ section.settings.color_scheme }}">
   <div class="cm-wrap">
-    <header class="cm-cbanner cm-cbanner--{{ banner }}{% if banner_image %} cm-cbanner--has-image{% endif %} color-{{ section.settings.banner_scheme }}">
-      <div class="cm-cbanner__text">
-        <p class="cm-eyebrow">
-          {%- if section.settings.eyebrow != blank -%}
-            {{ section.settings.eyebrow | escape }}
-          {%- else -%}
-            {{ 'collections.product_count' | t: count: collection.products_count }}
-          {%- endif -%}
-        </p>
-        <h1 class="cm-h1">{{ collection.title | escape }}</h1>
+    <header class="nn-chead">
+      <div class="nn-chead__text">
+        <h1 class="cm-h1 nn-chead__title">{{ collection.title | escape }}</h1>
         {%- if section.settings.show_description and collection.description != blank -%}
-          <div class="cm-rte cm-cbanner__desc">{{ collection.description }}</div>
+          <div class="cm-rte nn-chead__desc">{{ collection.description }}</div>
         {%- endif -%}
       </div>
-      {%- if banner_image -%}
-        <div class="cm-cbanner__media">
-          {% render 'image', image: banner_image, sizes: '(min-width: 750px) 36vw, 80vw', max: 1400, eager: true, fallback: collection.title %}
-        </div>
-      {%- endif -%}
-    </header>
-
-    {%- if section.settings.show_quick_links -%}
-      {%- liquid
-        assign quick_menu = section.settings.quick_links
-        assign quick_heading = t_quick_links_heading
-        if quick_heading == blank
-          assign quick_heading = 'collections.quick_links' | t
-        endif
-      -%}
-      {%- capture quick_items -%}
-        {%- if quick_menu.links.size > 0 -%}
-          {%- for link in quick_menu.links -%}
-            <li><a class="cm-concern{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
-          {%- endfor -%}
-        {%- else -%}
-          {%- assign quick_count = 0 -%}
-          {%- for c in collections limit: 30 -%}
-            {%- if quick_count < 8 and c.handle != collection.handle and c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0 -%}
-              {%- assign quick_count = quick_count | plus: 1 -%}
-              <li><a class="cm-concern" href="{{ c.url }}">{{ c.title | escape }}</a></li>
-            {%- endif -%}
-          {%- endfor -%}
+      <div class="nn-chead__end">
+        <p class="nn-chead__count">
+          {%- if section.settings.eyebrow != blank -%}{{ section.settings.eyebrow | escape }}{%- else -%}{{ 'collections.product_count' | t: count: collection.products_count }}{%- endif -%}
+        </p>
+        {%- if head_image -%}
+          <div class="nn-chead__seal">{% render 'image', image: head_image, sizes: '120px', max: 360, eager: true, fallback: collection.title %}</div>
         {%- endif -%}
-      {%- endcapture -%}
-      {%- if quick_items != blank -%}
-        <nav class="cm-concerns" aria-labelledby="Concerns-{{ section.id }}">
-          <h2 class="cm-concerns__label" id="Concerns-{{ section.id }}">{{ quick_heading | escape }}</h2>
-          <ul class="cm-concerns__list" role="list">{{ quick_items }}</ul>
-        </nav>
-      {%- endif -%}
-    {%- endif -%}
+      </div>
+    </header>
+  </div>
 
-    {%- paginate collection.products by per_page -%}
-      <cm-facets class="cm-facets" data-section-id="{{ section.id }}">
-        {%- assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by -%}
-        {% render 'facets',
-          filters: collection.filters,
-          sort_options: collection.sort_options,
-          sort_by: collection.sort_by,
-          default_sort: collection.default_sort_by,
-          count: collection.products_count,
-          section_id: section.id,
-          clear_url: clear_url,
-          enable_filtering: section.settings.enable_filtering,
-          enable_sorting: section.settings.enable_sorting,
-          show_colour_bar: section.settings.show_colour_bar,
-          scheme: section.settings.color_scheme,
-          show_per_page: section.settings.show_per_page,
-          per_page: per_page
-        %}
+  {%- paginate collection.products by per_page -%}
+    <cm-facets class="cm-facets nn-bandpage" data-section-id="{{ section.id }}">
+      <div class="nn-cbar">
+        <div class="cm-wrap nn-cbar__inner">
+          {%- if section.settings.show_quick_links -%}
+            {%- capture quick_items -%}
+              {% render 'nn-concerns', menu: section.settings.quick_links, prefix: 'skin:', base_url: collection.url, source_tags: collection.all_tags, link_class: 'nn-cbar__pill' %}
+            {%- endcapture -%}
+            {%- if quick_items != blank -%}
+              <nav class="nn-cbar__concerns" aria-labelledby="Concerns-{{ section.id }}">
+                <h2 class="cm-visually-hidden" id="Concerns-{{ section.id }}">{{ quick_heading | escape }}</h2>
+                <ul class="nn-cbar__pills" role="list">
+                  {%- if current_tags.size > 0 -%}
+                    <li><a class="nn-cbar__pill nn-cbar__pill--all" href="{{ collection.url }}">{{ 'header.view_all_plain' | t }}</a></li>
+                  {%- endif -%}
+                  {{ quick_items }}
+                </ul>
+              </nav>
+            {%- endif -%}
+          {%- endif -%}
+          {%- assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by -%}
+          {% render 'facets',
+            filters: collection.filters,
+            sort_options: collection.sort_options,
+            sort_by: collection.sort_by,
+            default_sort: collection.default_sort_by,
+            count: collection.products_count,
+            section_id: section.id,
+            clear_url: clear_url,
+            enable_filtering: section.settings.enable_filtering,
+            enable_sorting: section.settings.enable_sorting,
+            show_colour_bar: section.settings.show_colour_bar,
+            scheme: section.settings.color_scheme,
+            show_per_page: section.settings.show_per_page,
+            per_page: per_page
+          %}
+          <button type="button" class="nn-cbar__listview" aria-pressed="false" data-nn-listview>{{ 'nn.bands.list_view' | t }}</button>
+        </div>
+      </div>
 
+      <div class="cm-wrap">
         <div class="cm-facets__results" data-cm-results>
           {%- if collection.products.size > 0 -%}
-            <ul class="cm-grid cm-grid--{{ section.settings.columns }} cm-grid--m{{ section.settings.columns_mobile }}" role="list">
-              {%- for product in collection.products -%}
-                {%- liquid
-                  assign eager = false
-                  if forloop.index <= 2
-                    assign eager = true
-                  endif
-                -%}
-                {%- if paginate.current_page == 1 -%}
-                  {%- for block in section.blocks -%}
-                    {%- if block.settings.position == forloop.parentloop.index -%}
-                      <li class="cm-tile-cell">{% render 'collection-tile', block: block %}</li>
-                    {%- endif -%}
-                  {%- endfor -%}
-                {%- endif -%}
-                <li>{% render 'product-card', product: product, eager: eager %}</li>
-              {%- endfor -%}
-            </ul>
+            {%- assign show_tiles = false -%}
+            {%- if paginate.current_page == 1 -%}{%- assign show_tiles = true -%}{%- endif -%}
+            {%- assign band_prefix = 'Band-' | append: section.id | append: '-' | append: paginate.current_page -%}
+            {% render 'nn-bands', products: collection.products, title: collection.title, id_prefix: band_prefix, blocks: section.blocks, show_tiles: show_tiles %}
           {%- else -%}
             <div class="cm-empty cm-empty--soft">
               <p class="cm-h4">{{ 'collections.empty' | t }}</p>
@@ -130,9 +108,9 @@
           {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
           {% render 'pagination', paginate: paginate, style: section.settings.pagination_style, shown: shown %}
         </div>
-      </cm-facets>
-    {%- endpaginate -%}
-  </div>
+      </div>
+    </cm-facets>
+  {%- endpaginate -%}
 </section>
 
 {% schema %}
@@ -142,21 +120,9 @@
   "enabled_on": { "templates": ["collection"] },
   "settings": [
     { "type": "header", "content": "t:labels.collection_banner" },
-    {
-      "type": "select",
-      "id": "banner_style",
-      "label": "t:labels.banner_style",
-      "options": [
-        { "value": "arch", "label": "t:options.banner_window" },
-        { "value": "panel", "label": "t:options.banner_panel" },
-        { "value": "minimal", "label": "t:options.banner_minimal" }
-      ],
-      "default": "arch"
-    },
     { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "info": "t:info.collection_eyebrow" },
     { "type": "checkbox", "id": "show_description", "label": "t:labels.show_description", "default": true },
     { "type": "checkbox", "id": "show_image", "label": "t:labels.show_collection_image", "default": true, "info": "t:info.collection_banner_image" },
-    { "type": "color_scheme", "id": "banner_scheme", "label": "t:labels.banner_scheme", "default": "scheme-3" },
     { "type": "header", "content": "t:labels.concern_links" },
     { "type": "checkbox", "id": "show_quick_links", "label": "t:labels.show_concern_links", "default": true },
     { "type": "text", "id": "quick_links_heading", "label": "t:labels.heading" },
@@ -175,17 +141,6 @@
       "default": "load_more"
     },
     { "type": "checkbox", "id": "show_per_page", "label": "t:labels.show_per_page", "default": true, "info": "t:info.show_per_page" },
-    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
-    {
-      "type": "select",
-      "id": "columns_mobile",
-      "label": "t:labels.columns_mobile",
-      "options": [
-        { "value": "1", "label": "1" },
-        { "value": "2", "label": "2" }
-      ],
-      "default": "2"
-    },
     { "type": "checkbox", "id": "enable_filtering", "label": "t:labels.enable_filtering", "default": true, "info": "t:info.filters" },
     { "type": "checkbox", "id": "show_colour_bar", "label": "t:labels.show_shade_bar", "default": true, "info": "t:info.colour_bar" },
     { "type": "checkbox", "id": "enable_sorting", "label": "t:labels.enable_sorting", "default": true },

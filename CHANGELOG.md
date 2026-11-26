@@ -6,6 +6,30 @@ Changes to the Ninsunna Shopify theme by ZeronKit. English first, Arabic below.
 
 Four store reviews of sister themes found the same weak spots again and again, because the themes share a base. This release checks each of those points in Ninsunna at 1440, 820 and 390 pixels, in English and Arabic, and fixes the ones that were really there. The Seal Roll look (kohl and alabaster, Marcellus and Karla, the seal rail header and the ledger footer) is unchanged. No section, block or setting was removed or renamed.
 
+### Changed: page layouts
+
+The store's pages were laid out like the other ZeronKit stores (one header bar, a list and tile menu, title band, toolbar and card grid, gallery beside the buy box, a side summary box). Every page now follows Ninsunna's own idea, the cylinder seal: things run in long rolls and bands. Every roll scrolls with the keyboard (a labelled scroll region) and has previous and next buttons, never moves by itself, and starts on the right in Arabic.
+
+- **Header:** a fixed rail on the start edge with the shop name pressed vertically into a kohl seal, a frieze, Shop, Search, Account and Bag stacked with short captions, and the languages at its foot. Phones and tablets: a slim name bar and a floating capsule at the bottom of the screen with Shop, Search and Bag. The `Seal on its side` header layout is the new default (`Header > Layout`).
+- **Menu:** a band that unrolls from the top: the top level items as tabs divided by frieze marks, the chosen tab as one strip of square impressions (collections, products or articles) ending in a View all impression, and skin type pills under it. A sheet from the capsule on phones.
+- **Search sheet:** two columns hanging from the rail: the field, suggestions and popular searches on one side, the products as a roll ending in See all results on the other (the newest products before typing).
+- **Collection:** no banner; a compact head line, a bar that stays at the top of the window with the skin type pills, Sort, Filter and on phones a List view switch, and the products grouped into bands by product type, each band a sideways roll.
+- **Search results:** the field pressed into a frieze band with the type tabs as pills on its lower edge, products as bands, articles and pages as a ruled list; an empty search shows one line, the popular searches and a New on the shelf roll.
+- **Product:** all images in one strip of square frames across the top, then the name and story on one side and a buy tray that stays in view on the other. You may also like is one band. New option `Gallery layout > Impression strip` (default).
+- **Cart drawer:** a 400px card that opens from the rail's Bag, with a short roll of suggestions; a sheet from the capsule on phones.
+- **Cart page:** a single centred receipt column with the subtotal and Checkout in it, and a band of suggestions under it.
+- **Home:** the hero is an image band with the title under it, On the counter is a fixed tray (one large and four small products), the spotlight shows the product as a specimen with its facts at the corners, and Join the list is a seal with the perks on a curved line.
+- **Collections list:** one strip of tall impressions (the first twice as wide) with a ruled list of every collection under it; stacked bands on phones.
+- **Contact:** one centred column with the facts as pills and the topic as pill buttons; the side card is gone. New setting `Reply time line`.
+- **404:** everything in one square card, the collections as one line of pills under it.
+- **Password page:** a seal band with the shop name across the middle of the window, the message above it and the two forms side by side under it.
+
+### Added: templates
+
+- **`page.about`** (section `About with image roll`): the text beside a vertical roll of square images that stays in view.
+- **`page.faq`** (section `Question cards`): every h3 in the page text becomes a square card that opens to the full row; topic blocks add pills that jump to a question.
+- **Header settings `Concern links in the menu` and `Concern tag prefix`**: the skin type pills in the menu come from product tags such as `skin:Dry`, or from a menu you choose.
+
 ### Added
 
 - **Free delivery tally in the cart drawer and the cart page.** A line such as "Add $36 more for free standard delivery on United States orders", with a progress rule where the frieze rolls towards a small square seal, which is pressed in once the order qualifies ("Your United States order gets free standard delivery"). Gift cards do not count towards the amount.
@@ -41,6 +65,10 @@ Four store reviews of sister themes found the same weak spots again and again, b
 - Arabic product descriptions repeated "How to use" and "Key ingredients" in the product label although the formula band below already shows them. Arabic headings are now recognised too, so the label stays as short as in English.
 - Arabic shade names (for example "فانيليا" or "لوزي") showed a letter instead of their colour swatch. Arabic colour and shade words are now known to the swatch list.
 - On tablets the four "Complete your routine" products sit on one row instead of three and one.
+- Arabic search suggestions never appeared: Shopify refuses the Arabic language on its suggestion service. The search sheet now asks the search page for the same results when that happens.
+- Arabic popular searches showed as one long pill because the Arabic list uses the Arabic comma; both commas now separate searches.
+- The shop name was a second h1 on the home page next to the hero title.
+- Footer menu links (36px) and card colour swatches (26px) were under 44px on phones.
 
 ### How to update
 
@@ -48,13 +76,38 @@ Four store reviews of sister themes found the same weak spots again and again, b
 2. Choose **Add theme > Upload zip file** and upload `ninsunna-1.1.0.zip`. It arrives unpublished.
 3. Copy your settings to the new theme: open **Customize** on both themes and repeat your choices, or copy `config/settings_data.json` and your JSON templates from the old theme's code editor.
 4. In the new theme set **Theme settings > Cart > Free delivery from** and **Free delivery countries** to match **Settings > Shipping and delivery**, and fill **Theme settings > Brand > Store contact email** if you want an address shown.
-5. Check the home page, a collection, a product with and without a sale price, the cart drawer, the cart page, search, the contact page and a policy page, in every language you sell in. Then publish.
+5. If your store has About and FAQ pages, open each page in **Online Store > Pages** and choose the template `about` or `faq`. The contact page keeps the `contact` template.
+6. Check the home page, a collection, a product with and without a sale price, the cart drawer, the cart page, search, the contact page and a policy page, in every language you sell in. Then publish.
 
 ---
 
 ## ‏1.1.0 (25 نوفمبر 2026)
 
 راجعنا أربعة متاجر لقوالب شقيقة فتكرّرت الملاحظات نفسها لأنها مبنية على أساس مشترك. في هذا الإصدار فُحصت كل ملاحظة في قالب نينسونا على عرض 1440 و820 و390 بكسل، بالعربية والإنجليزية، وأُصلح ما كان موجودًا منها فعلًا. هوية القالب (الكحل والمرمر، خطا Marcellus وKarla، شريط الختم في الرأس ودفتر التذييل) لم تتغيّر، ولم يُحذف أو يُعاد تسمية أي قسم أو كتلة أو إعداد.
+
+### تغيّر: تخطيط الصفحات
+
+كانت صفحات المتجر مرتّبة مثل متاجر ZeronKit الأخرى. صارت كل صفحة تتبع فكرة نينسونا الخاصة، الختم الأسطواني: عناصر تمتد في أشرطة ولفائف طويلة. كل شريط يُمرَّر بلوحة المفاتيح وله زرّا السابق والتالي، ولا يتحرك وحده، ويبدأ من اليمين بالعربية.
+
+- **الترويسة:** شريط ثابت على حافة البداية يحمل اسم المتجر عموديًا داخل ختم داكن، ثم إفريز، ثم تسوّق وبحث والحساب والحقيبة بعناوين قصيرة، واللغات في أسفله. على الهاتف والجهاز اللوحي: سطر رفيع للاسم وكبسولة عائمة أسفل الشاشة فيها تسوّق وبحث والحقيبة.
+- **القائمة:** شريط ينفتح من الأعلى: العناصر الرئيسية كألسنة، والقسم المختار شريط واحد من الطبعات المربعة، وتحته أزرار أنواع البشرة. لوحة من الكبسولة على الهاتف.
+- **لوحة البحث:** عمودان: الحقل والاقتراحات وعمليات البحث الشائعة في جهة، والمنتجات شريطًا ينتهي بـ "عرض كل النتائج" في الجهة الأخرى.
+- **المجموعة:** بلا لافتة كبيرة؛ سطر عنوان مختصر، وشريط ثابت أعلى النافذة فيه أنواع البشرة والترتيب والتصفية، والمنتجات مجمّعة في أشرطة حسب نوع المنتج.
+- **نتائج البحث:** الحقل داخل شريط الإفريز والألسنة على حافته السفلى، والمنتجات أشرطة، والمقالات والصفحات قائمة مسطّرة.
+- **المنتج:** كل الصور في شريط واحد من الإطارات المربعة في الأعلى، ثم الاسم والقصة في جهة وصندوق الشراء الثابت في الأخرى.
+- **درج السلة:** بطاقة بعرض 400 بكسل تنفتح من زر الحقيبة، ولوحة من الكبسولة على الهاتف.
+- **صفحة السلة:** عمود إيصال واحد في الوسط، وتحته شريط اقتراحات.
+- **الرئيسية:** شريط صورة عريض والعنوان تحته، وصينية منتجات (منتج كبير وأربعة صغيرة)، والمنتج المميز كعيّنة حولها معلوماتها، والنشرة ختم دائري تدور حوله المزايا.
+- **قائمة المجموعات:** شريط واحد من الطبعات الطويلة وتحته قائمة مسطّرة بكل المجموعات.
+- **التواصل:** عمود واحد في الوسط، والمعلومات أزرار، والموضوع أزرار اختيار.
+- **صفحة 404:** كل شيء في بطاقة مربعة واحدة، والمجموعات سطرًا تحتها.
+- **صفحة كلمة المرور:** شريط ختم باسم المتجر في وسط النافذة، والرسالة فوقه، والنموذجان جنبًا إلى جنب تحته.
+
+### أُضيف: قوالب صفحات
+
+- **`page.about`:** نص الصفحة بجانب شريط عمودي من الصور المربعة.
+- **`page.faq`:** كل عنوان h3 في نص الصفحة يصير بطاقة سؤال مربعة تنفتح بعرض الصف، مع أزرار مواضيع.
+- **إعدادا الترويسة `روابط الاهتمامات في القائمة` و`بادئة وسم الاهتمام`.**
 
 ### أُضيف
 
@@ -87,6 +140,10 @@ Four store reviews of sister themes found the same weak spots again and again, b
 - كانت أوصاف المنتجات بالعربية تكرر "طريقة الاستخدام" و"المكونات الرئيسية" رغم ظهورهما في شريط التركيبة، وصارت العناوين العربية معروفة أيضًا.
 - أسماء الدرجات بالعربية (مثل "فانيليا" و"لوزي") صارت تظهر بلونها بدل حرف واحد.
 - منتجات "أكمل روتينك" الأربعة في صف واحد على الجهاز اللوحي.
+- لم تكن اقتراحات البحث تظهر بالعربية لأن خدمة الاقتراحات في Shopify لا تقبل اللغة العربية، وصارت النتائج تُجلب من صفحة البحث عندئذٍ.
+- كانت عمليات البحث الشائعة بالعربية تظهر زرًا واحدًا طويلًا بسبب الفاصلة العربية، وصارت الفاصلتان تفصلان بينها.
+- كان اسم المتجر عنوانًا رئيسيًا ثانيًا في الصفحة الرئيسية.
+- روابط قوائم التذييل وأزرار ألوان البطاقات صارت لا تقل عن 44 بكسل على الهاتف.
 
 ### طريقة التحديث
 
@@ -94,4 +151,5 @@ Four store reviews of sister themes found the same weak spots again and again, b
 2. اختر **إضافة قالب > رفع ملف zip** وارفع `ninsunna-1.1.0.zip`، ويصل غير منشور.
 3. انقل إعداداتك إلى القالب الجديد من **تخصيص**، أو انسخ `config/settings_data.json` وقوالب JSON من محرر الشيفرة في القالب القديم.
 4. اضبط **التوصيل مجاني ابتداءً من** و**دول التوصيل المجاني** لتطابق **الإعدادات > الشحن والتوصيل**، واملأ **بريد التواصل مع المتجر** إن أردت إظهار بريد.
-5. راجع الصفحة الرئيسية ومجموعة ومنتجًا بسعر مخفّض وآخر بدونه ودرج السلة وصفحة السلة والبحث وصفحة التواصل وصفحة سياسة، بكل لغة تبيع بها، ثم انشر القالب.
+5. إن كان في متجرك صفحتا "من نحن" و"الأسئلة الشائعة"، افتح كل صفحة من **المتجر الإلكتروني > الصفحات** واختر القالب `about` أو `faq`.
+6. راجع الصفحة الرئيسية ومجموعة ومنتجًا بسعر مخفّض وآخر بدونه ودرج السلة وصفحة السلة والبحث وصفحة التواصل وصفحة سياسة، بكل لغة تبيع بها، ثم انشر القالب.

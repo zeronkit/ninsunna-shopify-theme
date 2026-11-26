@@ -2,7 +2,7 @@
 {%- comment -%}
   One contact form field.
   Params: form_id, type (name | email | phone | order | topic | message | consent), id, form, label, placeholder,
-          width (half | full), required, options (topic list), consent_text, attributes
+          width (half | full), required, options (topic list), consent_text, attributes, style ('pills' shows the topic as radio pills)
 {%- endcomment -%}
 {%- liquid
   assign label_text = label
@@ -32,6 +32,24 @@
   endif
 -%}
 <div class="cm-field cm-contact__field cm-contact__field--{{ width | default: 'full' }}" {{ attributes }}>
+  {%- if type == 'topic' and style == 'pills' -%}
+    {%- comment -%} The topic as a row of pills: real radio buttons inside a fieldset. {%- endcomment -%}
+    {%- assign topics = options | split: ',' -%}
+    <fieldset class="nn-topics">
+      <legend class="cm-field__label">{{ label_text | escape }}{%- if required %} <span aria-hidden="true">*</span>{% endif -%}</legend>
+      <div class="nn-topics__row">
+        {%- for topic in topics -%}
+          {%- assign topic_text = topic | strip -%}
+          {%- if topic_text != blank -%}
+            <label class="nn-topic">
+              <input type="radio" name="contact[{{ label_text | escape }}]" value="{{ topic_text | escape }}"{% if required %} required{% endif %}>
+              <span>{{ topic_text | escape }}</span>
+            </label>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  {%- else -%}
   {%- case type -%}
     {%- when 'consent' -%}
       <label class="cm-contact__consent" for="{{ id }}">
@@ -97,4 +115,5 @@
           >
       {%- endcase -%}
   {%- endcase -%}
+  {%- endif -%}
 </div>

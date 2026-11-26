@@ -49,20 +49,21 @@
       {%- endif -%}
     {%- endcapture -%}
     {%- if items != blank -%}
-      <cm-slider class="cm-slider cm-related__panel">
-        <div class="cm-section__head cm-related__head">
-          <div>
-            {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
-            <h2 class="cm-h3">{{ t_heading | escape }}</h2>
+      {%- if is_rail -%}
+        {%- comment -%} One band: a header line and a roll of cards, like the collection bands. {%- endcomment -%}
+        {%- if t_eyebrow != blank -%}<p class="cm-eyebrow nn-related__eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        {% render 'nn-band', id: 'RelatedBand', heading: t_heading, items: items, class: 'nn-related' %}
+      {%- else -%}
+        <div class="cm-related__panel">
+          <div class="cm-section__head cm-related__head">
+            <div>
+              {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+              <h2 class="cm-h3">{{ t_heading | escape }}</h2>
+            </div>
           </div>
-          {%- if is_rail -%}
-            <div class="cm-section__actions">{% render 'slider-controls', label: t_heading %}</div>
-          {%- endif -%}
+          <ul class="cm-grid cm-grid--{{ section.settings.columns }} cm-grid--m2" role="list">{{ items }}</ul>
         </div>
-        <ul class="cm-grid cm-grid--{{ section.settings.columns }} cm-grid--m2{% if is_rail %} cm-grid--rail{% endif %}" role="list"{% if is_rail %} data-cm-slider-track{% endif %}>
-          {{ items }}
-        </ul>
-      </cm-slider>
+      {%- endif -%}
     {%- endif -%}
   </cm-recommendations>
 </section>

@@ -14,58 +14,51 @@
   endif
 -%}
 {%- comment -%}
-  Join the list: a frieze bound panel with a square cut image, a short list of perks and the
-  shared newsletter form. Without an image it uses the first store product image.
+  Join the list, "the seal": a large circle in the middle of the page holds the title, one line of text, the email
+  field and the button; the perks run around the outside of the circle on a curved line, like the legend of a seal
+  (drawn with SVG textPath, hidden from screen readers, which read the same perks as a list).
+  Phones: the circle becomes a full width rounded panel and the perks a list under it.
 {%- endcomment -%}
 {{ 'home.css' | asset_url | stylesheet_tag }}
-{%- liquid
-  assign image = section.settings.image
-  if image == blank and section.settings.show_image
-    for candidate in collections.all.products limit: 10
-      if candidate.featured_media
-        assign image = candidate.featured_media.preview_image
-        break
-      endif
-    endfor
-  endif
-  assign form_id = 'Newsletter-' | append: section.id
--%}
-<section class="cm-section cm-join cm-home--{{ section.settings.spacing }}">
+{%- assign form_id = 'Newsletter-' | append: section.id -%}
+<section class="cm-section nn-join cm-home--{{ section.settings.spacing }}">
   <div class="cm-wrap">
-    <div class="cm-join__panel color-{{ section.settings.color_scheme }}{% if section.settings.show_image %} cm-join__panel--image{% endif %}">
-      {%- if section.settings.show_image -%}
-        <div class="cm-join__arch">
-          {%- if image != blank -%}
-            {% render 'image', image: image, sizes: '(min-width: 990px) 30vw, 60vw', max: 1200, alt: '' %}
-          {%- else -%}
-            {{ 'lifestyle-1' | placeholder_svg_tag: 'cm-placeholder' }}
-          {%- endif -%}
-        </div>
+    {%- capture perks -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign nn_bk = 'nn.home_newsletter.' | append: block.id | replace: '-', '_'
+          assign b_text = nn_bk | append: '_text' | t
+          if b_text contains 'ranslation missing'
+            assign b_text = ''
+          endif
+          if block.settings.text != blank
+            assign b_text = block.settings.text
+          endif
+        -%}
+        {%- if b_text != blank -%}{{ b_text | escape }}|{%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign perk_list = perks | split: '|' -%}
+    <div class="nn-join__seal">
+      {%- if perk_list.size > 0 -%}
+        {%- capture legend -%}{%- for perk in perk_list -%}{{ perk }} ✦ {% endfor -%}{%- endcapture -%}
+        <svg class="nn-join__legend" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+          <defs><path id="SealPath-{{ section.id }}" d="M500,500 m-462,0 a462,462 0 1,1 924,0 a462,462 0 1,1 -924,0"/></defs>
+          <text><textPath href="#SealPath-{{ section.id }}" startOffset="0">{{ legend }}{{ legend }}</textPath></text>
+        </svg>
       {%- endif -%}
-      <div class="cm-join__copy">
+      <div class="nn-join__circle color-{{ section.settings.color_scheme }}">
         {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
-        <h2 class="cm-h2">{{ t_heading | escape }}</h2>
-        {%- if t_text != blank -%}<div class="cm-rte cm-muted">{{ t_text }}</div>{%- endif -%}
-        {%- if section.blocks.size > 0 -%}
-          <ul class="cm-join__perks" role="list">
-            {%- for block in section.blocks -%}
-              {%- liquid
-                assign nn_bk = 'nn.home_newsletter.' | append: block.id | replace: '-', '_'
-                assign b_text = nn_bk | append: '_text' | t
-                if b_text contains 'ranslation missing'
-                  assign b_text = ''
-                endif
-                if block.settings.text != blank
-                  assign b_text = block.settings.text
-                endif
-              -%}
-              <li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}<span>{{ b_text | escape }}</span></li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
+        <h2 class="cm-h2 nn-join__title">{{ t_heading | escape }}</h2>
+        {%- if t_text != blank -%}<div class="cm-rte nn-join__text">{{ t_text }}</div>{%- endif -%}
         {% render 'newsletter-form', id: form_id %}
       </div>
     </div>
+    {%- if perk_list.size > 0 -%}
+      <ul class="nn-join__perks" role="list">
+        {%- for perk in perk_list -%}<li>{{ perk }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
   </div>
 </section>
 
@@ -79,8 +72,6 @@
     { "type": "text", "id": "heading", "label": "t:labels.heading" },
     { "type": "richtext", "id": "text", "label": "t:labels.text" },
     { "type": "paragraph", "content": "t:info.newsletter" },
-    { "type": "checkbox", "id": "show_image", "label": "t:labels.show_image", "default": true },
-    { "type": "image_picker", "id": "image", "label": "t:labels.image" },
     {
       "type": "select",
       "id": "spacing",

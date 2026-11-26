@@ -93,7 +93,10 @@
     "ingredients": "Ingredients",
     "how_to_use": "How to use",
     "routine": "Routine",
-    "routine_tile": "Routine tip tile"
+    "routine_tile": "Routine tip tile",
+    "nn_about": "About with image roll",
+    "nn_faq": "Question cards",
+    "nn_faq_topic": "Topic"
   },
   "labels": {
     "show_roll": "Show the rolled name band",
@@ -320,7 +323,13 @@
     "free_shipping_countries": "Free delivery countries",
     "store_contact": "Store contact",
     "store_contact_email": "Store contact email",
-    "seo_fallback_description": "Search engine description"
+    "seo_fallback_description": "Search engine description",
+    "nav_concern_menu": "Concern links in the menu",
+    "nav_concern_prefix": "Concern tag prefix",
+    "contact_reply": "Reply time line",
+    "nn_about_product_images": "Product photos when no image is added",
+    "nn_faq_topic_label": "Topic name",
+    "nn_faq_topic_first": "Number of its first question"
   },
   "info": {
     "announcement": "Keep it short: two or three messages work best.",
@@ -405,7 +414,11 @@
     "free_shipping_countries": "Country codes separated by commas, for example US or US,CA. Visitors from other countries see no free delivery message. Leave empty for every country.",
     "store_contact_email": "Shown on the contact page and in the footer. Leave empty to show no email address. The contact form always stays.",
     "seo_fallback_description": "Used when a page has no description of its own and the store has none in Online Store > Preferences. About 150 characters.",
-    "info_email": "Leave empty to use Theme settings > Brand > Store contact email. When both are empty no email line shows."
+    "info_email": "Leave empty to use Theme settings > Brand > Store contact email. When both are empty no email line shows.",
+    "nav_concern_menu": "Shown as pills under the strip. Leave empty to use product tags.",
+    "nav_concern_prefix": "Product tags that start with this text become concern pills, for example skin:Dry.",
+    "nn_about_product_images": "Add image blocks to choose your own pictures.",
+    "nn_faq": "Each h3 heading in the page text starts a question card; the text after it is the answer."
   },
   "options": {
     "body": "Body",
@@ -515,7 +528,7 @@
     "motion_off": "Off",
     "motion_subtle": "Subtle",
     "motion_expressive": "Expressive",
-    "header_side": "Side bar (desktop)",
+    "header_side": "Seal on its side (rail and bottom capsule)",
     "position_start": "Start",
     "position_center": "Centre",
     "position_end": "End",
@@ -559,6 +572,7 @@
     "banner_window": "Image beside the text",
     "banner_panel": "Soft panel",
     "banner_minimal": "Minimal",
-    "shape_wide": "Wide frame"
+    "shape_wide": "Wide frame",
+    "gallery_strip": "Impression strip (all images in one row)"
   }
 }

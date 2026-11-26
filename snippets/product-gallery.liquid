@@ -1,13 +1,15 @@
 {%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
 {%- comment -%}
   Product gallery with colour (shade) filtering, thumbnails and a lightbox.
-  Layouts: 'arch' (one arched viewer with arrows and round thumbnails), 'stack' (a single column).
+  Layouts: 'strip' (the impression strip: every image square and side by side at the same height, touching, one roll
+  across the page with previous and next buttons, a counter and the caption under it, dots on phones),
+  'arch' (one viewer with arrows and thumbnails), 'stack' (a single column).
   When colour filtering is on, only the selected colour's media are shown:
   1. media from the colour variant's featured image up to the next variant's featured image
      (works in every language, because it uses the variants, not text),
   2. otherwise media whose alt text names the colour after "in" ("Lip tint in berry", "Cushion in 2N, close-up"),
   3. otherwise everything.
-  Params: product, variant, section_id, layout ('arch' | 'stack'), colour_filter (boolean)
+  Params: product, variant, section_id, layout ('strip' | 'arch' | 'stack'), colour_filter (boolean)
 {%- endcomment -%}
 {%- liquid
   assign note_lines = product.metafields.ninsunna.media_notes.value | newline_to_br | split: '<br />'
@@ -83,7 +85,7 @@
 <div class="cm-gallery cm-gallery--{{ layout }}" data-cm-gallery data-colour-filter="{% if colour_filter and colour_index >= 0 %}true{% else %}false{% endif %}">
   {%- if product.media.size > 0 -%}
     <cm-slider class="cm-gallery__viewer">
-    <ol class="cm-gallery__sheet" role="list" aria-label="{{ 'products.media.gallery' | t }}" data-cm-slider-track>
+    <ol class="cm-gallery__sheet" role="list" aria-label="{{ 'products.media.gallery' | t }}" data-cm-slider-track{% if layout == 'strip' %} tabindex="0"{% endif %}>
       {%- for media in product.media -%}
         {%- liquid
           assign line = note_lines[forloop.index0] | strip
@@ -112,6 +114,9 @@
             assign shown = shown | plus: 1
           endif
           assign sizes = '(min-width: 990px) 50vw, 100vw'
+          if layout == 'strip'
+            assign sizes = '(min-width: 990px) 36vw, 100vw'
+          endif
           assign eager = false
           if visible and shown == 1
             assign eager = true
@@ -122,6 +127,7 @@
           data-media-id="{{ media.id }}"
           data-alt-colour="{{ alt_colour | escape }}"
           data-group="{{ group | escape }}"
+          data-caption="{{ line | escape }}"
           id="Media-{{ section_id }}-{{ media.id }}"
           {% unless visible %}hidden{% endunless %}
         >
@@ -160,8 +166,18 @@
         {%- endif -%}
       {%- endfor -%}
     </ol>
-    {%- if layout == 'arch' -%}{% render 'slider-controls', label: product.title %}{%- endif -%}
+    {%- if layout == 'arch' or layout == 'strip' -%}{% render 'slider-controls', label: product.title %}{%- endif -%}
     </cm-slider>
+    {%- if layout == 'strip' and product.media.size > 1 -%}
+      {%- comment -%} Under the strip: which image leads, its caption, and on phones a dot for each image. Decorative for screen readers: every image is in the list above. {%- endcomment -%}
+      <div class="nn-strip-status" data-nn-gallery-status aria-hidden="true">
+        <span class="nn-strip-status__count" data-nn-gallery-count>1 / {{ shown }}</span>
+        <span class="nn-strip-status__caption" data-nn-gallery-caption></span>
+        <span class="nn-strip-status__dots" data-nn-gallery-dots>
+          {%- for i in (1..shown) -%}<span class="nn-strip-status__dot{% if forloop.first %} is-on{% endif %}"></span>{%- endfor -%}
+        </span>
+      </div>
+    {%- endif -%}
     {%- if use_thumbs -%}
       <ul class="cm-gallery__thumbs" role="list" aria-label="{{ 'products.media.thumbnails' | t }}">{{ thumbs }}</ul>
     {%- endif -%}

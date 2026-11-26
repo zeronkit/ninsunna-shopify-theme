@@ -214,3 +214,62 @@
 @media (min-width: 750px) and (max-width: 989px) {
   .cm-product .cm-product__grid--arch .cm-gallery__sheet { grid-auto-columns: min(100%, calc(70vh * var(--cm-card-ratio))); gap: 0.75rem; }
 }
+
+/* ==========================================================================
+   The impression strip (round 3): all images in one strip across the page, the story beside a buy tray
+   ========================================================================== */
+.nn-pdp { display: block; }
+.nn-pdp__strip { --nn-strip-h: clamp(18rem, 29vw, 27rem); border-block: 1px solid var(--cm-text); }
+.cm-gallery--strip { display: block; position: relative; }
+.cm-gallery--strip .cm-gallery__viewer { position: relative; }
+.cm-gallery--strip .cm-gallery__sheet { display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cm-gallery--strip .cm-gallery__sheet::-webkit-scrollbar { display: none; }
+.cm-gallery--strip .cm-gallery__sheet:focus-visible { outline: 2px solid var(--cm-text); outline-offset: -3px; }
+.cm-gallery--strip .cm-gallery__frame { flex: 0 0 auto; inline-size: var(--nn-strip-h); scroll-snap-align: start; border-inline-start: 1px solid var(--cm-text); }
+.cm-gallery--strip .cm-gallery__frame:nth-child(1 of :not([hidden])) { border-inline-start: 0; }
+.cm-gallery--strip .cm-gallery__frame[hidden] { display: none; }
+.cm-gallery--strip .cm-gallery__figure { margin: 0; }
+.cm-gallery--strip .cm-gallery__media { aspect-ratio: 1; border-radius: 0; overflow: hidden; }
+.cm-gallery--strip .cm-gallery__media--image::after { inset: 0.7rem; }
+.cm-gallery--strip .cm-gallery__media img, .cm-gallery--strip .cm-gallery__media video { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cm-gallery--strip .cm-gallery__zoom { display: block; inline-size: 100%; block-size: 100%; cursor: zoom-in; }
+.cm-gallery--strip .cm-gallery__caption { display: none; }
+.cm-gallery--strip .cm-slider__controls { position: absolute; inset-block: auto -3.25rem; inset-inline: auto var(--cm-gutter); display: flex; gap: 0.3rem; pointer-events: auto; }
+.cm-gallery--strip .cm-slider__controls[hidden] { display: none; }
+.cm-gallery--strip .cm-slider__button { inline-size: 2.75rem; block-size: 2.75rem; border: 1px solid var(--cm-text); border-radius: var(--nn-cut); background: var(--cm-bg); color: var(--cm-text); }
+.cm-gallery--strip .cm-slider__button:hover:not(:disabled) { background: var(--cm-text); color: var(--cm-bg); }
+.cm-gallery--strip .cm-slider__button:disabled { opacity: 0.35; }
+.nn-strip-status { display: flex; align-items: center; gap: 1rem; min-block-size: 3.5rem; padding-inline: var(--cm-gutter) calc(var(--cm-gutter) + 6.5rem); font-size: 0.875rem; }
+.nn-strip-status[hidden] { display: none; }
+.nn-strip-status__count { font-variant-numeric: tabular-nums; font-weight: var(--cm-font-body-weight-bold); }
+.nn-strip-status__caption { color: var(--cm-muted); min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nn-strip-status__dots { display: none; }
+/* Name and story on the start side, the buy tray on the end side */
+.nn-pdp__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block-start: clamp(1.25rem, 3vw, 2.25rem); }
+.nn-pdp__head .cm-product__title { border-block-start: 0; padding-block-start: 0; }
+.nn-pdp__story { display: grid; gap: 1.5rem; align-content: start; min-inline-size: 0; }
+.nn-pdp__tray { display: grid; gap: 1.1rem; align-content: start; padding: clamp(1.1rem, 2.5vw, 1.75rem); border: 1px solid var(--cm-text); border-radius: var(--nn-cut); background: var(--cm-bg); }
+.nn-pdp__tray .cm-product__price { padding-block-end: 1rem; border-block-end: 1px solid var(--cm-line); }
+@media (min-width: 990px) {
+  .nn-pdp__body { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); grid-template-areas: "head tray" "story tray"; column-gap: clamp(2rem, 5vw, 4.5rem); row-gap: 1.5rem; align-items: start; }
+  .nn-pdp__head { grid-area: head; }
+  .nn-pdp__story { grid-area: story; }
+  .nn-pdp__tray { grid-area: tray; }
+  .nn-pdp__tray--sticky { position: sticky; inset-block-start: 1.25rem; }
+}
+@media (min-width: 750px) and (max-width: 989px) { .nn-pdp__strip { --nn-strip-h: min(62vw, 58vh); } }
+@media (max-width: 749px) {
+  .nn-pdp__strip { border-block-start: 0; }
+  .cm-gallery--strip .cm-gallery__frame { inline-size: 100%; }
+  .cm-gallery--strip .cm-slider__controls { display: none; }
+  .nn-strip-status { justify-content: space-between; padding-inline: var(--cm-gutter); min-block-size: 2.75rem; }
+  .nn-strip-status__caption { display: none; }
+  .nn-strip-status__dots { display: flex; gap: 0.4rem; }
+  .nn-strip-status__dot { inline-size: 0.5rem; block-size: 0.5rem; border: 1px solid var(--cm-text); transform: rotate(45deg); }
+  .nn-strip-status__dot.is-on { background: var(--cm-text); }
+}
+/* You may also like: one band */
+.nn-related__eyebrow { margin-block-end: 0.5rem; }
+/* The strip opens the page: no space above it */
+.cm-product.cm-section:has(> .nn-pdp) { padding-block-start: 0; }
+.nn-strip-status__count { direction: ltr; unicode-bidi: isolate; }

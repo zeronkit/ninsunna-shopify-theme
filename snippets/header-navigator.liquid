@@ -1,7 +1,12 @@
 {%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
 {%- comment -%}
-  The navigator dialog: numbered departments, collection image tiles and link groups. Mega menu on desktop, drawer on mobile.
-  Params: menu, use_auto, auto_handles, key_pages, section_id, nav_label, scheme
+  The navigator, "the roll unrolls". Desktop: a band across the top of the window with the top level items as
+  tabs divided by frieze marks; under them the chosen tab unrolls as one strip of square cut impressions that
+  scrolls sideways (prev and next buttons, keyboard scrolling), then a line of concern pills.
+  Phones and tablets: the same parts in a bottom sheet that rises from the capsule; page links become pills at the foot.
+  What a tab unrolls: its child links (collections as impressions), or the products of a collection link,
+  or the newest articles of a blog link. Links to pages are plain links beside the tabs.
+  Params: menu, use_auto, auto_handles, key_pages, section_id, nav_label, scheme, concern_menu, concern_prefix, show_account
 {%- endcomment -%}
 {%- liquid
   # Fallback blog for an empty menu: the default News blog, or a blog named Journal
@@ -9,115 +14,187 @@
   if fb_blog.articles_count == 0
     assign fb_blog = blogs.journal
   endif
+  assign t_view_all = 'header.view_all_plain' | t
 -%}
-{%- comment -%} The navigator: index of departments on the start side, image tiles and link groups beside it. {%- endcomment -%}
-<dialog class="cm-nav color-{{ scheme }}" id="Navigator" aria-labelledby="NavigatorTitle">
-  <cm-navigator class="cm-nav__inner">
-    <div class="cm-nav__head">
-      <p class="cm-nav__title" id="NavigatorTitle">{{ nav_label | escape }}</p>
-      <button type="button" class="cm-icon-button" data-cm-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
-    </div>
-    <div class="cm-nav__body">
-      <ol class="cm-nav__root" role="list">
-        {%- if use_auto -%}
-          {%- if auto_handles.size > 0 -%}
-            <li>
-              <button type="button" class="cm-nav__item" aria-expanded="false" aria-controls="Nav-{{ section_id }}-auto">
-                <span class="cm-nav__index" aria-hidden="true">01</span><span class="cm-nav__label">{{ 'header.collections' | t }}</span>{% render 'icon', name: 'chevron' %}
-              </button>
-            </li>
-          {%- endif -%}
-          {%- if fb_blog.articles_count > 0 -%}
-            <li><a class="cm-nav__item" href="{{ fb_blog.url }}"><span class="cm-nav__index" aria-hidden="true">02</span><span class="cm-nav__label">{{ fb_blog.title | escape }}</span></a></li>
-          {%- endif -%}
-          {%- for handle in key_pages -%}
-            {%- if pages[handle].title != blank -%}
-              <li><a class="cm-nav__item" href="{{ pages[handle].url }}"><span class="cm-nav__index" aria-hidden="true">0{{ forloop.index | plus: 2 }}</span><span class="cm-nav__label">{{ pages[handle].title | escape }}</span></a></li>
-            {%- endif -%}
-          {%- endfor -%}
-        {%- else -%}
-          {%- for link in menu.links -%}
-            <li>
-              {%- if link.links.size > 0 -%}
-                <button type="button" class="cm-nav__item" aria-expanded="false" aria-controls="Nav-{{ section_id }}-{{ forloop.index }}">
-                  <span class="cm-nav__index" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="cm-nav__label">{{ link.title | escape }}</span>{% render 'icon', name: 'chevron' %}
-                </button>
-              {%- else -%}
-                <a class="cm-nav__item" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
-                  <span class="cm-nav__index" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="cm-nav__label">{{ link.title | escape }}</span>
-                </a>
-              {%- endif -%}
-            </li>
-          {%- endfor -%}
-        {%- endif -%}
-      </ol>
 
-      {%- if use_auto and auto_handles.size > 0 -%}
-        <div class="cm-nav__panel" id="Nav-{{ section_id }}-auto" hidden>
-          <button type="button" class="cm-nav__back" data-cm-back>{% render 'icon', name: 'back' %} {{ 'general.back' | t }}</button>
-          <div class="cm-nav__panel-head">
-            <p class="cm-nav__panel-title">{{ 'header.collections' | t }}</p>
-            <a class="cm-button cm-button--text" href="{{ routes.collections_url }}">{{ 'header.view_all_plain' | t }} {% render 'icon', name: 'arrow' %}</a>
-          </div>
-          <ul class="cm-nav__tiles" role="list">
-            {%- for handle in auto_handles -%}
-              {%- assign c = collections[handle] -%}
-              <li>{% render 'nav-tile', url: c.url, title: c.title, collection: c, count: c.products_count %}</li>
-            {%- endfor -%}
-          </ul>
-        </div>
+{%- capture tabs -%}
+  {%- if use_auto -%}
+    {%- if auto_handles.size > 0 -%}
+      <li><button type="button" class="nn-menu__tab" aria-expanded="false" aria-controls="Nav-{{ section_id }}-auto">{{ 'header.collections' | t }}</button></li>
+    {%- endif -%}
+    {%- if fb_blog.articles_count > 0 -%}
+      <li><button type="button" class="nn-menu__tab" aria-expanded="false" aria-controls="Nav-{{ section_id }}-blog">{{ fb_blog.title | escape }}</button></li>
+    {%- endif -%}
+  {%- else -%}
+    {%- for link in menu.links -%}
+      {%- liquid
+        assign rolls = false
+        if link.links.size > 0
+          assign rolls = true
+        elsif link.type == 'collection_link' and link.object.products_count > 0
+          assign rolls = true
+        elsif link.type == 'blog_link' and link.object.articles_count > 0
+          assign rolls = true
+        endif
+      -%}
+      {%- if rolls -%}
+        <li><button type="button" class="nn-menu__tab" aria-expanded="false" aria-controls="Nav-{{ section_id }}-{{ forloop.index }}">{{ link.title | escape }}</button></li>
       {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
 
-      {%- for link in menu.links -%}
-        {%- if link.links.size > 0 -%}
-          <div class="cm-nav__panel" id="Nav-{{ section_id }}-{{ forloop.index }}" hidden>
-            <button type="button" class="cm-nav__back" data-cm-back>{% render 'icon', name: 'back' %} {{ 'general.back' | t }}</button>
-            <div class="cm-nav__panel-head">
-              <p class="cm-nav__panel-title">{{ link.title | escape }}</p>
-              <a class="cm-button cm-button--text" href="{{ link.url }}">{{ 'header.view_all_plain' | t }}<span class="cm-visually-hidden">: {{ link.title | escape }}</span> {% render 'icon', name: 'arrow' %}</a>
-            </div>
-            {%- liquid
-              # A child becomes an image tile when it points to a collection with products, whether it was
-              # added as a collection link or typed as a web address such as /collections/skincare.
-              assign tiles = ''
-              assign groups = ''
-              for child in link.links
-                assign tile_collection = nil
-                if child.links.size == 0
-                  if child.type == 'collection_link'
-                    assign tile_collection = child.object
-                  elsif child.url contains '/collections/'
-                    assign tile_handle = child.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
-                    if tile_handle != blank and tile_handle != 'all'
-                      assign tile_collection = collections[tile_handle]
-                    endif
-                  endif
-                endif
-                if tile_collection and tile_collection.products_count > 0
-                  capture tile
-                    render 'nav-tile', url: child.url, title: child.title, collection: tile_collection, count: tile_collection.products_count, current: child.current
-                  endcapture
-                  assign tiles = tiles | append: '<li>' | append: tile | append: '</li>'
-                else
-                  capture group
-                    render 'nav-group', link: child
-                  endcapture
-                  assign groups = groups | append: group
-                endif
-              endfor
-            -%}
-            {%- if tiles != blank -%}
-              <ul class="cm-nav__tiles" role="list">{{ tiles }}</ul>
-            {%- endif -%}
-            {%- if groups != blank -%}
-              <div class="cm-nav__groups">{{ groups }}</div>
-            {%- endif -%}
+{%- capture page_links -%}
+  {%- if use_auto -%}
+    {%- for handle in key_pages -%}
+      {%- if pages[handle].title != blank -%}
+        <li><a class="nn-menu__page" href="{{ pages[handle].url }}">{{ pages[handle].title | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- for link in menu.links -%}
+      {%- liquid
+        assign rolls = false
+        if link.links.size > 0
+          assign rolls = true
+        elsif link.type == 'collection_link' and link.object.products_count > 0
+          assign rolls = true
+        elsif link.type == 'blog_link' and link.object.articles_count > 0
+          assign rolls = true
+        endif
+      -%}
+      {%- unless rolls -%}
+        <li><a class="nn-menu__page" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture concerns -%}
+  {% render 'nn-concerns', menu: concern_menu, prefix: concern_prefix, link_class: 'nn-menu__pill' %}
+{%- endcapture -%}
+
+<dialog class="nn-menu color-{{ scheme }}" id="Navigator" aria-labelledby="NavigatorTitle">
+  <cm-navigator class="nn-menu__inner">
+    <div class="nn-menu__head">
+      <p class="nn-menu__title" id="NavigatorTitle">{{ nav_label | escape }}</p>
+      {%- if tabs != blank -%}
+        <ul class="nn-menu__tabs" role="list">{{ tabs }}</ul>
+      {%- endif -%}
+      {%- if page_links != blank -%}
+        <ul class="nn-menu__pages nn-menu__pages--head" role="list">{{ page_links }}</ul>
+      {%- endif -%}
+      <div class="nn-menu__locale">
+        {% render 'localization', id: 'NavLocalization', show_country: true, show_language: true %}
+      </div>
+      <button type="button" class="nn-menu__close" data-cm-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+
+    <div class="nn-menu__rolls">
+      {%- if use_auto -%}
+        {%- if auto_handles.size > 0 -%}
+          <div class="nn-menu__roll" id="Nav-{{ section_id }}-auto" hidden>
+            {%- capture items -%}
+              {%- for handle in auto_handles -%}
+                {%- assign c = collections[handle] -%}
+                {%- assign count = 'collections.product_count' | t: count: c.products_count -%}
+                <li>{% render 'nav-tile', url: c.url, title: c.title, collection: c, sub: count %}</li>
+              {%- endfor -%}
+            {%- endcapture -%}
+            {%- assign roll_label = 'header.collections' | t -%}
+            {% render 'nn-strip', id: 'NavRoll-auto', label: roll_label, items: items, all_url: routes.collections_url, all_text: t_view_all, all_item: true, size: 'menu' %}
           </div>
         {%- endif -%}
-      {%- endfor -%}
+        {%- if fb_blog.articles_count > 0 -%}
+          <div class="nn-menu__roll" id="Nav-{{ section_id }}-blog" hidden>
+            {%- capture items -%}
+              {%- for article in fb_blog.articles limit: 8 -%}
+                {%- assign date = article.published_at | time_tag: format: 'date' -%}
+                <li>{% render 'nav-tile', url: article.url, title: article.title, image: article.image, sub: date %}</li>
+              {%- endfor -%}
+            {%- endcapture -%}
+            {% render 'nn-strip', id: 'NavRoll-blog', label: fb_blog.title, items: items, all_url: fb_blog.url, all_text: t_view_all, all_item: true, size: 'menu' %}
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        {%- for link in menu.links -%}
+          {%- liquid
+            assign kind = ''
+            if link.links.size > 0
+              assign kind = 'children'
+            elsif link.type == 'collection_link' and link.object.products_count > 0
+              assign kind = 'products'
+            elsif link.type == 'blog_link' and link.object.articles_count > 0
+              assign kind = 'articles'
+            endif
+          -%}
+          {%- if kind != '' -%}
+            <div class="nn-menu__roll" id="Nav-{{ section_id }}-{{ forloop.index }}" hidden>
+              {%- capture items -%}
+                {%- case kind -%}
+                  {%- when 'children' -%}
+                    {%- for child in link.links -%}
+                      {%- liquid
+                        # A child becomes an image impression when it points to a collection, whether it was
+                        # added as a collection link or typed as a web address such as /collections/skincare.
+                        assign tile_collection = nil
+                        if child.type == 'collection_link'
+                          assign tile_collection = child.object
+                        elsif child.url contains '/collections/'
+                          assign tile_handle = child.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
+                          if tile_handle != blank and tile_handle != 'all'
+                            assign tile_collection = collections[tile_handle]
+                          endif
+                        endif
+                        assign sub = ''
+                        if tile_collection and tile_collection.products_count > 0
+                          assign sub = 'collections.product_count' | t: count: tile_collection.products_count
+                        endif
+                      -%}
+                      {%- if child.links.size > 0 -%}
+                        <li class="nn-imp-wrap--group">{% render 'nav-group', link: child %}</li>
+                      {%- else -%}
+                        <li>{% render 'nav-tile', url: child.url, title: child.title, collection: tile_collection, sub: sub, current: child.current %}</li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- when 'products' -%}
+                    {%- for product in link.object.products limit: 10 -%}
+                      {%- capture price -%}{% render 'price', product: product %}{%- endcapture -%}
+                      <li>{% render 'nav-tile', url: product.url, title: product.title, image: product.featured_media.preview_image, sub_html: price %}</li>
+                    {%- endfor -%}
+                  {%- when 'articles' -%}
+                    {%- for article in link.object.articles limit: 8 -%}
+                      {%- assign date = article.published_at | time_tag: format: 'date' -%}
+                      <li>{% render 'nav-tile', url: article.url, title: article.title, image: article.image, sub: date %}</li>
+                    {%- endfor -%}
+                {%- endcase -%}
+              {%- endcapture -%}
+              {%- assign roll_id = 'NavRoll-' | append: forloop.index -%}
+              {% render 'nn-strip', id: roll_id, label: link.title, items: items, all_url: link.url, all_text: t_view_all, all_item: true, size: 'menu' %}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
     </div>
-    <div class="cm-nav__foot">
-      {% render 'localization', id: 'NavLocalization', show_country: true, show_language: true %}
+
+    <div class="nn-menu__foot">
+      {%- if concerns != blank -%}
+        <nav class="nn-menu__concerns" aria-labelledby="NavConcerns">
+          <p class="nn-menu__label" id="NavConcerns">{{ 'nn.menu.concerns' | t }}</p>
+          <ul class="nn-menu__pills" role="list">{{ concerns }}</ul>
+        </nav>
+      {%- endif -%}
+      {%- if page_links != blank or show_account -%}
+        <ul class="nn-menu__pages nn-menu__pages--foot" role="list">
+          {{ page_links }}
+          {%- if show_account -%}
+            <li><a class="nn-menu__page" href="{{ routes.account_url }}">{% render 'icon', name: 'account' %}{{ 'nn.rail.account' | t }}</a></li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
+      <div class="nn-menu__locale nn-menu__locale--foot">
+        {% render 'localization', id: 'NavLocalizationFoot', show_country: true, show_language: true %}
+      </div>
     </div>
   </cm-navigator>
 </dialog>

@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "main": {
+      "type": "nn-faq",
+      "blocks": {
+        "topic_products": {
+          "type": "topic",
+          "settings": {
+            "first": 1
+          }
+        },
+        "topic_orders": {
+          "type": "topic",
+          "settings": {
+            "first": 6
+          }
+        }
+      },
+      "block_order": [
+        "topic_products",
+        "topic_orders"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

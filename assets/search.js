@@ -35,7 +35,12 @@ class CmPredictiveSearch extends HTMLElement {
       this.setAttribute('aria-busy', 'true');
       try {
         const params = new URLSearchParams({ q: term, 'resources[type]': 'product,collection,page,article,query', 'resources[limit]': '6', section_id: 'predictive-search' });
-        const response = await fetch(`${this.dataset.url}?${params}`);
+        let response = await fetch(`${this.dataset.url}?${params}`);
+        // The suggest endpoint refuses some languages (Arabic): render the same section from the search page instead.
+        if (!response.ok) {
+          const fallback = new URLSearchParams({ q: term, 'options[prefix]': 'last', section_id: 'predictive-search' });
+          response = await fetch(`${routes.searchPage || '/search'}?${fallback}`);
+        }
         this.cache.set(term, await response.text());
       } catch (error) {
         return;
@@ -92,6 +97,17 @@ class CmPredictiveSearch extends HTMLElement {
   }
 }
 defineOnce('cm-predictive-search', CmPredictiveSearch);
+
+/* ---------- Step buttons of the product roll in the results ---------- */
+document.addEventListener('click', (event) => {
+  const step = event.target.closest('[data-nn-find-step]');
+  if (!step) return;
+  const roll = step.closest('[data-cm-results]')?.querySelector('[data-nn-find-roll]');
+  if (!roll) return;
+  const rtl = getComputedStyle(roll).direction === 'rtl';
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  roll.scrollBy({ left: roll.clientWidth * 0.8 * Number(step.dataset.nnFindStep) * (rtl ? -1 : 1), behavior: smooth ? 'smooth' : 'auto' });
+});
 
 /* ---------- Recent searches (stored only in this browser) ---------- */
 const RECENT_KEY = 'cm-recent-searches';

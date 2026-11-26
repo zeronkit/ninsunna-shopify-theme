@@ -1,0 +1,66 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  About, "text beside a vertical roll": the title at the top start, the page text in one column on the start side
+  (about 60 percent), and on the end side a tall strip of square cut images stacked edge to edge and framed by the
+  frieze, which stays in view while the text scrolls. Images come from the image blocks, or from product photos
+  when there are none. Phones: the roll becomes a sideways strip under the title, then the text.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  capture roll_items
+    for block in section.blocks
+      if block.settings.image != blank
+        echo '<li class="nn-about__frame" '
+        echo block.shopify_attributes
+        echo '>'
+        render 'image', image: block.settings.image, sizes: '(min-width: 990px) 30vw, 70vw', max: 1000, alt: block.settings.image.alt
+        echo '</li>'
+      endif
+    endfor
+  endcapture
+  if roll_items == blank
+    capture roll_items
+      for product in collections.all.products limit: section.settings.product_images
+        if product.featured_media
+          echo '<li class="nn-about__frame">'
+          render 'image', image: product.featured_media.preview_image, sizes: '(min-width: 990px) 30vw, 70vw', max: 1000, alt: ''
+          echo '</li>'
+        endif
+      endfor
+    endcapture
+  endif
+  assign roll_label = 'nn.about.roll_label' | t
+-%}
+<section class="cm-section nn-about color-{{ section.settings.color_scheme }}">
+  <div class="cm-wrap nn-about__grid">
+    <h1 class="cm-h1 nn-about__title">{{ page.title | escape }}</h1>
+    {%- if roll_items != blank -%}
+      <div class="nn-about__roll">
+        <ul class="nn-about__frames" role="list" tabindex="0" aria-label="{{ roll_label | escape }}">{{ roll_items }}</ul>
+      </div>
+    {%- endif -%}
+    <div class="cm-rte nn-about__text">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.nn_about",
+  "class": "cm-shopify-section",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "range", "id": "product_images", "label": "t:labels.nn_about_product_images", "min": 2, "max": 8, "step": 1, "default": 5, "info": "t:info.nn_about_product_images" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "t:names.image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "t:labels.image" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:names.nn_about" }]
+}
+{% endschema %}

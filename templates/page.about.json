@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "nn-about",
+      "settings": {
+        "product_images": 5,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -22,8 +22,9 @@
   endif
 -%}
 {%- comment -%}
-  Impression hero: copy on a ruled claim register beside a square cut image frame, with
-  ingredient chips set around the frame and a small product card resting at its base.
+  Impression first: a full width image band (about 3:1, square cut at both ends like a rolled impression) with the
+  ingredient chips set along its lower edge. Under the band, two columns: the title on the start side, the short
+  text, the two buttons and the small product card on the end side. Phones: the band at 4:3, then the rest stacked.
 {%- endcomment -%}
 {{ 'home.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -45,35 +46,18 @@
   endif
   assign heading_id = 'HomeHero-' | append: section.id
 -%}
-<section class="cm-vh cm-vh--{{ section.settings.height }} cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}" aria-labelledby="{{ heading_id }}">
-  <div class="cm-wrap cm-vh__grid cm-vh__grid--image-{{ section.settings.image_side }}">
-    <div class="cm-vh__copy">
-      {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
-      <{{ section.settings.heading_tag }} class="cm-display cm-vh__title" id="{{ heading_id }}">{{ t_heading | escape }}</{{ section.settings.heading_tag }}>
-      {%- if t_text != blank -%}<div class="cm-rte cm-text--large cm-vh__text">{{ t_text }}</div>{%- endif -%}
-      {%- if t_button_label != blank or t_button_label_2 != blank -%}
-        <div class="cm-vh__actions">
-          {%- if t_button_label != blank -%}
-            <a class="cm-button cm-button--primary" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ t_button_label | escape }} {% render 'icon', name: 'arrow' %}</a>
-          {%- endif -%}
-          {%- if t_button_label_2 != blank -%}
-            <a class="cm-button cm-button--ghost" href="{{ section.settings.link_2 | default: routes.collections_url }}">{{ t_button_label_2 | escape }}</a>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-    </div>
-
-    <div class="cm-vh__stage">
-      <span class="cm-vh__halo" aria-hidden="true"></span>
-      <div class="cm-vh__arch">
+<section class="nn-hero nn-hero--{{ section.settings.height }} cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}" aria-labelledby="{{ heading_id }}">
+  <div class="cm-wrap">
+    <div class="nn-hero__band">
+      <div class="nn-hero__media">
         {%- if image != blank -%}
-          {% render 'image', image: image, sizes: '(min-width: 990px) 45vw, 90vw', eager: section.settings.eager, class: 'cm-vh__img' %}
+          {% render 'image', image: image, sizes: '(min-width: 990px) 90vw, 100vw', eager: section.settings.eager, class: 'nn-hero__img' %}
         {%- else -%}
-          {{ 'product-1' | placeholder_svg_tag: 'cm-placeholder cm-vh__img' }}
+          {{ 'product-1' | placeholder_svg_tag: 'cm-placeholder nn-hero__img' }}
         {%- endif -%}
       </div>
       {%- if section.blocks.size > 0 -%}
-        <ul class="cm-vh__chips" role="list">
+        <ul class="nn-hero__chips" role="list">
           {%- for block in section.blocks -%}
             {%- liquid
               assign nn_bk = 'nn.home_hero.' | append: block.id | replace: '-', '_'
@@ -85,24 +69,43 @@
                 assign b_text = block.settings.text
               endif
             -%}
-            <li class="cm-vh__chip" style="--cm-i: {{ forloop.index }}; --chip-dot: {{ block.settings.dot }};" {{ block.shopify_attributes }}>{{ b_text | escape }}</li>
+            <li class="nn-hero__chip" style="--chip-dot: {{ block.settings.dot }};" {{ block.shopify_attributes }}>{{ b_text | escape }}</li>
           {%- endfor -%}
         </ul>
       {%- endif -%}
-      {%- if section.settings.show_product and product != blank -%}
-        <article class="cm-vh__product">
-          <div class="cm-vh__thumb">
-            {%- if product.featured_media -%}
-              {% render 'image', image: product.featured_media.preview_image, sizes: '72px', max: 240, alt: '' %}
+    </div>
+    <div class="nn-hero__under">
+      <div class="nn-hero__lead">
+        {%- if t_eyebrow != blank -%}<p class="cm-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <{{ section.settings.heading_tag }} class="cm-display nn-hero__title" id="{{ heading_id }}">{{ t_heading | escape }}</{{ section.settings.heading_tag }}>
+      </div>
+      <div class="nn-hero__side">
+        {%- if t_text != blank -%}<div class="cm-rte cm-text--large nn-hero__text">{{ t_text }}</div>{%- endif -%}
+        {%- if t_button_label != blank or t_button_label_2 != blank -%}
+          <div class="nn-hero__actions">
+            {%- if t_button_label != blank -%}
+              <a class="cm-button cm-button--primary" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ t_button_label | escape }}</a>
+            {%- endif -%}
+            {%- if t_button_label_2 != blank -%}
+              <a class="cm-button cm-button--ghost" href="{{ section.settings.link_2 | default: routes.collections_url }}">{{ t_button_label_2 | escape }}</a>
             {%- endif -%}
           </div>
-          <div class="cm-vh__product-info">
-            <h3 class="cm-vh__product-title"><a class="cm-card__link" href="{{ product.url }}">{{ product.title | escape }}</a></h3>
-            {% render 'price', product: product %}
-          </div>
-          {% render 'icon', name: 'arrow' %}
-        </article>
-      {%- endif -%}
+        {%- endif -%}
+        {%- if section.settings.show_product and product != blank -%}
+          <article class="nn-hero__product">
+            <div class="nn-hero__thumb">
+              {%- if product.featured_media -%}
+                {% render 'image', image: product.featured_media.preview_image, sizes: '72px', max: 240, alt: '' %}
+              {%- endif -%}
+            </div>
+            <div class="nn-hero__product-info">
+              <h3 class="nn-hero__product-title"><a class="cm-card__link" href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+              {% render 'price', product: product %}
+            </div>
+            {% render 'icon', name: 'arrow' %}
+          </article>
+        {%- endif -%}
+      </div>
     </div>
   </div>
 </section>
@@ -133,16 +136,6 @@
     { "type": "header", "content": "t:labels.image" },
     { "type": "image_picker", "id": "image", "label": "t:labels.image" },
     { "type": "collection", "id": "image_collection", "label": "t:labels.image_collection", "info": "t:info.image_collection" },
-    {
-      "type": "select",
-      "id": "image_side",
-      "label": "t:labels.image_side",
-      "options": [
-        { "value": "start", "label": "t:options.position_start" },
-        { "value": "end", "label": "t:options.position_end" }
-      ],
-      "default": "end"
-    },
     { "type": "checkbox", "id": "eager", "label": "t:labels.load_first", "default": true, "info": "t:info.load_first" },
     { "type": "product", "id": "product", "label": "t:labels.product", "info": "t:info.home_fallback_product" },
     { "type": "checkbox", "id": "show_product", "label": "t:labels.show_product_card", "default": true },

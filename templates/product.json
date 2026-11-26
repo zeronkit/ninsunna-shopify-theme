@@ -89,9 +89,7 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "gallery_layout": "arch",
-        "media_position": "start",
-        "info_style": "tray",
+        "gallery_layout": "strip",
         "sticky_info": true,
         "colour_gallery": true,
         "details_position": "band",

@@ -14,9 +14,10 @@
   endif
 -%}
 {%- comment -%}
-  Cart page: line items as receipt rows, a summary panel with free shipping progress,
-  and "complete your routine" suggestions. Everything inside [data-cm-cart-content] is
-  refreshed by theme.js after each change, so suggestions and progress stay current.
+  Cart page, "the receipt": one centred column about 600px wide. The title and the count centred at the top,
+  the lines as receipt rows divided by the frieze, then the delivery tally, the note, the subtotal and Checkout in
+  the same column, with no side box. "Complete your routine" is a full width band roll under the column.
+  Everything inside [data-cm-cart-content] is refreshed by theme.js after each change.
 {%- endcomment -%}
 {{ 'pages.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -26,41 +27,42 @@
     assign heading = 'cart.title' | t
   endif
 -%}
-<section class="cm-section cm-cartpage color-{{ section.settings.color_scheme }}">
-  <cm-cart class="cm-wrap cm-cart" data-section-id="{{ section.id }}">
+<section class="cm-section nn-receiptpage color-{{ section.settings.color_scheme }}">
+  <cm-cart class="cm-cart" data-section-id="{{ section.id }}">
     <div data-cm-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
-      <div class="cm-cartpage__head">
-        <div>
-          <p class="cm-eyebrow">{{ 'cart.item_count' | t: count: cart.item_count }}</p>
-          <h1 class="cm-h1">{{ heading | escape }}</h1>
+      <div class="cm-wrap">
+        <div class="nn-receipt">
+          <header class="nn-receipt__head">
+            <h1 class="cm-h1 nn-receipt__title">{{ heading | escape }}</h1>
+            <p class="nn-receipt__count">{{ 'cart.item_count' | t: count: cart.item_count }}</p>
+          </header>
+          {%- if cart.item_count > 0 -%}
+            <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="nn-receipt__lines" novalidate>
+              {% render 'cart-lines', section_id: section.id %}
+              <noscript><button type="submit" class="cm-button cm-button--ghost" name="update">{{ 'cart.update' | t }}</button></noscript>
+            </form>
+            <div class="nn-receipt__tally">{% render 'delivery-note', mode: 'cart' %}</div>
+            <div class="nn-receipt__sum">
+              {% render 'cart-summary', form_id: form_id, show_note: settings.cart_note %}
+            </div>
+            <p class="nn-receipt__back"><a href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
+          {%- else -%}
+            <div class="cm-cartempty nn-receipt__empty">
+              <div class="cm-cartempty__art" aria-hidden="true">{% render 'icon', name: 'bag' %}</div>
+              <p class="cm-h3">{{ 'cart.empty' | t }}</p>
+              <p class="cm-muted">{{ 'cart.empty_hint' | t }}</p>
+              <a class="cm-button cm-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+            </div>
+          {%- endif -%}
         </div>
-        <a class="cm-link-button" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+        {%- if section.settings.show_suggestions -%}
+          {%- if cart.item_count > 0 -%}
+            {% render 'cart-suggestions', heading: t_suggestions_heading, limit: 8, id: section.id %}
+          {%- else -%}
+            {% render 'cart-suggestions', heading: t_empty_heading, limit: 8, id: section.id %}
+          {%- endif -%}
+        {%- endif -%}
       </div>
-      {%- if cart.item_count > 0 -%}
-        <div class="cm-cart__grid">
-          <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="cm-cart__lines cm-cartpage__tray" novalidate>
-            {% render 'cart-lines', section_id: section.id %}
-            <noscript><button type="submit" class="cm-button cm-button--ghost" name="update">{{ 'cart.update' | t }}</button></noscript>
-          </form>
-          <div class="cm-cartpage__side">
-            {% render 'delivery-note', mode: 'cart' %}
-            {% render 'cart-summary', form_id: form_id, show_note: settings.cart_note %}
-          </div>
-        </div>
-        {%- if section.settings.show_suggestions -%}
-          {% render 'cart-suggestions', heading: t_suggestions_heading, limit: 4, id: section.id %}
-        {%- endif -%}
-      {%- else -%}
-        <div class="cm-cartempty">
-          <div class="cm-cartempty__art" aria-hidden="true">{% render 'icon', name: 'bag' %}</div>
-          <p class="cm-h3">{{ 'cart.empty' | t }}</p>
-          <p class="cm-muted">{{ 'cart.empty_hint' | t }}</p>
-          <a class="cm-button cm-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
-        </div>
-        {%- if section.settings.show_suggestions -%}
-          {% render 'cart-suggestions', heading: t_empty_heading, limit: 4, id: section.id %}
-        {%- endif -%}
-      {%- endif -%}
     </div>
   </cm-cart>
 </section>
