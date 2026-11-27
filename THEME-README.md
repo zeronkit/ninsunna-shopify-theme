@@ -14,7 +14,7 @@ Ninsunna looks like a cylinder seal rolled across clay: a kohl and alabaster pal
 
 ## Installing
 
-1. Download the theme zip (`ninsunna-1.1.0.zip`).
+1. Download the theme zip (`ninsunna-1.1.2.zip`).
 2. In Shopify admin go to **Online Store > Themes > Add theme > Upload zip file**, and choose the zip.
 3. Open **Customize**, pick a style preset (Petal, Botanic, Clinic or Velvet) and set your menus, collections and colours.
 4. Publish when you are ready.
@@ -40,7 +40,7 @@ Themes uploaded as a zip **do not update automatically** in Shopify. To update:
 - **Impression hero**: a full width image band (3:1, 4:3 on phones) with up to three ingredient chips on its lower edge, then the large title on one side and the text, two buttons and a small product card on the other. Choose H1 or H2 for the heading.
 - **Promise register**: formula promises (clean, refillable, skin tested and so on) as ruled rows on one tray.
 - **Product tray**: a switch between up to six collections; each shows a fixed tray of one large product and four small ones, with View all at the end of the tab row.
-- **Shade finder**: skin-tone swatches as a radio group. The chosen shade shows its undertone, a note, a "Shop shade" link and matching products.
+- **Shade finder**: skin-tone swatches as a radio group. The chosen shade shows its undertone, a note and its match: one shade of the section's `Shade product` (by default the store's first foundation with shades), with a button to that variant. Each swatch can name its shade, or show a collection instead.
 - **Category windows**: collections in tall or round windows, stepped along a carousel.
 - **Routine steps**: Cleanse, Treat, Moisturise and Protect as tablet columns, one product per step, with a Morning / Evening / All switch.
 - **Specimen spotlight**: the product's square image centred with up to four facts at its corners, joined to it by rules, and the full buy form centred under it.
@@ -98,7 +98,7 @@ Without metafields, Ingredients and How to use also read headings with those nam
 | Faceted filtering on collection and search | `snippets/facets.liquid`, `assets/facets.js` |
 | Gift card page (Apple Wallet, code, QR 140 px, logo or shop name) | `templates/gift_card.liquid` |
 | Image focal points | `snippets/image.liquid` |
-| `page_image` for social sharing | `snippets/meta-tags.liquid` |
+| `page_image` for social sharing, then `Default share image`, then the brand logo | `snippets/meta-tags.liquid` |
 | Country/currency and language selectors | `snippets/localization.liquid` (header navigator and footer) |
 | Nested menus (3 levels) | `sections/header.liquid` |
 | Newsletter | footer block, `sections/home-newsletter.liquid`, `sections/newsletter.liquid`, password page |
@@ -112,7 +112,7 @@ Without metafields, Ingredients and How to use also read headings with those nam
 | Variant images and swatches | `snippets/variant-picker.liquid`, `snippets/swatch.liquid` |
 | Follow on Shop | footer |
 | `shopify-account` component | header |
-| SEO, canonical, Open Graph, Twitter, structured data | `layout/theme.liquid`, `snippets/meta-tags.liquid`, `snippets/meta-description.liquid` (a description on every template), Product and BreadcrumbList data in `sections/main-product.liquid` |
+| SEO, canonical, Open Graph, Twitter, structured data | `layout/theme.liquid`, `snippets/meta-tags.liquid`, `snippets/meta-description.liquid` (a description on every template), Product and BreadcrumbList data in `sections/main-product.liquid`, CollectionPage with an ItemList in `sections/main-collection.liquid`, Blog in `sections/main-blog.liquid`, BlogPosting in `sections/main-article.liquid`; favicon and apple-touch-icon from `Theme settings > Brand assets > Favicon` |
 | Social icons | `snippets/social-icons.liquid` |
 | App blocks and Custom Liquid | product, footer, canvas, hero, apps section, Custom Liquid section and block |
 

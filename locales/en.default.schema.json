@@ -329,7 +329,10 @@
     "contact_reply": "Reply time line",
     "nn_about_product_images": "Product photos when no image is added",
     "nn_faq_topic_label": "Topic name",
-    "nn_faq_topic_first": "Number of its first question"
+    "nn_faq_topic_first": "Number of its first question",
+    "shade_product": "Shade product",
+    "product_shade": "Product shade",
+    "share_image": "Default share image"
   },
   "info": {
     "announcement": "Keep it short: two or three messages work best.",
@@ -342,7 +345,7 @@
     "credit_setting": "A small thank you link to the free theme's maker. Switch it off any time.",
     "custom_liquid": "Add app snippets or other Liquid code.",
     "dynamic_checkout": "Shows payment buttons such as Shop Pay. Set them up in your payment settings.",
-    "favicon": "Shown in browser tabs. Use a square image of 32 x 32 px.",
+    "favicon": "Shown in browser tabs and as the icon when the shop is saved to a phone's home screen. Use a square image of at least 180 x 180 px.",
     "featured_media": "Images, videos and 3D models of the chosen product.",
     "filters": "Set up filters in the Search and Discovery app.",
     "follow_on_shop": "Needs Shop Pay to be turned on.",
@@ -418,7 +421,12 @@
     "nav_concern_menu": "Shown as pills under the strip. Leave empty to use product tags.",
     "nav_concern_prefix": "Product tags that start with this text become concern pills, for example skin:Dry.",
     "nn_about_product_images": "Add image blocks to choose your own pictures.",
-    "nn_faq": "Each h3 heading in the page text starts a question card; the text after it is the answer."
+    "nn_faq": "Each h3 heading in the page text starts a question card; the text after it is the answer.",
+    "shade_product": "The foundation (or other product with a shade option) the swatches lead to. Leave empty to use the store's first foundation with shades.",
+    "product_shade": "The shade of the shade product this swatch leads to: its name as written in the product (for example Vanilla) or its number in the product's shade list (1 is the first; a number also works in translated stores). Leave empty to spread the product's shades over the swatches in order.",
+    "shade_collection": "Optional. Shows this collection's products for the swatch instead of a shade of the shade product.",
+    "shade_collection_limit": "Used for swatches that show a collection.",
+    "share_image": "Shown when a page is shared on social media and has no image of its own (product, collection or article). Use 1200 x 630 px. Leave empty to use the brand logo."
   },
   "options": {
     "body": "Body",

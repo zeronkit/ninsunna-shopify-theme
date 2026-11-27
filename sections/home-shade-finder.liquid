@@ -15,14 +15,65 @@
 -%}
 {%- comment -%}
   Shade finder: skin-tone swatches as a radio group. The chosen shade shows its undertone,
-  a short note and matching products. Works without JavaScript. Shades without a collection
-  show store products, offset per shade so every shade differs.
+  a short note and its match. Works without JavaScript.
+  The match: a swatch with a collection shows that collection's products. Otherwise it shows one shade
+  of the shade product (the section's product, else the store's first foundation with a shade or colour
+  option, else the first product with such an option): the shade named in the swatch, else the shades
+  spread over the swatches in order. Only when the store has no product with shades do store products show.
 {%- endcomment -%}
 {{ 'home.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign limit = section.settings.limit
   assign group = 'Shade-' | append: section.id
   assign store_products = collections.all.products
+
+  # The shade product and its shade option: the section's product, else the first foundation
+  # with a shade or colour option, else the first product with such an option.
+  assign locale_colour_names = 'products.option_names.colour' | t
+  assign colour_names = settings.colour_option_names | append: ',' | append: locale_colour_names | downcase | replace: ', ', ',' | split: ',' | compact
+  assign shade_product = nil
+  assign shade_option = nil
+  assign any_product = nil
+  assign any_option = nil
+  if section.settings.product != blank
+    for option in section.settings.product.options_with_values
+      assign option_name = option.name | downcase | strip
+      if colour_names contains option_name or option.values.first.swatch != blank
+        assign shade_product = section.settings.product
+        assign shade_option = option
+        break
+      endif
+    endfor
+  endif
+  if shade_product == nil
+    for p in store_products
+      assign p_option = nil
+      for option in p.options_with_values
+        assign option_name = option.name | downcase | strip
+        if colour_names contains option_name or option.values.first.swatch != blank
+          assign p_option = option
+          break
+        endif
+      endfor
+      if p_option == nil
+        continue
+      endif
+      if any_product == nil
+        assign any_product = p
+        assign any_option = p_option
+      endif
+      assign p_type = p.type | downcase
+      if p_type contains 'foundation' or p_type contains 'أساس'
+        assign shade_product = p
+        assign shade_option = p_option
+        break
+      endif
+    endfor
+  endif
+  if shade_product == nil
+    assign shade_product = any_product
+    assign shade_option = any_option
+  endif
 -%}
 <section class="cm-section cm-shades cm-home--{{ section.settings.spacing }} color-{{ section.settings.color_scheme }}">
   <div class="cm-wrap cm-shades__grid">
@@ -86,8 +137,33 @@
         {%- liquid
           assign collection = block.settings.collection
           assign offset = 0
+          assign match = nil
           if collection != blank and collection.products_count > 0
             assign products = collection.products
+          elsif shade_product != nil
+            assign collection = blank
+            assign products = blank
+            # The shade named in the swatch, else the shades spread over the swatches in order.
+            # A number is the shade's place in the product's list (works in every language), else its name.
+            assign wanted = block.settings.shade | downcase | strip
+            assign wanted_number = wanted | plus: 0
+            assign wanted_text = wanted_number | append: ''
+            if wanted_number > 0 and wanted_text == wanted and wanted_number <= shade_option.values.size
+              assign value_index = wanted_number | minus: 1
+              assign match = shade_option.values[value_index].variant
+            elsif wanted != blank
+              for value in shade_option.values
+                assign value_name = value | downcase | strip
+                if value_name == wanted
+                  assign match = value.variant
+                  break
+                endif
+              endfor
+            endif
+            if match == nil
+              assign value_index = forloop.index0 | times: shade_option.values.size | divided_by: section.blocks.size
+              assign match = shade_option.values[value_index].variant
+            endif
           else
             assign collection = blank
             assign products = store_products
@@ -106,10 +182,21 @@
               <p class="cm-shades__tone cm-small">{{ undertone_key | t }}</p>
             </div>
             {%- if b_text != blank -%}<p class="cm-shades__note cm-muted">{{ b_text | escape }}</p>{%- endif -%}
-            <a class="cm-button cm-button--ghost cm-shades__link" href="{{ collection.url | default: routes.all_products_collection_url }}">{{ 'sections.home.shop_shade' | t: shade: b_name }} {% render 'icon', name: 'arrow' %}</a>
+            {%- if match -%}
+              {%- liquid
+                assign shade_index = shade_option.position | minus: 1
+                assign match_name = match.options[shade_index]
+              -%}
+              <p class="cm-shades__match cm-small">{{ 'sections.home.shade_match' | t: shade: match_name }}</p>
+              <a class="cm-button cm-button--ghost cm-shades__link" href="{{ match.url }}">{{ 'sections.home.shop_shade' | t: shade: match_name }} {% render 'icon', name: 'arrow' %}</a>
+            {%- else -%}
+              <a class="cm-button cm-button--ghost cm-shades__link" href="{{ collection.url | default: routes.all_products_collection_url }}">{{ 'sections.home.shop_shade' | t: shade: b_name }} {% render 'icon', name: 'arrow' %}</a>
+            {%- endif -%}
           </div>
-          <ul class="cm-grid cm-grid--2 cm-grid--m2 cm-shades__products" role="list">
-            {%- if products.size > 0 -%}
+          <ul class="cm-grid cm-grid--2 cm-grid--m2 cm-shades__products{% if match %} cm-shades__products--one{% endif %}" role="list">
+            {%- if match -%}
+              <li>{% render 'product-card', product: shade_product, variant: match, sizes: '(min-width: 990px) 18rem, 60vw' %}</li>
+            {%- elsif products.size > 0 -%}
               {%- for product in products limit: limit offset: offset -%}
                 <li>{% render 'product-card', product: product, sizes: '(min-width: 990px) 22vw, 50vw' %}</li>
               {%- endfor -%}
@@ -134,7 +221,8 @@
     { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
     { "type": "text", "id": "heading", "label": "t:labels.heading" },
     { "type": "richtext", "id": "text", "label": "t:labels.text" },
-    { "type": "range", "id": "limit", "label": "t:labels.products_to_show", "min": 2, "max": 6, "step": 2, "default": 2 },
+    { "type": "product", "id": "product", "label": "t:labels.shade_product", "info": "t:info.shade_product" },
+    { "type": "range", "id": "limit", "label": "t:labels.products_to_show", "min": 2, "max": 6, "step": 2, "default": 2, "info": "t:info.shade_collection_limit" },
     {
       "type": "select",
       "id": "spacing",
@@ -168,7 +256,8 @@
           "default": "neutral"
         },
         { "type": "text", "id": "text", "label": "t:labels.text" },
-        { "type": "collection", "id": "collection", "label": "t:labels.collection", "info": "t:info.home_fallback_products" }
+        { "type": "text", "id": "shade", "label": "t:labels.product_shade", "info": "t:info.product_shade" },
+        { "type": "collection", "id": "collection", "label": "t:labels.collection", "info": "t:info.shade_collection" }
       ]
     }
   ],

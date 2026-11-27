@@ -3,7 +3,9 @@
   Rolled bands: the given products grouped into one band per product type. Types with two or more products get
   their own band; the rest share one band ("More in ..."). When nothing repeats, all products form one band.
   Routine tip tiles (collection blocks) open the band of the product at their position.
-  Params: products, title (the collection or search name), id_prefix, blocks (optional), show_tiles, heading_tag
+  Params: products, title (the collection or search name), id_prefix, blocks (optional), show_tiles, heading_tag,
+          hide_single_heading (true: when all products form one band, its heading would repeat the page title, so it is
+          kept for screen readers only)
 {%- endcomment -%}
 {%- liquid
   assign seen = '|'
@@ -43,7 +45,8 @@
       assign tile_bands = tile_bands | append: '|' | append: tk | append: '=' | append: forloop.index0
     endfor
   endif
-  assign t_more = 'nn.bands.more' | t: title: title
+  # The t filter escapes what it puts in, and nn-band escapes the heading again, so the title goes in after the lookup
+  assign t_more = 'nn.bands.more' | t: title: '~nn-title~' | replace: '~nn-title~', title
   assign band_index = 0
 -%}
 <div class="nn-bands" data-nn-bands>
@@ -87,8 +90,12 @@
       assign band_index = band_index | plus: 1
       assign band_id = id_prefix | append: '-' | append: band_index
       assign rest_heading = t_more
+      assign rest_hidden = false
       if big_keys.size == 0
         assign rest_heading = title
+        if hide_single_heading
+          assign rest_hidden = true
+        endif
       endif
       capture tiles
         for block in blocks
@@ -102,6 +109,6 @@
         endfor
       endcapture
     -%}
-    {% render 'nn-band', id: band_id, heading: rest_heading, items: rest, count: rest_count, first_items: tiles, class: 'nn-pband--rest' %}
+    {% render 'nn-band', id: band_id, heading: rest_heading, items: rest, count: rest_count, first_items: tiles, class: 'nn-pband--rest', heading_hidden: rest_hidden %}
   {%- endif -%}
 </div>

@@ -151,7 +151,9 @@
 .cm-shades__detail { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 1.1rem; align-items: center; }
 .cm-shades__swatch { inline-size: 4rem; block-size: 5rem; border-radius: var(--nn-cut); background: var(--shade); border: 1px solid var(--cm-line); }
 .cm-shades__tone { display: inline-block; margin-block-start: 0.35rem; padding: 0.2rem 0.6rem; border: 1px solid var(--cm-rule); border-radius: var(--nn-cut); }
-.cm-shades__note, .cm-shades__link { grid-column: 1 / -1; }
+.cm-shades__note, .cm-shades__match, .cm-shades__link { grid-column: 1 / -1; }
+.cm-shades__match { margin: 0; font-weight: var(--cm-font-body-weight-bold); }
+.cm-shades__products--one { --cols: 1; --cols-m: 1; max-inline-size: 16rem; }
 .cm-shades__link { justify-self: start; }
 .cm-shades__link .cm-icon { transform: scaleX(var(--cm-dir)); }
 .cm-shades:has(.cm-shades__option input[value="1"]:checked) .cm-shades__panel[data-shade="1"],

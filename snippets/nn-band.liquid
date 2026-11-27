@@ -4,7 +4,9 @@
   Used by the collection page, search results, the product page and the cart page.
   Params: id, heading, heading_tag (default h2), products (array) or items (rendered <li> elements),
           first_items (rendered <li> placed before the products, such as a routine tile), count (number),
-          limit, all_url, all_text, sizes, class
+          limit, all_url, all_text, sizes, class,
+          heading_hidden (true: the heading is for screen readers only and the count is left out, used when the band
+          repeats the page title)
 {%- endcomment -%}
 {%- liquid
   assign heading_tag = heading_tag | default: 'h2'
@@ -21,8 +23,8 @@
     {%- endfor -%}
   {%- endif -%}
 {%- endcapture -%}
-{%- capture band_heading -%}<{{ heading_tag }} class="nn-pband__title">{{ heading | escape }}</{{ heading_tag }}>{%- endcapture -%}
-{%- capture band_count -%}{%- if count != blank -%}{{ 'collections.product_count' | t: count: count }}{%- endif -%}{%- endcapture -%}
+{%- capture band_heading -%}<{{ heading_tag }} class="nn-pband__title{% if heading_hidden %} cm-visually-hidden{% endif %}">{{ heading | escape }}</{{ heading_tag }}>{%- endcapture -%}
+{%- capture band_count -%}{%- if count != blank and heading_hidden != true -%}{{ 'collections.product_count' | t: count: count }}{%- endif -%}{%- endcapture -%}
 <div class="nn-pband{% if class != blank %} {{ class }}{% endif %}">
   {% render 'nn-strip', id: id, label: heading, heading: band_heading, count: band_count, items: band_items, all_url: all_url, all_text: all_text, size: 'band' %}
 </div>

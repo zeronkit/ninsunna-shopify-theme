@@ -97,7 +97,7 @@
             {%- assign show_tiles = false -%}
             {%- if paginate.current_page == 1 -%}{%- assign show_tiles = true -%}{%- endif -%}
             {%- assign band_prefix = 'Band-' | append: section.id | append: '-' | append: paginate.current_page -%}
-            {% render 'nn-bands', products: collection.products, title: collection.title, id_prefix: band_prefix, blocks: section.blocks, show_tiles: show_tiles %}
+            {% render 'nn-bands', products: collection.products, title: collection.title, id_prefix: band_prefix, blocks: section.blocks, show_tiles: show_tiles, hide_single_heading: true %}
           {%- else -%}
             <div class="cm-empty cm-empty--soft">
               <p class="cm-h4">{{ 'collections.empty' | t }}</p>
@@ -110,6 +110,38 @@
         </div>
       </div>
     </cm-facets>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": {{ collection.title | json }},
+        "url": {{ request.origin | append: collection.url | json }}
+        {%- if collection.description != blank -%},
+          "description": {%- capture ld_text -%}{% render 'nn-plain-text', text: collection.description %}{%- endcapture -%}{{ ld_text | truncate: 300 | json }}
+        {%- endif -%}
+        {%- if collection.featured_image -%},
+          "image": {{ collection.featured_image | image_url: width: 1200 | prepend: 'https:' | json }}
+        {%- endif %},
+        "isPartOf": { "@type": "WebSite", "name": {{ shop.name | json }}, "url": {{ request.origin | append: routes.root_url | json }} },
+        "mainEntity": {
+          "@type": "ItemList",
+          "numberOfItems": {{ collection.products.size }},
+          "itemListElement": [
+            {%- for p in collection.products -%}
+              {
+                "@type": "ListItem",
+                "position": {{ paginate.current_offset | plus: forloop.index }},
+                "url": {{ request.origin | append: p.url | json }},
+                "name": {{ p.title | json }}
+                {%- if p.featured_image -%},
+                  "image": {{ p.featured_image | image_url: width: 800 | prepend: 'https:' | json }}
+                {%- endif %}
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }
+      }
+    </script>
   {%- endpaginate -%}
 </section>
 

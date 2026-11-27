@@ -253,7 +253,8 @@
       "routine_pm": "المساء",
       "routine_both": "الصباح والمساء",
       "step": "الخطوة {{ number }}",
-      "good_for": "مناسب لـ"
+      "good_for": "مناسب لـ",
+      "shade_match": "درجتك: {{ shade }}"
     }
   },
   "newsletter": {

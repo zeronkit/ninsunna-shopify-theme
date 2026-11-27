@@ -2,6 +2,61 @@
 
 Changes to the Ninsunna Shopify theme by ZeronKit. English first, Arabic below.
 
+## 1.1.2 (26 November 2026)
+
+A patch after the store owner's second review of 26 November 2026. Measured on every collection page of the demo store at 1440 and 390 pixels in English and Arabic before and after the change. The design is unchanged; no section, block or setting was removed or renamed.
+
+### Fixed
+
+- **Titles with "&" in the last band.** On a collection with several product bands, the last band heading read "More in Cleanse &amp; Tone" instead of "More in Cleanse & Tone" (also "More in Serums &amp; Treatments"), and its scroll region and previous and next buttons were read out the same way. Shopify's translation filter already escapes the title it puts into "More in ...", and the band escaped it again. The title now goes in after the translation, so it is escaped once.
+  Why: the owner's review saw a literal "&amp;" on two collection pages.
+- **Meta description and structured data with "&" or quotes.** Translated sentences and rich text already hold entities (`&amp;`, `&quot;`), and the meta description escaped them again; a search for "&" had a description ending in "match &amp;.". The same text in the description of collection and article structured data kept `&amp;` and `&quot;` as letters. A new snippet `nn-plain-text` turns them back into characters before the single escape.
+  Why: found while checking every place that prints a collection, product or section title, as the review asked. All other title outputs were checked and were already escaped once.
+
+### How to update
+
+1. In Shopify admin, open **Online Store > Themes**, and on your current Ninsunna choose **... > Duplicate**. This keeps a backup with your settings.
+2. Choose **Add theme > Upload zip file** and upload `ninsunna-1.1.2.zip`. It arrives unpublished.
+3. Copy your settings to the new theme: open **Customize** on both themes and repeat your choices, or copy `config/settings_data.json` and your JSON templates from the old theme's code editor.
+4. Check a collection whose name has "&" and a product page in every language you sell in. Then publish.
+
+---
+
+## 1.1.1 (26 November 2026)
+
+A patch after the store owner's review of 26 November 2026. Each point was measured on the demo store at 1440 and 390 pixels in English and Arabic before and after the change. The design is unchanged; no section, block or setting was removed or renamed.
+
+### Added
+
+- **Favicon on phones too.** `Theme settings > Brand assets > Favicon` now also gives a 192px icon and a 180px apple-touch-icon (the icon used when the shop is saved to a phone's home screen), cut square.
+  Why: the review found no favicon in the page head; the theme had the setting, but only a 32px link.
+- **`Theme settings > Brand assets > Default share image`** (1200 x 630 px). Every page now has a share picture (`og:image` and `twitter:image`): the page's own image (product, collection, article), else this image, else the brand logo for sharing.
+  Why: the home, about, contact, FAQ, policy and journal pages had no share picture, so links to them showed no image on social media.
+- **Structured data for lists and posts.** Collection pages are a `CollectionPage` with an `ItemList` of the products on the page; the journal page is a `Blog` with its posts; articles are a `BlogPosting` with headline, image, dates, author and publisher. The Product, BreadcrumbList, Organization and WebSite data are unchanged.
+  Why: search engines could not read the collection and journal pages as lists.
+- **Shade finder: `Shade product` setting and a `Product shade` per swatch.** Each swatch now leads to one shade of the product (by default the store's first foundation with shades): a card with that shade's image, a "Your shade" line and a button to that variant. A swatch's shade is its name as in the product (for example `Vanilla`) or its number in the list (a number also works in translated stores); empty swatches share the shades in order. A swatch with a collection still shows that collection.
+  Why: without collections the shade finder showed whatever products came first in the store (a cream and a serum) instead of foundation shades.
+
+### Fixed
+
+- A collection whose products form a single band showed its title twice: the page title and the band heading above the products, with the product count twice as well. The band heading is now for screen readers only and the count is left out; the previous and next buttons stay.
+- Phone tap targets that only show once something is opened were under 44px: the Shipping policy and Returns links in the product's Shipping and returns fold (17px tall) and the country choices in the footer's country picker (40px). Both are now 44px.
+
+### Demo store (not part of the zip)
+
+- Home `Routine steps` ("Four steps to calm skin"): each step links to its product (Cleanse: Cloud Milk Cleanser, Treat: Bright C Serum, Moisturise: Hydra Dew Water Cream, Protect: Daily Mineral Shield SPF 50). Without a product a step takes a store product by position, so set a product on each step in your own store.
+- Shade finder: Second Skin Foundation, Fair to Vanilla, Light and Medium to Almond, Tan and Deep to Caramel. A favicon and a share image made from the store's own look.
+
+### How to update
+
+1. In Shopify admin, open **Online Store > Themes**, and on your current Ninsunna choose **... > Duplicate**. This keeps a backup with your settings.
+2. Choose **Add theme > Upload zip file** and upload `ninsunna-1.1.1.zip`. It arrives unpublished.
+3. Copy your settings to the new theme: open **Customize** on both themes and repeat your choices, or copy `config/settings_data.json` and your JSON templates from the old theme's code editor.
+4. In the new theme, set **Theme settings > Brand assets > Favicon** (a square image of at least 180 px) and **Default share image** (1200 x 630 px). In the home page's **Shade finder**, choose your foundation as **Shade product**, and in **Routine steps** choose a product for each step.
+5. Check the home page, a collection, a product, the journal and an article in every language you sell in. Then publish.
+
+---
+
 ## 1.1.0 (25 November 2026)
 
 Four store reviews of sister themes found the same weak spots again and again, because the themes share a base. This release checks each of those points in Ninsunna at 1440, 820 and 390 pixels, in English and Arabic, and fixes the ones that were really there. The Seal Roll look (kohl and alabaster, Marcellus and Karla, the seal rail header and the ledger footer) is unchanged. No section, block or setting was removed or renamed.
@@ -78,6 +133,61 @@ The store's pages were laid out like the other ZeronKit stores (one header bar, 
 4. In the new theme set **Theme settings > Cart > Free delivery from** and **Free delivery countries** to match **Settings > Shipping and delivery**, and fill **Theme settings > Brand > Store contact email** if you want an address shown.
 5. If your store has About and FAQ pages, open each page in **Online Store > Pages** and choose the template `about` or `faq`. The contact page keeps the `contact` template.
 6. Check the home page, a collection, a product with and without a sale price, the cart drawer, the cart page, search, the contact page and a policy page, in every language you sell in. Then publish.
+
+---
+
+## ‏1.1.2 (26 نوفمبر 2026)
+
+إصدار تصحيحي بعد المراجعة الثانية لصاحب المتجر في 26 نوفمبر 2026. قيست كل صفحات المجموعات في متجر العرض بعرض 1440 و390 بكسل بالعربية والإنجليزية قبل التغيير وبعده. التصميم لم يتغيّر، ولم يُحذف أو يُعاد تسمية أي قسم أو كتلة أو إعداد.
+
+### أُصلح
+
+- **العناوين التي فيها "&" في الشريط الأخير.** في المجموعة التي لها عدة أشرطة منتجات كان عنوان الشريط الأخير يظهر "More in Cleanse &amp; Tone" بدل "More in Cleanse & Tone" (وكذلك "More in Serums &amp; Treatments")، وكانت منطقة التمرير وزرّا السابق والتالي تُقرأ بالطريقة نفسها. مرشّح الترجمة في Shopify يهرّب العنوان الذي يضعه في "المزيد من ..."، ثم كان الشريط يهرّبه مرة ثانية. صار العنوان يوضع بعد الترجمة فيُهرَّب مرة واحدة.
+  السبب: رأت المراجعة "&amp;" حرفيًا في صفحتي مجموعتين.
+- **وصف الصفحة والبيانات المنظّمة مع "&" أو علامات الاقتباس.** الجمل المترجمة والنص المنسّق فيها رموز (`&amp;` و`&quot;`)، وكان وصف الصفحة يهرّبها مرة ثانية؛ البحث عن "&" كان وصفه ينتهي بـ "&amp;". والنص نفسه في وصف البيانات المنظّمة للمجموعة والمقال كان يحتفظ بـ `&amp;` و`&quot;` حروفًا. مقطع جديد `nn-plain-text` يعيدها حروفًا قبل التهريب الوحيد.
+  السبب: ظهر ذلك عند فحص كل موضع يطبع عنوان مجموعة أو منتج أو قسم كما طلبت المراجعة. فُحصت بقية المواضع وكانت تهرّب مرة واحدة فقط.
+
+### طريقة التحديث
+
+1. في لوحة Shopify افتح **المتجر الإلكتروني > القوالب**، واختر على قالب نينسونا الحالي **... > تكرار**. هكذا تبقى نسخة احتياطية بإعداداتك.
+2. اختر **إضافة قالب > رفع ملف zip** وارفع `ninsunna-1.1.2.zip`. يصل القالب غير منشور.
+3. انقل إعداداتك إلى القالب الجديد: افتح **تخصيص** في القالبين وكرّر اختياراتك، أو انسخ `config/settings_data.json` وقوالب JSON من محرّر الشيفرة في القالب القديم.
+4. تحقّق من مجموعة في اسمها "&" ومن صفحة منتج بكل لغة تبيع بها، ثم انشر.
+
+---
+
+## ‏1.1.1 (26 نوفمبر 2026)
+
+إصدار تصحيحي بعد مراجعة صاحب المتجر في 26 نوفمبر 2026. قيس كل بند على متجر العرض بعرض 1440 و390 بكسل بالعربية والإنجليزية قبل التغيير وبعده. التصميم لم يتغيّر، ولم يُحذف أو يُعاد تسمية أي قسم أو كتلة أو إعداد.
+
+### أُضيف
+
+- **أيقونة الموقع على الهاتف أيضًا.** صار إعداد `إعدادات القالب > عناصر العلامة التجارية > أيقونة الموقع` يعطي كذلك أيقونة بعرض 192 بكسل وأيقونة apple-touch-icon بعرض 180 بكسل (التي تظهر عند حفظ المتجر على الشاشة الرئيسية للهاتف)، مقصوصة مربعة.
+  السبب: لم تجد المراجعة أيقونة في رأس الصفحة؛ كان الإعداد موجودًا لكن برابط واحد بعرض 32 بكسل فقط.
+- **`إعدادات القالب > عناصر العلامة التجارية > صورة المشاركة الافتراضية`** (1200 × 630 بكسل). لكل صفحة الآن صورة مشاركة (`og:image` و`twitter:image`): صورة الصفحة نفسها (منتج أو مجموعة أو مقال)، وإلا هذه الصورة، وإلا شعار العلامة للمشاركة.
+  السبب: صفحات الرئيسية ومن نحن والتواصل والأسئلة الشائعة والسياسات والمدوّنة لم تكن لها صورة، فظهرت روابطها بلا صورة على مواقع التواصل.
+- **بيانات منظّمة للقوائم والمقالات.** صفحة المجموعة `CollectionPage` مع `ItemList` بمنتجات الصفحة، وصفحة المدوّنة `Blog` مع مقالاتها، والمقال `BlogPosting` بالعنوان والصورة والتواريخ والكاتب والناشر. بيانات Product وBreadcrumbList وOrganization وWebSite بقيت كما هي.
+  السبب: لم تكن محركات البحث تقرأ صفحات المجموعات والمدوّنة على أنها قوائم.
+- **مكتشف الدرجات: إعداد `منتج الدرجات` و`درجة المنتج` لكل عيّنة.** كل عيّنة تقود الآن إلى درجة واحدة من المنتج (افتراضيًا أول كريم أساس له درجات في المتجر): بطاقة بصورة تلك الدرجة وسطر "درجتك" وزر إلى تلك النسخة. درجة العيّنة اسمها كما في المنتج (مثل `Vanilla`) أو رقمها في القائمة (والرقم يعمل في المتاجر المترجمة أيضًا)، والعيّنات الفارغة تتوزّع عليها الدرجات بالترتيب. العيّنة التي لها مجموعة تبقى تعرض تلك المجموعة.
+  السبب: دون مجموعات كان مكتشف الدرجات يعرض أول منتجات المتجر (كريمًا وسيرومًا) بدل درجات كريم الأساس.
+
+### أُصلح
+
+- المجموعة التي تشكّل منتجاتها شريطًا واحدًا كانت تُظهر عنوانها مرتين: عنوان الصفحة وعنوان الشريط فوق المنتجات، ومعه عدد المنتجات مرة ثانية. صار عنوان الشريط لقارئات الشاشة فقط وحُذف العدد المكرّر، وبقي زرّا السابق والتالي.
+- أهداف لمس على الهاتف لا تظهر إلا بعد فتح شيء ما كانت أقل من 44 بكسل: رابطا سياسة الشحن والإرجاع في طيّة الشحن والإرجاع في صفحة المنتج (ارتفاع 17 بكسل)، واختيارات الدولة في منتقي الدولة في التذييل (40 بكسل). صار كلاهما 44 بكسل.
+
+### متجر العرض (ليس جزءًا من الملف)
+
+- قسم `خطوات الروتين` في الرئيسية ("أربع خطوات لبشرة هادئة"): كل خطوة مرتبطة بمنتجها (التنظيف: Cloud Milk Cleanser، العلاج: Bright C Serum، الترطيب: Hydra Dew Water Cream، الحماية: Daily Mineral Shield SPF 50). الخطوة التي لا منتج لها تأخذ منتجًا من المتجر حسب ترتيبها، لذا اختر منتجًا لكل خطوة في متجرك.
+- مكتشف الدرجات: Second Skin Foundation، الفاتحة جدًا إلى Vanilla، والفاتحة والمتوسطة إلى Almond، والسمراء والداكنة إلى Caramel. أيقونة موقع وصورة مشاركة مصنوعتان من مظهر المتجر نفسه.
+
+### طريقة التحديث
+
+1. في لوحة Shopify افتح **المتجر الإلكتروني > القوالب**، واختر على قالب نينسونا الحالي **... > تكرار**. هكذا تبقى نسخة احتياطية بإعداداتك.
+2. اختر **إضافة قالب > رفع ملف zip** وارفع `ninsunna-1.1.1.zip`. يصل القالب غير منشور.
+3. انقل إعداداتك إلى القالب الجديد: افتح **تخصيص** في القالبين وكرّر اختياراتك، أو انسخ `config/settings_data.json` وقوالب JSON من محرّر الشيفرة في القالب القديم.
+4. في القالب الجديد عيّن **إعدادات القالب > عناصر العلامة التجارية > أيقونة الموقع** (صورة مربعة لا تقل عن 180 بكسل) و**صورة المشاركة الافتراضية** (1200 × 630 بكسل). وفي قسم **مكتشف الدرجات** في الرئيسية اختر كريم الأساس في **منتج الدرجات**، وفي **خطوات الروتين** اختر منتجًا لكل خطوة.
+5. تحقّق من الرئيسية ومجموعة ومنتج والمدوّنة ومقال بكل لغة تبيع بها، ثم انشر.
 
 ---
 

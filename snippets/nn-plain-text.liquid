@@ -1,0 +1,13 @@
+{%- comment -%} Ninsunna theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Plain text from rich text or a translated sentence: tags removed and the common character entities turned back
+  into characters, so the caller escapes it once (escape for HTML attributes, json for structured data).
+  A closing tag or a line break keeps a space, so words do not run together. &amp; is decoded last.
+  Params: text
+{%- endcomment -%}
+{%- liquid
+  assign out = text | replace: '</', ' </' | replace: '<br', ' <br' | strip_html | strip_newlines
+  assign out = out | replace: '&nbsp;', ' ' | replace: '&#160;', ' ' | replace: '&quot;', '"' | replace: '&#34;', '"' | replace: '&#39;', "'" | replace: '&#x27;', "'" | replace: '&apos;', "'" | replace: '&rsquo;', '’' | replace: '&lsquo;', '‘' | replace: '&ldquo;', '“' | replace: '&rdquo;', '”' | replace: '&hellip;', '…' | replace: '&ndash;', '–' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&#38;', '&' | replace: '&amp;', '&'
+  assign out = out | replace: '  ', ' ' | replace: '  ', ' ' | strip
+  echo out
+-%}

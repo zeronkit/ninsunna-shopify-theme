@@ -51,4 +51,6 @@
     assign md = 'nn.seo.home' | t: shop: shop.name
   endif
 -%}
-<meta name="description" content="{{ md | replace: '  ', ' ' | truncate: 160 | escape }}">
+{%- comment -%} Translated sentences and rich text already hold entities (&amp;), so they are decoded before the one escape {%- endcomment -%}
+{%- capture md -%}{% render 'nn-plain-text', text: md %}{%- endcapture -%}
+<meta name="description" content="{{ md | truncate: 160 | escape }}">

@@ -229,7 +229,8 @@
       "routine_pm": "Evening",
       "routine_both": "Morning and evening",
       "step": "Step {{ number }}",
-      "good_for": "Good for"
+      "good_for": "Good for",
+      "shade_match": "Your shade: {{ shade }}"
     }
   },
   "newsletter": {

@@ -2,7 +2,8 @@
 {%- comment -%}
   The product card: the price sits with the photo,
   sizes in stock are listed under the title, colours come from native swatch data.
-  Params: product, sizes (image sizes attribute), eager (boolean), placeholder_index
+  Params: product, sizes (image sizes attribute), eager (boolean), placeholder_index,
+          variant (optional: the card shows this variant's image and links to it)
 {%- endcomment -%}
 {%- liquid
   assign sizes = sizes | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
@@ -30,7 +31,11 @@
     endif
   endfor
   # Images for the colour shown first, from alt texts such as "Lip tint in berry".
-  assign card_variant = product.selected_or_first_available_variant
+  assign card_variant = variant | default: product.selected_or_first_available_variant
+  assign card_url = product.url
+  if variant != blank
+    assign card_url = variant.url
+  endif
   assign card_colour = ''
   if colour_option
     assign colour_index = colour_option.position | minus: 1
@@ -93,7 +98,7 @@
         <p class="cm-card__vendor">{{ product.vendor | escape }}</p>
       {%- endif -%}
       <h3 class="cm-card__title">
-        <a class="cm-card__link" href="{{ product.url }}">{{ product.title | escape }}</a>
+        <a class="cm-card__link" href="{{ card_url }}">{{ product.title | escape }}</a>
       </h3>
       <div class="cm-card__price">{% render 'price', product: product %}</div>
 
